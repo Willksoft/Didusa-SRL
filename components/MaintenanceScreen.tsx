@@ -39,16 +39,16 @@ export const MaintenanceScreen: React.FC<MaintenanceProps> = ({ onBypass }) => {
              <Clock size={18} className="mr-2" />
              Contactar por WhatsApp
            </a>
-           <a href="mailto:fferreras@didusa.onmicrosoft.com" className="text-gray-400 hover:text-white transition flex items-center">
+           <a href="mailto:info@didusasrl.com" className="text-gray-400 hover:text-white transition flex items-center">
              <Mail size={18} className="mr-2" />
-             fferreras@didusa.onmicrosoft.com
+             info@didusasrl.com
            </a>
         </div>
       </div>
 
       {/* Footer Info */}
       <div className="absolute bottom-6 text-center w-full z-20 flex flex-col items-center gap-1">
-         <p className="text-gray-600 text-xs uppercase tracking-widest">Didusa SRL &copy; 2025</p>
+         <p className="text-gray-600 text-xs uppercase tracking-widest">Didusa SRL &copy; 2026</p>
       </div>
 
       {/* HIDDEN BUTTON TO BYPASS */}

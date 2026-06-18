@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Phone, Check, ClipboardList, PenTool, Wrench, ShieldCheck, MapPin } from 'lucide-react';
+import { ChevronDown, ChevronUp, Phone, Check, ClipboardList, PenTool, Wrench, ShieldCheck, MapPin, Globe } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { Reveal } from './Reveal';
 import { Link } from 'react-router-dom';
@@ -449,6 +449,21 @@ export const JamaicaSection = () => {
                     Soporte e Ingeniería
                   </span>
                 </div>
+              </div>
+
+              <div className="mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                <a 
+                  href="https://didusajamaica.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-bold px-7 py-3 rounded-xl transition duration-300 shadow-lg shadow-teal-500/10 hover:shadow-xl active:scale-95 text-sm"
+                >
+                  <Globe size={16} />
+                  Visitar didusajamaica.com
+                </a>
+                <span className="text-xs text-gray-400 font-medium sm:max-w-xs leading-relaxed animate-[fadeIn_1s_ease-out]">
+                  Explore nuestro portal oficial exclusivo para operaciones y proyectos en Jamaica.
+                </span>
               </div>
             </Reveal>
           </div>

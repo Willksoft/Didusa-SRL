@@ -30,7 +30,7 @@ export const CorporatePresentation = () => {
   const [viewMode, setViewMode] = useState<'slide' | 'all'>('slide'); // 'slide' for presentation mode, 'all' for print/scroll list
 
   const WHATSAPP_LINK = "https://wa.me/18292088107";
-  const EMAIL_CONTACT = "fferreras@didusa.onmicrosoft.com";
+  const EMAIL_CONTACT = "info@didusasrl.com";
   const MAIN_PHONE = "+1 (809) 662-8574";
 
   // Prevent parent scroll from disrupting single slide view
@@ -711,9 +711,9 @@ export const CorporatePresentation = () => {
                     <div className="space-y-0.5">
                       <div className="text-slate-400 font-bold uppercase tracking-wider text-[8px]">Ingeniero Principal</div>
                       <div className="font-extrabold text-slate-900 flex items-center gap-0.5 truncate">
-                        <Mail size={12} className="text-blue-600 flex-shrink-0" /> fferreras
+                        <Mail size={12} className="text-blue-600 flex-shrink-0" /> info
                       </div>
-                      <div className="text-[9px] text-slate-500 font-semibold">fferreras@didusa.onmicrosoft.com</div>
+                      <div className="text-[9px] text-slate-500 font-semibold">info@didusasrl.com</div>
                     </div>
 
                     <div className="space-y-0.5">

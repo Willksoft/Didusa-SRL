@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Check, MapPin, Briefcase, Phone } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Check, MapPin, Briefcase, Phone, Globe } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { slugify } from '../utils';
 import { Reveal } from './Reveal';
@@ -213,6 +213,17 @@ export const ContactPageLogic = () => {
                                             <p className="hover:text-secondary transition font-medium"><a href="tel:+18768263246">+1 (876) 826-3246</a></p>
                                         </div>
                                     </div>
+                                    <div className="flex items-start">
+                                        <Globe className="text-secondary mr-3 flex-shrink-0 mt-0.5" size={18} />
+                                        <div>
+                                            <p className="font-semibold text-dark">Sitio Web Oficial</p>
+                                            <p className="hover:text-secondary font-bold text-teal-600 transition">
+                                                <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer">
+                                                    didusajamaica.com
+                                                </a>
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -222,7 +233,7 @@ export const ContactPageLogic = () => {
                                     <Briefcase className="text-primary mr-3 flex-shrink-0 mt-0.5" size={18} />
                                     <div>
                                         <p className="font-semibold text-dark">Correos Corporativos</p>
-                                        <a href="mailto:fferreras@didusa.onmicrosoft.com" className="text-gray-600 break-all hover:text-primary transition">fferreras@didusa.onmicrosoft.com</a>
+                                        <a href="mailto:info@didusasrl.com" className="text-gray-600 break-all hover:text-primary transition">info@didusasrl.com</a>
                                     </div>
                                 </div>
                             </div>

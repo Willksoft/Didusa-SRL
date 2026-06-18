@@ -11,7 +11,8 @@ import {
   Menu, 
   X,
   MapPin,
-  Send
+  Send,
+  Globe
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
@@ -25,9 +26,9 @@ const TopBar = () => {
             <Phone size={14} className="text-whatsapp" />
             <span>{WHATSAPP_NUMBER}</span>
           </a>
-          <a href="mailto:fferreras@didusa.onmicrosoft.com" className="flex items-center space-x-2 hover:text-blue-200 transition">
+          <a href="mailto:info@didusasrl.com" className="flex items-center space-x-2 hover:text-blue-200 transition">
             <Mail size={14} className="text-blue-200" />
-            <span>fferreras@didusa.onmicrosoft.com</span>
+            <span>info@didusasrl.com</span>
           </a>
           <div className="flex items-center space-x-2">
             <Clock size={14} className="text-blue-200" />
@@ -239,22 +240,28 @@ export const Footer = () => {
                   +1 (876) 826-3246
                 </a>
               </div>
-              <div className="flex items-start space-x-2 text-xs text-gray-400">
+              <div className="flex items-start space-x-2 text-xs text-gray-400 mb-2.5">
                  <MapPin className="flex-shrink-0 text-blue-500 mt-0.5" size={14} />
                  <span>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</span>
               </div>
+              <div className="flex items-center space-x-2 text-xs">
+                 <Globe className="text-teal-400 flex-shrink-0" size={14} />
+                 <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline hover:text-teal-300 font-bold tracking-wide">
+                   didusajamaica.com
+                 </a>
+              </div>
             </div>
 
-            <a href="mailto:fferreras@didusa.onmicrosoft.com" className="flex items-start space-x-3 text-sm hover:text-blue-400 transition">
+            <a href="mailto:info@didusasrl.com" className="flex items-start space-x-3 text-sm hover:text-blue-400 transition">
                <Send className="flex-shrink-0 text-blue-500 mt-1" size={16} />
-               <span className="break-all">fferreras@didusa.onmicrosoft.com</span>
+               <span className="break-all">info@didusasrl.com</span>
             </a>
           </div>
         </div>
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
           <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-             <p>Copyright 2025 - Didusa SRL</p>
+             <p>Copyright 2026 - Didusa SRL</p>
              <span className="hidden md:block text-gray-700">|</span>
              <p className="opacity-75">Desarrollado por <span className="text-blue-400">Willksoft</span></p>
           </div>

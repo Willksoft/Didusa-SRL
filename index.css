@@ -123,7 +123,12 @@
   .duct-flow { animation: duct-flow 1.8s linear infinite; }
   @keyframes duct-flow { to { stroke-dashoffset: -24; } }
   @media (prefers-reduced-motion: reduce) { .duct-flow { animation: none; } }
-  @media print { .duct-net { display: none; } }
+  @media print { .duct-net, .duct-3d { display: none; } }
+
+  /* Red 3D: un lienzo fijo sobre la pantalla; cuando está activo reemplaza al ducto plano y a los ramales dibujados */
+  .duct-3d { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+  .duct-run[data-3d='on'] .duct-net { display: none; }
+  .duct-run[data-3d='on'] .duct-rail, .duct-run[data-3d='on'] .fit::before { visibility: hidden; }
 
   /* Botones */
   .btn {

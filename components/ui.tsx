@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { DuctNetwork } from './motion/DuctNetwork';
+import { DuctNetwork3D } from './motion/DuctNetwork3D';
 
 /** Contenedor con el carril del ducto reservado a la izquierda */
 export const Wrap = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
@@ -14,6 +15,7 @@ export const DuctRun = ({ children, id, className = '' }: { children: React.Reac
     <main id={id} tabIndex={-1} className={`duct-run outline-none ${className}`}>
       <div className="duct-rail" aria-hidden="true" />
       <DuctNetwork />
+      <DuctNetwork3D />
       {children}
     </main>
   );

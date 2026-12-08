@@ -1,22 +1,11 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
+import { BUNDLE, FILL, clamp, measureDucts, type Item, type Kind, type Layout } from './ductLayout';
 
 /**
  * Red de ductos de toda la página: desde el ducto lateral salen ramales que cruzan cada sección y bajan hasta su título.
  * Se dibujan solos a medida que se hace scroll. Es decoración: sin JavaScript o con "reducir movimiento" queda todo dibujado o no estorba.
  */
-type Kind = 'duct' | 'water' | 'fire' | 'power';
-type Drop = { x: number; len: number; kind: Kind | 'port' };
-type Item = { top: number; runY: number; x2: number; tone: 'light' | 'dark'; kind: Kind; drops: Drop[] };
-type Layout = { w: number; h: number; railX: number; items: Item[]; bundle: boolean };
-
-const KINDS: Kind[] = ['duct', 'water', 'fire', 'power'];
-const FILL: Record<Kind, string> = { duct: '#00a8e8', water: '#3b82f6', fire: '#ff6b6b', power: '#f2b705' };
-const REACH = [0.52, 0.74, 0.62, 0.86];
-const BUNDLE = [{ dx: -13, c: FILL.water }, { dx: -19, c: FILL.fire }, { dx: -25, c: FILL.power }];
-
-const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
-
 /** Pieza que remata un ramal, apuntando hacia abajo desde (x, y) */
 const Terminal = ({ kind, x, y, line, paper }: { kind: Kind | 'port'; x: number; y: number; line: string; paper: string }) => {
   const f = kind === 'port' ? FILL.duct : FILL[kind];
@@ -75,34 +64,10 @@ export const DuctNetwork = () => {
     let raf = 0;
 
     const measure = () => {
-      const rr = run.getBoundingClientRect();
-      const rail = run.querySelector<HTMLElement>('.duct-rail');
-      if (!rail || rr.width === 0) return;
-      const railRect = rail.getBoundingClientRect();
-      const railX = railRect.left + railRect.width / 2 - rr.left;
-      const secs = Array.from(run.querySelectorAll<HTMLElement>(':scope > section.fit')).filter((s) => !s.hasAttribute('data-carousel'));
-      const items: Item[] = [];
-      secs.forEach((s) => {
-        const heading = Array.from(s.querySelectorAll<HTMLElement>('h1, h2')).find((h) => h.getBoundingClientRect().height > 16); // skips screen-reader-only titles
-        if (!heading) return;
-        const sr = s.getBoundingClientRect();
-        const hr = heading.getBoundingClientRect();
-        const headTop = hr.top - sr.top;
-        if (headTop < 40) return; // no room above the title for a pipe
-        const k = items.length;
-        const top = sr.top - rr.top;
-        const runY = top + clamp(headTop * 0.38, 14, 34);
-        const headLeft = hr.left - rr.left;
-        const x2 = clamp(railX + (rr.width - railX) * REACH[k % REACH.length], headLeft + 160, rr.width - 28);
-        const drops: Drop[] = [];
-        const len = clamp(headTop - (runY - top) - 12, 14, 90);
-        const kind = KINDS[k % KINDS.length];
-        if (headLeft + 18 < x2 - 60) drops.push({ x: headLeft + 18, len, kind: 'port' });
-        drops.push({ x: x2, len, kind });
-        items.push({ top, runY, x2, tone: s.dataset.tone === 'dark' ? 'dark' : 'light', kind, drops });
-      });
-      geo.current = { originY: rr.top + window.scrollY, items, h: rr.height };
-      setLay({ w: rr.width, h: rr.height, railX, items, bundle: rr.width >= 1024 });
+      const l = measureDucts(run);
+      if (!l) return;
+      geo.current = { originY: l.originY, items: l.items, h: l.h };
+      setLay(l);
     };
     const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
 

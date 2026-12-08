@@ -59,7 +59,7 @@ export const Navbar = () => {
   return (
     <>
       <a href="#contenido" className="skip-link">Saltar al contenido</a>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || open || location.pathname !== '/' ? 'border-b border-chapa bg-galv/90 py-3 backdrop-blur-md' : 'bg-transparent py-5'}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 border-b border-chapa bg-white/95 py-3 backdrop-blur-md`}>
         <div className="wrap flex items-center justify-between gap-6">
           <Link to="/" aria-label="Didusa SRL, inicio" className="rounded-sm"><Logo /></Link>
 

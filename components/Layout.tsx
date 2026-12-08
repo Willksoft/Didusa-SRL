@@ -4,6 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, MapPin, Phone, Mail, Globe, Facebook, Instagram } from 'lucide-react';
 import { Link, useLocation } from './nav';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
+import { useData } from '../context/DataContext';
+import { slugify } from '../utils';
+import { ZONES } from '../lib/zones';
 
 // Completar con las URL reales para mostrar los iconos. Vacío a propósito: antes apuntaban a "#".
 const SOCIAL_LINKS: { label: string; href: string; Icon: typeof Facebook }[] = [
@@ -127,74 +130,101 @@ export const Navbar = () => {
   );
 };
 
-export const Footer = () => (
-  <footer className="bg-ducto text-slate-300">
-    <div className="wrap pb-10 pt-20">
-      <div className="grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <Logo light />
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-white">
-            Diseño e instalación de ductos, climatización, aislamiento y construcción ligera en República Dominicana y Jamaica.
-          </p>
-          {SOCIAL_LINKS.length > 0 && (
-            <ul className="mt-8 flex gap-3" aria-label="Redes sociales">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center border border-slate-500 text-white transition hover:border-azul hover:bg-azul hover:text-ducto">
-                    <Icon size={18} aria-hidden="true" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <nav aria-label="Pie de página" className="grid grid-cols-2 gap-10 lg:col-span-4">
-          <div>
-            <h3 className="text-sm font-extrabold text-white">Compañía</h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              {[['Inicio', '/'], ['Servicios', '/services'], ['Proyectos', '/projects'], ['Noticias', '/blog'], ['Contacto', '/contact'], ['Dossier corporativo', '/presentation']].map(([n, to]) => (
-                <li key={to}><Link to={to} className="transition hover:text-white hover:underline hover:decoration-frio hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="text-sm font-extrabold text-white">Servicios</h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              {['Ductos e instalación', 'Climatización (HVAC)', 'Aislamiento térmico', 'Sheetrock y plafones', 'Fontanería', 'Ventanas acústicas'].map(n => (
-                <li key={n}><Link to="/services" className="transition hover:text-white hover:underline hover:decoration-frio hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-
-        <div className="space-y-8 text-sm lg:col-span-4">
-          <div>
-            <h3 className="text-sm font-extrabold text-white">República Dominicana</h3>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-frio">
-              <Phone size={16} aria-hidden="true" /> {WHATSAPP_NUMBER}
-            </a>
-            <a href="tel:+18096628574" className="mt-1 block text-lg font-bold text-white transition hover:text-frio">+1 (809) 662-8574</a>
-            <p className="mt-3 flex items-start gap-2"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /> Residencial Sol Bavaro, Av. Barceló, Punta Cana</p>
-          </div>
-          <div>
-            <h3 className="text-sm font-extrabold text-white">Jamaica</h3>
-            <a href="tel:+18768263246" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-frio">
-              <Phone size={16} aria-hidden="true" /> +1 (876) 826-3246
-            </a>
-            <p className="mt-3 flex items-start gap-2"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /> Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</p>
-            <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 font-bold text-frio transition hover:text-white">
-              <Globe size={16} aria-hidden="true" /> didusajamaica.com
-            </a>
-          </div>
-          <a href="mailto:info@didusasrl.com" className="flex items-center gap-2 break-all transition hover:text-white"><Mail size={16} className="flex-none text-frio" aria-hidden="true" /> info@didusasrl.com</a>
-        </div>
-      </div>
-
-      <div className="mt-16 flex flex-col gap-2 border-t border-slate-600 pt-8 text-sm text-slate-400 md:flex-row md:justify-between">
-        <p>© {new Date().getFullYear()} Didusa SRL. Todos los derechos reservados.</p>
-        <p>Desarrollado por Willksoft</p>
-      </div>
-    </div>
-  </footer>
+const FooterTitle = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="border-b border-white/20 pb-3 text-sm font-extrabold text-white">{children}</h3>
 );
+const footerLink = 'inline-block py-1 transition hover:text-white hover:underline hover:decoration-frio hover:decoration-2 hover:underline-offset-4';
+
+export const Footer = () => {
+  const { services } = useData();
+  const firstService = services[0] ? slugify(services[0].title) : 'diseno-e-instalacion-de-ductos';
+  return (
+    <footer className="bg-ducto text-slate-300">
+      {/* Llamada a la acción */}
+      <div className="border-b border-white/15">
+        <div className="wrap flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+          <p className="display text-2xl text-white md:text-3xl" style={{ fontStretch: '112%' }}>¿Tiene un proyecto en mente?</p>
+          <div className="flex flex-wrap gap-3">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-frio"><Phone size={18} aria-hidden="true" /> Cotizar por WhatsApp</a>
+            <a href="mailto:info@didusasrl.com" className="btn btn-linea-claro"><Mail size={18} aria-hidden="true" /> info@didusasrl.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div className="wrap pb-8 pt-14">
+        {/* Marca y enlaces */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <Logo light />
+            <p className="mt-6 max-w-sm leading-relaxed text-slate-300">
+              Diseño e instalación de ductos, climatización, aislamiento y construcción ligera en República Dominicana y Jamaica. Atención las 24 horas.
+            </p>
+            {SOCIAL_LINKS.length > 0 && (
+              <ul className="mt-6 flex gap-3" aria-label="Redes sociales">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center border border-slate-500 text-white transition hover:border-frio hover:bg-frio hover:text-ducto">
+                      <Icon size={18} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <nav aria-label="Pie de página" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8">
+            <div>
+              <FooterTitle>Compañía</FooterTitle>
+              <ul className="mt-4 space-y-1 text-sm">
+                {[['Inicio', '/'], ['Nosotros', '/about'], ['Proyectos', '/projects'], ['Noticias', '/blog'], ['Contacto', '/contact'], ['Dossier corporativo', '/presentation']].map(([n, to]) => (
+                  <li key={to}><Link to={to} className={footerLink}>{n}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <FooterTitle>Servicios</FooterTitle>
+              <ul className="mt-4 space-y-1 text-sm">
+                {services.filter(Boolean).map((s) => (
+                  <li key={s.title}><Link to={`/services/${slugify(s.title)}`} className={footerLink}>{s.title}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <FooterTitle>Zonas de servicio</FooterTitle>
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 space-y-0 text-sm sm:block sm:space-y-1">
+                {ZONES.slice(0, 8).map((z) => (
+                  <li key={z.slug}><Link to={`/services/${firstService}/${z.slug}`} className={footerLink}>{z.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        {/* Oficinas */}
+        <div className="mt-14 grid gap-px bg-white/15 md:grid-cols-2">
+          <section aria-labelledby="footer-rd" className="bg-ducto py-8 md:pr-10">
+            <h3 id="footer-rd" className="display text-lg text-white" style={{ fontStretch: '112%' }}>República Dominicana · Sede central</h3>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /><span>Residencial Sol Bavaro, Av. Barceló, Punta Cana</span></li>
+              <li className="flex items-center gap-3"><Phone size={16} className="flex-none text-frio" aria-hidden="true" /><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-bold text-white transition hover:text-frio">{WHATSAPP_NUMBER} (WhatsApp)</a></li>
+              <li className="flex items-center gap-3"><Phone size={16} className="flex-none text-frio" aria-hidden="true" /><a href="tel:+18096628574" className="font-bold text-white transition hover:text-frio">+1 (809) 662-8574</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="footer-jm" className="bg-ducto py-8 md:pl-10">
+            <h3 id="footer-jm" className="display text-lg text-white" style={{ fontStretch: '112%' }}>Jamaica · Montego Bay</h3>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /><span>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</span></li>
+              <li className="flex items-center gap-3"><Phone size={16} className="flex-none text-frio" aria-hidden="true" /><a href="tel:+18768263246" className="font-bold text-white transition hover:text-frio">+1 (876) 826-3246</a></li>
+              <li className="flex items-center gap-3"><Globe size={16} className="flex-none text-frio" aria-hidden="true" /><a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className="font-bold text-frio transition hover:text-white">didusajamaica.com</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-slate-400 md:flex-row md:justify-between">
+          <p>© {new Date().getFullYear()} Didusa SRL. Todos los derechos reservados.</p>
+          <p>Desarrollado por Willksoft</p>
+        </div>
+      </div>
+    </footer>
+  );
+};

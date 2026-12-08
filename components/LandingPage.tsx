@@ -16,6 +16,8 @@ import {
   JamaicaSection
 } from './Sections';
 
+import { DuctScene } from './motion/DuctScene';
+
 export const LandingPage = () => (
   <>
     <Hero />
@@ -23,6 +25,7 @@ export const LandingPage = () => (
     <AboutSection />
     <ServicesSection />
     <WhyChooseUsSection />
+    <DuctScene />
     <JamaicaSection />
     <ProcessSection />
     <ProjectsSection />

@@ -154,21 +154,6 @@ div.hero-slide[data-active='true'] { opacity: 1; }
   .ring-draw { animation: ring-draw 1.8s cubic-bezier(.2,.7,.2,1) .25s backwards; }
   @keyframes ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-  /* Entrada de cada sección: la brida se dibuja y el contenido sube escalonado */
-  [data-reveal] > .fit-flange, .fit[data-reveal]::before { transform-origin: left center; }
-  .fit[data-reveal='pending']::before { transform: translateX(-50%) scaleX(0); }
-  .fit[data-reveal='in']::before { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  [data-reveal='pending'] > .wrap > *, [data-reveal='pending'] > :not(.wrap) {
-    opacity: 0; transform: translateY(2.25rem);
-  }
-  [data-reveal='in'] > .wrap > *, [data-reveal='in'] > :not(.wrap) {
-    transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1);
-  }
-  [data-reveal='in'] > .wrap > :nth-child(2) { transition-delay: .12s; }
-  [data-reveal='in'] > .wrap > :nth-child(3) { transition-delay: .24s; }
-  [data-reveal='in'] > .wrap > :nth-child(4) { transition-delay: .36s; }
-  [data-reveal='in'] > .wrap > :nth-child(n+5) { transition-delay: .48s; }
-
   /* Hero: cada diapositiva entra con su texto escalonado y la foto con un zoom suave */
   .hero-slide .hero-in { opacity: 0; transform: translateY(1.5rem); }
   .hero-slide[data-active='true'] .hero-in {

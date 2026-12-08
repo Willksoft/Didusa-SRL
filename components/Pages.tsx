@@ -8,9 +8,86 @@ import { ArrowLeft, Calendar, User, CheckCircle2, Play, Image as ImageIcon, X, C
 import { useData } from '../context/DataContext';
 import { PageHeader, AboutPageLogic, ServicesPageLogic, ProjectsPageLogic, ContactPageLogic } from './PublicPages';
 import { BottomBanner } from './Sections';
-import { WHATSAPP_LINK } from '../constants';
+import { whatsappLink } from '../constants';
+import { useLang, useT } from '../lib/i18n/context';
 import { slugify } from '../utils';
 import { Fit, Wrap } from './ui';
+
+const es = {
+    detail: 'Detalle',
+    notFound: 'Proyecto no encontrado',
+    back: 'Volver a proyectos',
+    about: 'Sobre el proyecto',
+    aboutFallback: (category: string) => `Este proyecto destaca por la implementación de técnicas avanzadas en ${category}. Nuestro equipo se encargó de garantizar los más altos estándares de calidad y seguridad.`,
+    pending: '* Descripción pendiente de actualización en admin.',
+    scope: 'Alcance del trabajo',
+    scopeDefault: ['Planificación y Diseño Técnico', 'Ejecución y Supervisión', 'Pruebas de Calidad'],
+    gallery: 'Galería multimedia',
+    galleryAlt: (i: number) => `Galería ${i}`,
+    videoTitle: (i: number) => `Video ${i}`,
+    specs: 'Ficha técnica',
+    client: 'Cliente',
+    clientDefault: 'Cliente Confidencial',
+    location: 'Ubicación',
+    locationDefault: 'República Dominicana',
+    services: 'Servicios',
+    quote: 'Cotizar un proyecto similar',
+    related: 'Quizás le interese',
+    lightboxVideo: 'Lightbox Video',
+    image: 'Imagen',
+    close: 'Cerrar',
+    prev: 'Anterior',
+    next: 'Siguiente',
+    articles: 'Artículos',
+    articleNotFound: 'Artículo no encontrado',
+    backBlog: 'Volver al blog',
+    articleContent: 'Contenido del artículo',
+    moreInfo: 'Para más información sobre cómo podemos asistirle en su próximo proyecto, ',
+    moreInfoLink: 'contacte a nuestro equipo de ingeniería',
+    fallback1: (title: string) => `En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales. ${title} representa uno de los desafíos más interesantes que enfrentamos hoy en día.`,
+    fallback2: 'Este artículo explora en detalle las mejores prácticas y metodologías aplicadas por Didusa SRL para garantizar resultados óptimos. La integración de nuevas tecnologías y el cumplimiento de normativas internacionales nos permiten ofrecer soluciones duraderas.',
+    keyPoints: 'Puntos clave',
+    points: ['Selección rigurosa de materiales certificados.', 'Cumplimiento de normativas vigentes en República Dominicana.', 'Impacto positivo en la vida útil de la edificación y reducción de costos operativos.'],
+    moreInfoPlain: 'Para más información sobre cómo podemos asistirle en su próximo proyecto, no dude en contactar a nuestro equipo de ingeniería.',
+};
+const en: typeof es = {
+    detail: 'Detail',
+    notFound: 'Project not found',
+    back: 'Back to projects',
+    about: 'About the project',
+    aboutFallback: (category: string) => `This project stands out for its use of advanced techniques in ${category}. Our team made sure the work met the highest standards of quality and safety.`,
+    pending: '* Description pending update in the admin panel.',
+    scope: 'Scope of work',
+    scopeDefault: ['Planning and Technical Design', 'Execution and Supervision', 'Quality Testing'],
+    gallery: 'Media gallery',
+    galleryAlt: (i: number) => `Gallery ${i}`,
+    videoTitle: (i: number) => `Video ${i}`,
+    specs: 'Project details',
+    client: 'Client',
+    clientDefault: 'Confidential Client',
+    location: 'Location',
+    locationDefault: 'Dominican Republic',
+    services: 'Services',
+    quote: 'Request a quote for a similar project',
+    related: 'You may also be interested in',
+    lightboxVideo: 'Lightbox Video',
+    image: 'Image',
+    close: 'Close',
+    prev: 'Previous',
+    next: 'Next',
+    articles: 'Articles',
+    articleNotFound: 'Article not found',
+    backBlog: 'Back to the blog',
+    articleContent: 'Article content',
+    moreInfo: 'For more information on how we can help with your next project, please ',
+    moreInfoLink: 'get in touch with our engineering team',
+    fallback1: (title: string) => `In modern construction, efficiency and quality are fundamental pillars. ${title} is one of the most interesting challenges we face today.`,
+    fallback2: 'This article looks in detail at the best practices and methods Didusa SRL applies to guarantee outstanding results. Integrating new technologies and complying with international standards allows us to deliver lasting solutions.',
+    keyPoints: 'Key points',
+    points: ['Rigorous selection of certified materials.', 'Compliance with current regulations in the Dominican Republic.', 'A positive impact on the service life of the building and lower operating costs.'],
+    moreInfoPlain: 'For more information on how we can help with your next project, please get in touch with our engineering team.',
+};
+const COPY = { es, en };
 
 // --- EXPORTED PAGES FROM MODULE ---
 export const AboutPage = AboutPageLogic;
@@ -21,6 +98,8 @@ export const ContactPage = ContactPageLogic;
 // --- DETAIL PAGES KEPT HERE FOR SIMPLICITY ---
 
 export const ProjectDetailPage = () => {
+    const t = useT(COPY);
+    const lang = useLang();
     const { slug, id } = useParams();
     const { projects } = useData();
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -87,7 +166,7 @@ export const ProjectDetailPage = () => {
                             loadedImages = data.resources.map((r: any) => ({
                                 type: 'image' as const,
                                 url: `https://res.cloudinary.com/${project.cloudinaryCloudName}/image/upload/v${r.version}/${r.public_id}.${r.format}`,
-                                caption: r.context?.custom?.caption || `${project.title} - Detalle`
+                                caption: r.context?.custom?.caption || `${project.title} - ${t.detail}`
                             }));
                             success = true;
                             break; // Stop at first successful tag load
@@ -109,9 +188,9 @@ export const ProjectDetailPage = () => {
         };
 
         fetchImages();
-    }, [project?.cloudinaryCloudName, project?.cloudinaryTag]);
+    }, [project?.cloudinaryCloudName, project?.cloudinaryTag, t.detail]);
 
-    if (!project) return <div className="py-40 text-center">Proyecto no encontrado</div>;
+    if (!project) return <div className="py-40 text-center">{t.notFound}</div>;
 
     // Combine static gallery with dynamically fetched Cloudinary images (ignoring duplicates)
     const baseGallery = project.gallery || [];
@@ -146,7 +225,7 @@ export const ProjectDetailPage = () => {
         <>
             <div className="bg-galv pb-12 pt-32 md:pt-40">
                 <Wrap>
-                    <Link to="/projects" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver a proyectos</Link>
+                    <Link to="/projects" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> {t.back}</Link>
                     <p className="mt-8 text-sm font-bold text-azul">{project.category}</p>
                     <h1 className="display mt-2 max-w-[22ch] text-[clamp(2.2rem,5vw,4.6rem)] text-ducto">{project.title}</h1>
                     <div className="chamfer mt-10 bg-chapa">
@@ -159,7 +238,7 @@ export const ProjectDetailPage = () => {
                 <Wrap>
                 <div className="grid gap-14 lg:grid-cols-12">
                     <div className="lg:col-span-8">
-                        <h2 id="project-about-title" className="display mb-6 text-3xl" style={{ fontStretch: '112%' }}>Sobre el proyecto</h2>
+                        <h2 id="project-about-title" className="display mb-6 text-3xl" style={{ fontStretch: '112%' }}>{t.about}</h2>
                         
                         {project.description ? (
                              <p className="text-acero text-lg leading-relaxed mb-6 whitespace-pre-line">
@@ -167,14 +246,13 @@ export const ProjectDetailPage = () => {
                              </p>
                         ) : (
                             <p className="text-acero text-lg leading-relaxed mb-6">
-                                Este proyecto destaca por la implementación de técnicas avanzadas en {project.category}. 
-                                Nuestro equipo se encargó de garantizar los más altos estándares de calidad y seguridad.
+                                {t.aboutFallback(project.category)}
                                 <br/><br/>
-                                <span className="text-sm italic text-acero">* Descripción pendiente de actualización en admin.</span>
+                                <span className="text-sm italic text-acero">{t.pending}</span>
                             </p>
                         )}
                         
-                        <h3 className="display mb-4 mt-10 text-2xl" style={{ fontStretch: '112%' }}>Alcance del trabajo</h3>
+                        <h3 className="display mb-4 mt-10 text-2xl" style={{ fontStretch: '112%' }}>{t.scope}</h3>
                         {project.scope && project.scope.length > 0 ? (
                             <ul className="space-y-2 mb-12">
                                {project.scope.map((item, i) => (
@@ -186,16 +264,16 @@ export const ProjectDetailPage = () => {
                             </ul>
                         ) : (
                             <ul className="space-y-2 mb-12">
-                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Planificación y Diseño Técnico</li>
-                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Ejecución y Supervisión</li>
-                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Pruebas de Calidad</li>
+                               {t.scopeDefault.map((item) => (
+                                   <li key={item} className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> {item}</li>
+                               ))}
                             </ul>
                         )}
 
                         {/* GALLERY SECTION */}
                         {gallery.length > 0 && (
                             <div className="mt-12">
-                                <h3 className="display mb-6 text-2xl" style={{ fontStretch: '112%' }}>Galería multimedia</h3>
+                                <h3 className="display mb-6 text-2xl" style={{ fontStretch: '112%' }}>{t.gallery}</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {gallery.map((item, idx) => (
                                         <div 
@@ -212,7 +290,7 @@ export const ProjectDetailPage = () => {
                                                     <iframe 
                                                         src={getEmbedUrl(item.url)} 
                                                         className="w-full h-full pointer-events-none" // Disable interaction in preview to allow lightbox click
-                                                        title={`Video ${idx}`} 
+                                                        title={t.videoTitle(idx)} 
                                                         frameBorder="0"
                                                     ></iframe>
                                                 </div>
@@ -220,7 +298,7 @@ export const ProjectDetailPage = () => {
                                                 <div className="aspect-video w-full group relative overflow-hidden">
                                                     <img 
                                                         src={item.url} 
-                                                        alt={item.caption || `Galería ${idx}`} 
+                                                        alt={item.caption || t.galleryAlt(idx)} 
                                                         className="w-full h-full object-cover"
                                                     />
                                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition flex items-center justify-center">
@@ -244,28 +322,28 @@ export const ProjectDetailPage = () => {
                     </div>
                     <div className="lg:col-span-4">
                         <div className="chamfer bg-galv p-8 lg:sticky lg:top-24">
-                            <h3 className="display mb-6 border-b-2 border-ducto pb-4 text-2xl" style={{ fontStretch: '112%' }}>Ficha técnica</h3>
+                            <h3 className="display mb-6 border-b-2 border-ducto pb-4 text-2xl" style={{ fontStretch: '112%' }}>{t.specs}</h3>
                             <div className="space-y-4">
                                 <div>
-                                    <span className="block text-sm font-bold text-acero">Cliente</span>
-                                    <span className="font-semibold text-ducto">{project.client || "Cliente Confidencial"}</span>
+                                    <span className="block text-sm font-bold text-acero">{t.client}</span>
+                                    <span className="font-semibold text-ducto">{project.client || t.clientDefault}</span>
                                 </div>
                                 <div>
-                                    <span className="block text-sm font-bold text-acero">Ubicación</span>
-                                    <span className="font-semibold text-ducto">{project.location || "República Dominicana"}</span>
+                                    <span className="block text-sm font-bold text-acero">{t.location}</span>
+                                    <span className="font-semibold text-ducto">{project.location || t.locationDefault}</span>
                                 </div>
                                 <div>
-                                    <span className="block text-sm font-bold text-acero">Servicios</span>
+                                    <span className="block text-sm font-bold text-acero">{t.services}</span>
                                     <span className="font-semibold text-ducto">{project.category}</span>
                                 </div>
                             </div>
                             <a 
-                                href={WHATSAPP_LINK}
+                                href={whatsappLink(lang)}
                                 target="_blank"
                                 rel="noopener noreferrer" 
                                 className="btn btn-azul mt-8 w-full justify-center"
                             >
-                               Cotizar un proyecto similar
+                               {t.quote}
                             </a>
                         </div>
                     </div>
@@ -277,7 +355,7 @@ export const ProjectDetailPage = () => {
             {relatedProjects.length > 0 && (
                 <Fit tone="light" size="md" labelledBy="related-title">
                     <Wrap>
-                        <h3 id="related-title" className="display mb-8 text-3xl" style={{ fontStretch: '112%' }}>Quizás le interese</h3>
+                        <h3 id="related-title" className="display mb-8 text-3xl" style={{ fontStretch: '112%' }}>{t.related}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {relatedProjects.map(p => (
                                 <Link to={`/projects/${slugify(p.title)}`} key={p.id} className="group block">
@@ -299,6 +377,7 @@ export const ProjectDetailPage = () => {
                     {/* Close Button */}
                     <button 
                         onClick={() => setLightboxIndex(null)}
+                        aria-label={t.close}
                         className="absolute top-4 right-4 text-white/70 hover:text-white transition p-2 bg-white/10 rounded-full"
                     >
                         <X size={32} />
@@ -307,12 +386,14 @@ export const ProjectDetailPage = () => {
                     {/* Navigation Buttons */}
                     <button 
                         onClick={handlePrev}
+                        aria-label={t.prev}
                         className="absolute left-4 text-white/70 hover:text-white transition p-4 bg-white/10 hover:bg-white/20 rounded-full hidden md:block"
                     >
                         <ChevronLeft size={40} />
                     </button>
                     <button 
                         onClick={handleNext}
+                        aria-label={t.next}
                         className="absolute right-4 text-white/70 hover:text-white transition p-4 bg-white/10 hover:bg-white/20 rounded-full hidden md:block"
                     >
                         <ChevronRight size={40} />
@@ -328,14 +409,14 @@ export const ProjectDetailPage = () => {
                                 <iframe 
                                     src={getEmbedUrl(gallery[lightboxIndex].url)} 
                                     className="w-full h-full rounded shadow-2xl" 
-                                    title="Lightbox Video" 
+                                    title={t.lightboxVideo} 
                                     allowFullScreen
                                 ></iframe>
                             </div>
                         ) : (
                             <img 
                                 src={gallery[lightboxIndex].url} 
-                                alt={gallery[lightboxIndex].caption || 'Imagen'} 
+                                alt={gallery[lightboxIndex].caption || t.image} 
                                 className="max-w-full max-h-[80vh] object-contain rounded shadow-2xl"
                             />
                         )}
@@ -350,8 +431,8 @@ export const ProjectDetailPage = () => {
 
                          {/* Mobile Nav Helper (Below Image) */}
                          <div className="flex md:hidden justify-center gap-8 mt-4">
-                            <button onClick={handlePrev} className="p-3 bg-white/10 rounded-full text-white"><ChevronLeft /></button>
-                            <button onClick={handleNext} className="p-3 bg-white/10 rounded-full text-white"><ChevronRight /></button>
+                            <button onClick={handlePrev} aria-label={t.prev} className="p-3 bg-white/10 rounded-full text-white"><ChevronLeft /></button>
+                            <button onClick={handleNext} aria-label={t.next} className="p-3 bg-white/10 rounded-full text-white"><ChevronRight /></button>
                          </div>
                     </div>
                 </div>
@@ -363,6 +444,7 @@ export const ProjectDetailPage = () => {
 }
 
 export const BlogPage = () => {
+  const t = useT(COPY);
   const { blogPosts, pageHeaders } = useData();
   const header = pageHeaders['blog'];
 
@@ -371,7 +453,7 @@ export const BlogPage = () => {
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <Fit tone="white" size="md" labelledBy="blog-list-title">
         <Wrap>
-          <h2 id="blog-list-title" className="sr-only">Artículos</h2>
+          <h2 id="blog-list-title" className="sr-only">{t.articles}</h2>
           <ul className="border-t-2 border-ducto">
             {blogPosts.map(post => (
               <li key={post.id} className="border-b border-chapa">
@@ -399,11 +481,12 @@ export const BlogPage = () => {
 };
 
 export const BlogPostPage = () => {
+    const t = useT(COPY);
     const { id } = useParams();
     const { blogPosts } = useData();
     const post = blogPosts.find(p => p.id === Number(id));
 
-    if (!post) return <div className="py-40 text-center">Artículo no encontrado</div>;
+    if (!post) return <div className="py-40 text-center">{t.articleNotFound}</div>;
 
     return (
         <>
@@ -421,8 +504,8 @@ export const BlogPostPage = () => {
             <Fit tone="white" size="md" labelledBy="article-title">
                 <Wrap>
                     <article className="max-w-[68ch]">
-                        <Link to="/blog" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver al blog</Link>
-                        <h2 id="article-title" className="sr-only">Contenido del artículo</h2>
+                        <Link to="/blog" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> {t.backBlog}</Link>
+                        <h2 id="article-title" className="sr-only">{t.articleContent}</h2>
                         <p className="mt-8 border-l-4 border-azul pl-5 text-xl font-medium leading-relaxed text-ducto">{post.excerpt}</p>
                         <div className="mt-8 space-y-6 text-lg leading-relaxed text-acero">
                             {post.body ? (
@@ -441,28 +524,20 @@ export const BlogPostPage = () => {
                                   </React.Fragment>
                                 ))}
                                 <p>
-                                  Para más información sobre cómo podemos asistirle en su próximo proyecto, <Link to="/contact" className="font-bold text-azul underline underline-offset-4">contacte a nuestro equipo de ingeniería</Link>.
+                                  {t.moreInfo}<Link to="/contact" className="font-bold text-azul underline underline-offset-4">{t.moreInfoLink}</Link>.
                                 </p>
                               </>
                             ) : (
                               <>
-                            <p>
-                              En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales.
-                              {post.title} representa uno de los desafíos más interesantes que enfrentamos hoy en día.
-                            </p>
-                            <p>
-                              Este artículo explora en detalle las mejores prácticas y metodologías aplicadas por Didusa SRL para garantizar resultados óptimos.
-                              La integración de nuevas tecnologías y el cumplimiento de normativas internacionales nos permiten ofrecer soluciones duraderas.
-                            </p>
-                            <h3 className="display pt-4 text-2xl text-ducto" style={{ fontStretch: '112%' }}>Puntos clave</h3>
+                            <p>{t.fallback1(post.title)}</p>
+                            <p>{t.fallback2}</p>
+                            <h3 className="display pt-4 text-2xl text-ducto" style={{ fontStretch: '112%' }}>{t.keyPoints}</h3>
                             <ul className="space-y-3">
-                               {['Selección rigurosa de materiales certificados.','Cumplimiento de normativas vigentes en República Dominicana.','Impacto positivo en la vida útil de la edificación y reducción de costos operativos.'].map(t => (
-                                 <li key={t} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-azul" />{t}</li>
+                               {t.points.map(point => (
+                                 <li key={point} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-azul" />{point}</li>
                                ))}
                             </ul>
-                            <p>
-                              Para más información sobre cómo podemos asistirle en su próximo proyecto, no dude en contactar a nuestro equipo de ingeniería.
-                            </p>
+                            <p>{t.moreInfoPlain}</p>
                               </>
                             )}
                         </div>

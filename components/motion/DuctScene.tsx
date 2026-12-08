@@ -2,9 +2,27 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type * as THREE from 'three';
 import { useData } from '../../context/DataContext';
+import { useT } from '../../lib/i18n/context';
 import { Fit, H2, Lead, Wrap } from '../ui';
 
-const FALLBACK = ['Conductos de Aire Acondicionado', 'Sistemas de Ventilación', 'Agua Helada y Caliente', 'Sistemas Contra Incendios', 'Ductos Eléctricos'];
+const COPY = {
+  es: {
+    fallback: ['Conductos de Aire Acondicionado', 'Sistemas de Ventilación', 'Agua Helada y Caliente', 'Sistemas Contra Incendios', 'Ductos Eléctricos'],
+    title: 'Un edificio, cinco sistemas',
+    lead: 'Elija un sistema para verlo resaltado en el modelo. Arrastre para girarlo.',
+    all: 'Mostrando los cinco sistemas.',
+    highlighting: (name: string) => `Resaltando: ${name}.`,
+    model: 'Modelo 3D de una red de ductos con cinco sistemas: aire acondicionado, ventilación, agua helada y caliente, contra incendios y eléctrico',
+  },
+  en: {
+    fallback: ['Air Conditioning Ducts', 'Ventilation Systems', 'Chilled & Hot Water', 'Fire Protection Systems', 'Electrical Ducts'],
+    title: 'One building, five systems',
+    lead: 'Choose a system to see it highlighted in the model. Drag to rotate it.',
+    all: 'Showing all five systems.',
+    highlighting: (name: string) => `Highlighting: ${name}.`,
+    model: '3D model of a duct network with five systems: air conditioning, ventilation, chilled and hot water, fire protection, and electrical',
+  },
+};
 const COLORS = ['#00a8e8', '#7fd8ff', '#3b82f6', '#ff6b6b', '#ffd166'];
 
 type SceneApi = { select: (i: number | null) => void; dispose: () => void };
@@ -12,7 +30,8 @@ type SceneApi = { select: (i: number | null) => void; dispose: () => void };
 /** Modelo 3D interactivo de una red de ductos: cada sistema es una línea que se puede resaltar y el modelo gira al arrastrar. */
 export const DuctScene = () => {
   const { services } = useData();
-  const systems = (services[0]?.subcategories?.length ? services[0].subcategories : FALLBACK).slice(0, 5);
+  const t = useT(COPY);
+  const systems = (services[0]?.subcategories?.length ? services[0].subcategories : t.fallback).slice(0, 5);
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<SceneApi | null>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -190,8 +209,8 @@ export const DuctScene = () => {
       <Wrap>
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <H2 id="duct3d-title" invert small>Un edificio, cinco sistemas</H2>
-            <Lead invert className="mt-6">Elija un sistema para verlo resaltado en el modelo. Arrastre para girarlo.</Lead>
+            <H2 id="duct3d-title" invert small>{t.title}</H2>
+            <Lead invert className="mt-6">{t.lead}</Lead>
             <ul className="mt-8 border-t-2 border-white/30">
               {systems.map((name, i) => (
                 <li key={name} className="border-b border-white/15">
@@ -211,13 +230,13 @@ export const DuctScene = () => {
                 </li>
               ))}
             </ul>
-            <p role="status" className="sr-only">{active === null ? 'Mostrando los cinco sistemas.' : `Resaltando: ${systems[active]}.`}</p>
+            <p role="status" className="sr-only">{active === null ? t.all : t.highlighting(systems[active])}</p>
           </div>
           <div className="lg:col-span-7">
             <div
               ref={host}
               role="img"
-              aria-label="Modelo 3D de una red de ductos con cinco sistemas: aire acondicionado, ventilación, agua helada y caliente, contra incendios y eléctrico"
+              aria-label={t.model}
               className="relative h-[22rem] w-full overflow-hidden md:h-[30rem] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]"
             />
           </div>

@@ -4,7 +4,8 @@ import { Img } from './Img';
 import React, { useEffect, useState } from 'react';
 import { Link } from './nav';
 import { ChevronLeft, ChevronRight, Pause, Phone, Play } from 'lucide-react';
-import { ICON_MAP, WHATSAPP_LINK } from '../constants';
+import { ICON_MAP, whatsappLink } from '../constants';
+import { useLang, useT } from '../lib/i18n/context';
 import { useData } from '../context/DataContext';
 import { Wrap } from './ui';
 
@@ -15,8 +16,41 @@ const DynamicIcon = ({ icon, className }: { icon: string; className?: string }) 
 
 const INTERVAL = 6500;
 
+const COPY = {
+  es: {
+    carousel: 'carrusel',
+    label: 'Presentación de Didusa SRL',
+    slide: 'diapositiva',
+    slideOf: (n: number, total: number) => `${n} de ${total}`,
+    quote: 'Pedir cotización',
+    services: 'Ver servicios',
+    controls: 'Control de diapositivas',
+    prev: 'Diapositiva anterior',
+    next: 'Diapositiva siguiente',
+    pause: 'Pausar presentación',
+    resume: 'Reanudar presentación',
+    goTo: (n: number) => `Ir a la diapositiva ${n}`,
+  },
+  en: {
+    carousel: 'carousel',
+    label: 'Didusa SRL highlights',
+    slide: 'slide',
+    slideOf: (n: number, total: number) => `${n} of ${total}`,
+    quote: 'Request a quote',
+    services: 'View services',
+    controls: 'Slide controls',
+    prev: 'Previous slide',
+    next: 'Next slide',
+    pause: 'Pause slideshow',
+    resume: 'Resume slideshow',
+    goTo: (n: number) => `Go to slide ${n}`,
+  },
+};
+
 const Hero = () => {
   const { heroSlides, heroFeatures } = useData();
+  const lang = useLang();
+  const t = useT(COPY);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false); // el cursor o el foco están sobre el slider
@@ -43,8 +77,9 @@ const Hero = () => {
 
   return (
     <section
-      aria-roledescription="carrusel"
-      aria-label="Presentación de Didusa SRL"
+      data-carousel
+      aria-roledescription={t.carousel}
+      aria-label={t.label}
       className="pt-[4.25rem]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
@@ -78,8 +113,8 @@ const Hero = () => {
               <div
                 key={slide.id ?? i}
                 role="group"
-                aria-roledescription="diapositiva"
-                aria-label={`${i + 1} de ${total}`}
+                aria-roledescription={t.slide}
+                aria-label={t.slideOf(i + 1, total)}
                 aria-hidden={i === active ? undefined : true}
                 {...(i === active ? {} : ({ inert: '' } as Record<string, string>))}
                 data-active={i === active ? 'true' : 'false'}
@@ -99,33 +134,33 @@ const Hero = () => {
                 )}
                 <p className="hero-in mt-7 max-w-[34rem] text-lg leading-relaxed text-white/90" style={{ ['--d' as any]: '200ms' }}>{slide.subtitle}</p>
                 <div className="hero-in mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ ['--d' as any]: '320ms' }}>
-                  <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-frio">
+                  <a href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer" className="btn btn-frio">
                     <Phone size={18} aria-hidden="true" />
-                    {slide.buttonText || 'Pedir cotización'}
+                    {slide.buttonText || t.quote}
                   </a>
-                  <Link to="/services" className="link-line !text-white">Ver servicios</Link>
+                  <Link to="/services" className="link-line !text-white">{t.services}</Link>
                 </div>
               </div>
             ))}
           </div>
 
           {total > 1 && (
-            <div className="mt-12 flex flex-wrap items-center gap-4" role="group" aria-label="Control de diapositivas">
-              <button type="button" onClick={() => go(active - 1)} aria-label="Diapositiva anterior" className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
+            <div className="mt-12 flex flex-wrap items-center gap-4" role="group" aria-label={t.controls}>
+              <button type="button" onClick={() => go(active - 1)} aria-label={t.prev} className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
                 <ChevronLeft size={20} aria-hidden="true" />
               </button>
-              <button type="button" onClick={() => go(active + 1)} aria-label="Diapositiva siguiente" className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
+              <button type="button" onClick={() => go(active + 1)} aria-label={t.next} className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
                 <ChevronRight size={20} aria-hidden="true" />
               </button>
               {!reduced && (
-                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pausar presentación' : 'Reanudar presentación'} className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
+                <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? t.pause : t.resume} className="flex h-11 w-11 items-center justify-center border-2 border-white text-white transition hover:bg-white hover:text-ducto">
                   {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
                 </button>
               )}
               <ol className="ml-2 flex gap-2">
                 {heroSlides.map((_, i) => (
                   <li key={i}>
-                    <button type="button" onClick={() => setActive(i)} aria-label={`Ir a la diapositiva ${i + 1}`} aria-current={i === active ? 'true' : undefined}
+                    <button type="button" onClick={() => setActive(i)} aria-label={t.goTo(i + 1)} aria-current={i === active ? 'true' : undefined}
                       className="relative block h-2 w-10 overflow-hidden bg-white/35">
                       {i === active && (
                         <span

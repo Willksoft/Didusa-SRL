@@ -53,7 +53,7 @@ export function Motion() {
         };
 
         // ---- Hero: la foto se desplaza más despacio que la página
-        const hero = main.querySelector<HTMLElement>('section[aria-roledescription="carrusel"]');
+        const hero = main.querySelector<HTMLElement>('section[data-carousel]');
         if (hero) {
           q(hero, '.hero-img').forEach((img) =>
             gsap.to(img, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } }));
@@ -155,7 +155,7 @@ export function Motion() {
         }
 
         // ---- Mapa: se abre como un círculo desde el centro
-        const map = ahead(main.querySelector<HTMLElement>('section[aria-label="Ubicación"]'));
+        const map = ahead(main.querySelector<HTMLElement>('section[data-section="map"]'));
         if (map) {
           const box = map.querySelector<HTMLElement>('.wrap > div');
           if (box) gsap.from(box, { clipPath: 'circle(0% at 50% 50%)', duration: 1.4, ease: 'power3.inOut', ...enter(box, { start: 'top 85%' }) });
@@ -170,7 +170,7 @@ export function Motion() {
         }
 
         // ---- Páginas interiores: los bloques de cada sección entran con una subida escalonada
-        if (!main.querySelector('section[aria-roledescription="carrusel"]')) {
+        if (!main.querySelector('section[data-carousel]')) {
           q(main, ':scope > section.fit').forEach((s) => {
             if (s.getAttribute('aria-labelledby') === 'urgent-title' || !ahead(s)) return;
             gsap.from(q(s, ':scope > .wrap > *'), { y: 44, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', ...enter(s, { start: 'top 85%' }) });

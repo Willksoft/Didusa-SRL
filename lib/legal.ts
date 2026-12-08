@@ -5,7 +5,7 @@ export interface LegalDoc { title: string; intro: string; updated: string; secti
 const EMPRESA = 'Didusa SRL';
 const CONTACTO = 'info@didusasrl.com o al +1 (829) 208-8107';
 
-export const PRIVACIDAD: LegalDoc = {
+const PRIVACIDAD: LegalDoc = {
   title: 'Política de privacidad',
   intro: `Esta página explica qué datos personales recoge ${EMPRESA} a través de www.didusasrl.com, para qué los usa y cómo puede usted consultarlos, corregirlos o pedir que se eliminen.`,
   updated: '8 de diciembre de 2026',
@@ -65,7 +65,7 @@ export const PRIVACIDAD: LegalDoc = {
   ],
 };
 
-export const TERMINOS: LegalDoc = {
+const TERMINOS: LegalDoc = {
   title: 'Términos de uso',
   intro: `Estas son las condiciones para usar www.didusasrl.com, el sitio web de ${EMPRESA}. Al navegar por el sitio usted las acepta.`,
   updated: '8 de diciembre de 2026',
@@ -109,4 +109,133 @@ export const TERMINOS: LegalDoc = {
       p: [`Si tiene dudas sobre estos términos, escriba a ${CONTACTO}.`],
     },
   ],
+};
+
+const COMPANY_EN = 'Didusa SRL';
+const CONTACT_EN = 'info@didusasrl.com or +1 (829) 208-8107';
+
+const PRIVACY_EN: LegalDoc = {
+  title: 'Privacy policy',
+  intro: `This page explains what personal data ${COMPANY_EN} collects through www.didusasrl.com, what we use it for, and how you can access it, correct it or ask us to delete it.`,
+  updated: 'December 8, 2026',
+  sections: [
+    {
+      h: 'Who is responsible',
+      p: [`${COMPANY_EN}, with offices at Residencial Sol Bávaro, Av. Barceló, Punta Cana, La Altagracia, Dominican Republic. For anything about your data, you can write to ${CONTACT_EN}.`],
+    },
+    {
+      h: 'What data we collect',
+      ul: [
+        'What you type into the contact form: name, phone number, email address (optional) and the message with your request.',
+        'What you share when you write or call us by WhatsApp, phone or email.',
+        'Minimal technical data that the server records when any web page loads, such as IP address, browser type and time of visit.',
+      ],
+    },
+    {
+      h: 'What we use it for',
+      ul: [
+        'Replying to your request and preparing quotes.',
+        'Following up on the projects and services you hire us for.',
+        'Keeping the site secure and knowing, in aggregate, which pages are visited most.',
+      ],
+      after: ['We do not sell your data or use it to send you third-party advertising.'],
+    },
+    {
+      h: 'Cookies and visit statistics',
+      p: [
+        'This site does not use advertising cookies or cross-site tracking. If we measure visits, we do so with aggregate statistics that do not identify individual people.',
+        'The map shown on some pages is served by Google Maps and may set its own cookies when it loads. If you follow a WhatsApp link, the conversation takes place on WhatsApp and is governed by that service\'s terms.',
+      ],
+    },
+    {
+      h: 'Who we share it with',
+      p: ['Only with the providers that keep the site and our communication with you running, and only for that purpose:'],
+      ul: [
+        'Vercel, which hosts the website.',
+        'Supabase, where the site content and contact form messages are stored.',
+        'WhatsApp (Meta), when you choose to contact us through that channel.',
+        'Google, which serves the location map.',
+      ],
+    },
+    {
+      h: 'How long we keep it',
+      p: ['We keep your data for as long as it takes to handle your request and, if you become a client, for the length of our business relationship and any period the law requires. You can ask us to delete it sooner.'],
+    },
+    {
+      h: 'Your rights',
+      p: [
+        `Law 172-13 of the Dominican Republic recognizes your right to access your data, rectify it, cancel it and object to its use. To exercise these rights, write to ${CONTACT_EN} with your name and what you need. We reply free of charge.`,
+      ],
+    },
+    {
+      h: 'Changes to this policy',
+      p: ['If we change how we handle your data, we will update this page and the date shown above.'],
+    },
+  ],
+};
+
+const TERMS_EN: LegalDoc = {
+  title: 'Terms of use',
+  intro: `These are the conditions for using www.didusasrl.com, the website of ${COMPANY_EN}. By browsing the site you accept them.`,
+  updated: 'December 8, 2026',
+  sections: [
+    {
+      h: 'What this site offers',
+      p: [`The site presents the services, projects and contact details of ${COMPANY_EN}. The information is a general guide: it is not a binding offer and does not replace a technical site visit.`],
+    },
+    {
+      h: 'Quotes and contracts',
+      p: ['Prices, timelines and scope for each job are set only in the written quote or contract we give you. Messages sent through the form or WhatsApp are requests for information and do not bind either party.'],
+    },
+    {
+      h: 'Ownership of content',
+      p: [
+        `The text, photographs, name and logo of ${COMPANY_EN} belong to the company or are used with permission. You are welcome to link to this site; to reproduce its content for any other purpose, please ask us for authorization.`,
+        'Client and brand names and logos shown on the site belong to their respective owners and appear only to identify completed projects.',
+      ],
+    },
+    {
+      h: 'Acceptable use',
+      ul: [
+        'Do not try to access restricted areas or interfere with how the site works.',
+        'Do not send false or offensive content through the form, or other people\'s data without their permission.',
+      ],
+    },
+    {
+      h: 'Links to other sites',
+      p: ['The site links to third-party services such as WhatsApp and Google Maps. We do not control their content or policies.'],
+    },
+    {
+      h: 'Liability',
+      p: ['We work to keep the information current and the site available, but we do not guarantee that it is free of errors or interruptions. Technical decisions about an installation should be made with a professional assessment of the specific case.'],
+    },
+    {
+      h: 'Governing law',
+      p: ['These terms are governed by the laws of the Dominican Republic.'],
+    },
+    {
+      h: 'Contact',
+      p: [`If you have questions about these terms, write to ${CONTACT_EN}.`],
+    },
+  ],
+};
+
+import type { Lang } from './i18n/config';
+
+export type LegalKind = 'privacy' | 'terms';
+
+/** Textos legales por idioma, más las etiquetas de la página. */
+export const LEGAL: Record<Lang, { docs: Record<LegalKind, LegalDoc>; updatedLabel: string; seeAlso: string; other: Record<LegalKind, { label: string; href: string }> }> = {
+  es: {
+    docs: { privacy: PRIVACIDAD, terms: TERMINOS },
+    updatedLabel: 'Última actualización',
+    seeAlso: 'Vea también',
+    other: { privacy: { label: 'Términos de uso', href: '/terminos' }, terms: { label: 'Política de privacidad', href: '/privacidad' } },
+  },
+  en: {
+    docs: { privacy: PRIVACY_EN, terms: TERMS_EN },
+    updatedLabel: 'Last updated',
+    seeAlso: 'See also',
+    other: { privacy: { label: 'Terms of use', href: '/terminos' }, terms: { label: 'Privacy policy', href: '/privacidad' } },
+  },
 };

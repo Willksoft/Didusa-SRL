@@ -24,6 +24,12 @@ import { ServiceItem, Feature, Testimonial, BlogPost, FAQItem, Project, PageHead
 // WhatsApp Configuration
 export const WHATSAPP_NUMBER = "+1 (829) 208-8107";
 export const WHATSAPP_LINK = "https://wa.me/18292088107?text=Hola,%20me%20gustaría%20solicitar%20más%20información%20sobre%20sus%20servicios%20de%20climatización%20y%20ductos.";
+export const WHATSAPP_MESSAGE: Record<'es' | 'en', string> = {
+  es: 'Hola, me gustaría solicitar más información sobre sus servicios de climatización y ductos.',
+  en: 'Hello, I would like more information about your HVAC and ductwork services.',
+};
+/** Enlace de WhatsApp con el mensaje inicial en el idioma de la persona. */
+export const whatsappLink = (lang: 'es' | 'en') => `https://wa.me/18292088107?text=${encodeURIComponent(WHATSAPP_MESSAGE[lang])}`;
 
 // Map for dynamic lookup and persistence
 export const ICON_MAP: Record<string, any> = {

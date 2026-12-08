@@ -10,9 +10,46 @@ import { slugify } from '../utils';
 import { Reveal } from './Reveal';
 import { AboutSection, WhyChooseUsSection } from './Features';
 import { CtaBanner, BottomBanner, MapSection, StatsSection } from './Sections';
-import { FEATURES, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
+import { FEATURES, whatsappLink, WHATSAPP_NUMBER } from '../constants';
+import { useLang, useT } from '../lib/i18n/context';
 import { ContactForm } from './ContactForm';
 import { Fit, H2, Wrap } from './ui';
+
+const es = {
+  servicesList: 'Lista de servicios',
+  quote: 'Solicitar cotización',
+  viewService: 'Ver detalle del servicio',
+  allProjects: 'Todos los proyectos',
+  offices: 'Nuestras oficinas',
+  doTitle: 'República Dominicana',
+  doHq: 'Sede central',
+  doAddress: 'Residencial Sol Bavaro, Av. Barceló, Punta Cana, República Dominicana. Servicio a nivel nacional e internacional.',
+  phones: 'Teléfonos',
+  jmTitle: 'Jamaica',
+  address: 'Dirección',
+  jmAddress: 'Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James',
+  phone: 'Teléfono',
+  website: 'Sitio web',
+  email: 'Correo corporativo',
+};
+const en: typeof es = {
+  servicesList: 'Services list',
+  quote: 'Request a quote',
+  viewService: 'View service details',
+  allProjects: 'All projects',
+  offices: 'Our offices',
+  doTitle: 'Dominican Republic',
+  doHq: 'Head office',
+  doAddress: 'Residencial Sol Bavaro, Av. Barceló, Punta Cana, Dominican Republic. Nationwide and international service.',
+  phones: 'Phone numbers',
+  jmTitle: 'Jamaica',
+  address: 'Address',
+  jmAddress: 'Half Moon Shopping Village, Unit 9 & 10, Rose Hall, Montego Bay, St. James',
+  phone: 'Phone',
+  website: 'Website',
+  email: 'Corporate email',
+};
+const COPY = { es, en };
 
 // Cabecera de página: título grande a la izquierda y la foto en una lámina biselada
 export const PageHeader = ({ title, subtitle, bgImage }: { title: string, subtitle: string, bgImage: string }) => (
@@ -51,6 +88,8 @@ export const AboutPageLogic = () => {
 };
 
 export const ServicesPageLogic = () => {
+  const t = useT(COPY);
+  const lang = useLang();
   const { services, pageHeaders } = useData();
   const header = pageHeaders['services'];
 
@@ -59,7 +98,7 @@ export const ServicesPageLogic = () => {
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <Fit tone="white" size="md" labelledBy="services-list-title">
         <Wrap>
-          <h2 id="services-list-title" className="sr-only">Lista de servicios</h2>
+          <h2 id="services-list-title" className="sr-only">{t.servicesList}</h2>
           <ul className="border-t-2 border-ducto">
             {services.map((s, idx) => (
               <li key={s.id} className="border-b border-chapa py-12 md:py-16">
@@ -82,8 +121,8 @@ export const ServicesPageLogic = () => {
                       </ul>
                     )}
                     <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                      <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-ducto">Solicitar cotización</a>
-                      <Link to={`/services/${slugify(s.title)}`} className="link-line">Ver detalle del servicio</Link>
+                      <a href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer" className="btn btn-ducto">{t.quote}</a>
+                      <Link to={`/services/${slugify(s.title)}`} className="link-line">{t.viewService}</Link>
                     </div>
                   </div>
                 </div>
@@ -99,6 +138,7 @@ export const ServicesPageLogic = () => {
 };
 
 export const ProjectsPageLogic = () => {
+  const t = useT(COPY);
   const { projects, pageHeaders } = useData();
   const header = pageHeaders['projects'];
 
@@ -107,7 +147,7 @@ export const ProjectsPageLogic = () => {
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <Fit tone="white" size="md" labelledBy="projects-list-title">
         <Wrap>
-          <h2 id="projects-list-title" className="sr-only">Todos los proyectos</h2>
+          <h2 id="projects-list-title" className="sr-only">{t.allProjects}</h2>
           <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
               <li key={p.id}>
@@ -129,6 +169,8 @@ export const ProjectsPageLogic = () => {
 };
 
 export const ContactPageLogic = () => {
+    const t = useT(COPY);
+    const lang = useLang();
     const { pageHeaders } = useData();
     const header = pageHeaders['contact'];
 
@@ -139,19 +181,19 @@ export const ContactPageLogic = () => {
             <Wrap>
                 <div className="grid gap-14 lg:grid-cols-12">
                     <div className="lg:col-span-5">
-                        <h2 id="contact-offices-title" className="display text-3xl" style={{ fontStretch: '112%' }}>Nuestras oficinas</h2>
+                        <h2 id="contact-offices-title" className="display text-3xl" style={{ fontStretch: '112%' }}>{t.offices}</h2>
                         <div className="mt-8 border-t-2 border-ducto">
                             <section aria-labelledby="office-do" className="border-b border-chapa py-8">
-                                <h3 id="office-do" className="display text-xl" style={{ fontStretch: '112%' }}>República Dominicana</h3>
+                                <h3 id="office-do" className="display text-xl" style={{ fontStretch: '112%' }}>{t.doTitle}</h3>
                                 <dl className="mt-4 space-y-4 text-acero">
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Sede central</span></dt>
-                                        <dd>Residencial Sol Bavaro, Av. Barceló, Punta Cana, República Dominicana. Servicio a nivel nacional e internacional.</dd>
+                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">{t.doHq}</span></dt>
+                                        <dd>{t.doAddress}</dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfonos</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">{t.phones}</span></dt>
                                         <dd>
-                                            <a className="link-line font-semibold text-ducto" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER} (WhatsApp)</a><br />
+                                            <a className="link-line font-semibold text-ducto" href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER} (WhatsApp)</a><br />
                                             <a className="link-line" href="tel:+18096628574">+1 (809) 662-8574</a>
                                         </dd>
                                     </div>
@@ -159,25 +201,25 @@ export const ContactPageLogic = () => {
                             </section>
 
                             <section aria-labelledby="office-jm" className="border-b border-chapa py-8">
-                                <h3 id="office-jm" className="display text-xl" style={{ fontStretch: '112%' }}>Jamaica</h3>
+                                <h3 id="office-jm" className="display text-xl" style={{ fontStretch: '112%' }}>{t.jmTitle}</h3>
                                 <dl className="mt-4 space-y-4 text-acero">
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Dirección</span></dt>
-                                        <dd>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</dd>
+                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">{t.address}</span></dt>
+                                        <dd>{t.jmAddress}</dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfono</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">{t.phone}</span></dt>
                                         <dd><a className="link-line font-semibold text-ducto" href="tel:+18768263246">+1 (876) 826-3246</a></dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-azul"><Globe size={18} aria-hidden="true" /><span className="sr-only">Sitio web</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Globe size={18} aria-hidden="true" /><span className="sr-only">{t.website}</span></dt>
                                         <dd><a className="link-line font-semibold text-ducto" href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer">didusajamaica.com</a></dd>
                                     </div>
                                 </dl>
                             </section>
 
                             <section aria-labelledby="office-mail" className="border-b border-chapa py-8">
-                                <h3 id="office-mail" className="display text-xl" style={{ fontStretch: '112%' }}>Correo corporativo</h3>
+                                <h3 id="office-mail" className="display text-xl" style={{ fontStretch: '112%' }}>{t.email}</h3>
                                 <p className="mt-4 flex items-start gap-3 text-acero">
                                     <Briefcase size={18} aria-hidden="true" className="mt-0.5 flex-none text-azul" />
                                     <a href="mailto:info@didusasrl.com" className="link-line break-all font-semibold text-ducto">info@didusasrl.com</a>

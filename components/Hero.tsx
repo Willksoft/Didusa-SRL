@@ -194,7 +194,7 @@ const Hero = () => {
     <section
       aria-roledescription="carrusel"
       aria-label="Presentación de servicios"
-      className="relative min-h-[36rem] md:min-h-[580px] w-full flex flex-col justify-between"
+      className="relative min-h-[38rem] md:min-h-[640px] w-full flex flex-col justify-between"
     >
       
       {/* Background Images Layer with rounded bottom corners and overflow-hidden */}
@@ -245,12 +245,12 @@ const Hero = () => {
             )}
 
             {/* Headline - Dual color styling to mirror reference */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-extrabold text-white mb-4 leading-[1.15] tracking-tight motion-safe:animate-[fadeInUp_1s_ease-out_0.2s] drop-shadow-md [text-wrap:balance]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-extrabold text-white mb-5 leading-[1.08] tracking-tight motion-safe:animate-[fadeInUp_1s_ease-out_0.2s] drop-shadow-md [text-wrap:balance]">
               {main} <span className="text-blue-400 font-extrabold">{accent}</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base text-gray-100 mb-10 font-normal max-w-2xl leading-relaxed motion-safe:animate-[fadeInUp_1s_ease-out_0.4s]">
+            <p className="text-base sm:text-lg text-gray-100 mb-10 font-normal max-w-2xl leading-relaxed motion-safe:animate-[fadeInUp_1s_ease-out_0.4s]">
               {currentSlide.subtitle}
             </p>
 
@@ -279,7 +279,7 @@ const Hero = () => {
 
       {/* Floating Features Bar - raise overlapping card structure exactly like reference */}
       <div className="relative z-30 w-full px-6 lg:px-12 max-w-7xl mx-auto -mb-16 md:-mb-20 hidden md:block">
-        <div className="bg-white rounded-3xl p-6 md:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-gray-100 flex flex-col md:flex-row justify-between gap-6 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+        <div className="bg-white rounded-3xl p-6 md:p-8 lg:p-10 shadow-[0_30px_80px_rgba(10,17,40,0.18)] border border-slate-100 flex flex-col md:flex-row justify-between gap-6 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-gray-100">
           {heroFeatures.map((feature, idx) => (
             <div key={idx} className="flex-1 flex items-start px-4 first:pl-0 last:pr-0 pt-4 md:pt-0">
                {/* Rounded icon wrapper */}

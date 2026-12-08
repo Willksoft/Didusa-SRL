@@ -1,504 +1,413 @@
-
-import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Phone, Check, ClipboardList, PenTool, Wrench, ShieldCheck, MapPin, Globe } from 'lucide-react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, Phone, MapPin, Globe, ClipboardList, PenTool, Wrench, ShieldCheck, Star } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { Reveal } from './Reveal';
-import { Link } from 'react-router-dom';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
 import { slugify } from '../utils';
+import { Container, Eyebrow, SectionHeading, btnPrimary, btnLight, btnGhost, btnGhostInvert } from './ui';
 
+/* ---------------------------------------------------------------- Brands */
 export const BrandsSection = () => {
   const { clientBrands } = useData();
   return (
-      <section className="pt-12 md:pt-36 pb-12 bg-white border-b border-gray-100 overflow-hidden">
-         <div className="container mx-auto px-6 mb-8 text-center">
-            <h3 className="text-xl font-bold text-gray-400 uppercase tracking-widest">Nuestros Clientes de Confianza</h3>
-         </div>
-         <div className="flex relative overflow-hidden group">
-            <div className="flex animate-marquee whitespace-nowrap items-center">
-               {clientBrands.concat(clientBrands).map((brand, idx) => (
-                  <div key={idx} className="mx-12 flex items-center justify-center min-w-[150px]">
-                     {brand.logo ? (
-                         <img src={brand.logo} alt={brand.name} className="h-20 md:h-24 w-auto object-contain opacity-60 hover:opacity-100 transition duration-300 filter grayscale hover:grayscale-0" />
-                     ) : (
-                        <span className="text-2xl font-bold text-gray-300 hover:text-primary transition-colors cursor-default">
-                            {brand.name}
-                        </span>
-                     )}
-                  </div>
-               ))}
-            </div>
-            <div className="flex absolute top-0 animate-marquee2 whitespace-nowrap items-center">
-               {clientBrands.concat(clientBrands).map((brand, idx) => (
-                  <div key={idx} className="mx-12 flex items-center justify-center min-w-[150px]">
-                      {brand.logo ? (
-                         <img src={brand.logo} alt={brand.name} className="h-20 md:h-24 w-auto object-contain opacity-60 hover:opacity-100 transition duration-300 filter grayscale hover:grayscale-0" />
-                     ) : (
-                        <span className="text-2xl font-bold text-gray-300 hover:text-primary transition-colors cursor-default">
-                            {brand.name}
-                        </span>
-                     )}
-                  </div>
-               ))}
-            </div>
-         </div>
-      </section>
+    <section aria-labelledby="brands-title" className="border-b border-slate-100 bg-white pb-14 pt-16 md:pt-40">
+      <Container>
+        <h2 id="brands-title" className="text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+          Empresas que confían en nosotros
+        </h2>
+        <ul className="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+          {clientBrands.map((brand, idx) => (
+            <li key={brand.id ?? idx} className="flex items-center justify-center">
+              {brand.logo ? (
+                <img
+                  src={brand.logo}
+                  alt={brand.name}
+                  height={64}
+                  loading="lazy"
+                  className="h-12 w-auto max-w-[9rem] object-contain opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-14"
+                />
+              ) : (
+                <span className="text-xl font-bold text-slate-400">{brand.name}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 };
 
+/* ------------------------------------------------------------------- CTA */
 export const CtaBanner = () => (
-  <section className="relative py-32 bg-fixed bg-cover bg-center" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1513262627961-c67b2049e32a?q=80&w=2070&auto=format&fit=crop)' }}>
-    <div className="absolute inset-0 bg-gray-900/80"></div>
-    <div className="container mx-auto px-6 relative z-10">
-      <div className="flex flex-col lg:flex-row items-center">
-        <div className="lg:w-1/2 text-white">
-          <Reveal direction="left">
-            <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block backdrop-blur-sm">
-              Expertos HVAC
-            </span>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              Somos Didusa SRL, especializados en servicios técnicos para proyectos de gran escala.
+  <section className="bg-white py-10 md:py-16">
+    <Container>
+      <div className="relative overflow-hidden rounded-3xl bg-ink">
+        <img
+          src="https://images.unsplash.com/photo-1513262627961-c67b2049e32a?q=80&w=2070&auto=format&fit=crop"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={2070}
+          height={1380}
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/40" />
+        <div className="relative grid items-center gap-10 px-6 py-14 sm:px-12 md:py-20 lg:grid-cols-5 lg:px-16">
+          <Reveal direction="left" className="lg:col-span-3">
+            <Eyebrow invert>Expertos HVAC</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Servicios técnicos para proyectos de gran escala
             </h2>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-block bg-secondary hover:bg-blue-600 text-white px-8 py-3.5 rounded font-semibold transition shadow-lg shadow-blue-500/30">
-              Solicitar Cotización
-            </a>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Cuéntenos su proyecto y le preparamos una propuesta con diseño, instalación y mantenimiento.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={btnLight}>
+                <Phone size={16} aria-hidden="true" /> Solicitar cotización
+              </a>
+              <Link to="/projects" className={btnGhostInvert}>Ver proyectos</Link>
+            </div>
           </Reveal>
         </div>
-        <div className="lg:w-1/2 mt-12 lg:mt-0 flex justify-end">
-           {/* Image placeholder for team or project */}
-           <Reveal direction="right" className="relative">
-              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=600&auto=format&fit=crop" className="rounded-lg shadow-2xl max-w-sm border-4 border-white/10" alt="Team Work" />
-           </Reveal>
-        </div>
       </div>
-    </div>
+    </Container>
   </section>
 );
+
+/* --------------------------------------------------------------- Process */
+const STEPS = [
+  { title: 'Evaluación', text: 'Visita técnica y levantamiento de necesidades del proyecto.', icon: ClipboardList },
+  { title: 'Diseño', text: 'Planificación de ductos y sistemas a la medida de cada espacio.', icon: PenTool },
+  { title: 'Instalación', text: 'Montaje con estándares de calidad y seguridad industrial.', icon: Wrench },
+  { title: 'Mantenimiento', text: 'Soporte continuo y atención de emergencias las 24 horas.', icon: ShieldCheck },
+];
 
 export const ProcessSection = () => (
-  <section className="py-24 bg-white">
-    <div className="container mx-auto px-6 text-center">
-       <Reveal>
-         <span className="bg-gray-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
-            Metodología
-          </span>
-       </Reveal>
-      <Reveal delay={100}>
-        <h2 className="text-4xl font-bold text-dark mb-16">Cómo Trabajamos</h2>
-      </Reveal>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[
-          { step: 1, title: 'Evaluación', color: 'bg-blue-600', icon: ClipboardList },
-          { step: 2, title: 'Diseño', color: 'bg-blue-700', icon: PenTool },
-          { step: 3, title: 'Instalación', color: 'bg-blue-800', icon: Wrench },
-          { step: 4, title: 'Mantenimiento', color: 'bg-blue-900', icon: ShieldCheck },
-        ].map((item, idx) => (
-          <Reveal key={item.step} delay={idx * 200} className={`${item.color} text-white p-8 rounded shadow-lg transform hover:-translate-y-2 transition duration-300 group`}>
-            <div className="flex justify-center mb-4">
-              <div className="bg-white/20 p-3 rounded-full group-hover:scale-110 transition-transform">
-                <item.icon size={32} />
+  <section className="bg-surface py-20 md:py-28">
+    <Container>
+      <SectionHeading eyebrow="Metodología" title="Cómo trabajamos" description="Un proceso claro en cuatro fases, del primer contacto al mantenimiento." align="center" />
+      <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <span aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-primary/10 via-primary/40 to-primary/10 lg:block" />
+        {STEPS.map((step, idx) => (
+          <li key={step.title}>
+            <Reveal delay={idx * 100} className="relative h-full">
+              <div className="flex h-full flex-col items-start rounded-2xl border border-slate-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/10 lg:items-center lg:text-center">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 ring-8 ring-surface lg:-mt-12 lg:bg-primary">
+                  <step.icon size={24} aria-hidden="true" />
+                </div>
+                <span className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Fase {idx + 1}</span>
+                <h3 className="mt-1 text-xl font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.text}</p>
               </div>
-            </div>
-            <div className="text-xs font-semibold opacity-75 mb-2">Fase {item.step}</div>
-            <h3 className="text-xl font-bold">{item.title}</h3>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
-      </div>
-    </div>
+      </ol>
+    </Container>
   </section>
 );
 
+/* -------------------------------------------------------------- Projects */
 export const ProjectsSection = () => {
   const { projects } = useData();
-
   return (
-      <section id="projects" className="py-24 bg-dark text-white">
-        <div className="container mx-auto px-6">
-           <div className="text-center mb-16">
-              <Reveal>
-                 <span className="bg-white/10 text-blue-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block backdrop-blur-sm">
-                  Portafolio
-                </span>
+    <section id="projects" className="bg-ink py-20 text-white md:py-28">
+      <Container>
+        <SectionHeading
+          invert
+          eyebrow="Portafolio"
+          title="Proyectos destacados"
+          description="Una muestra de nuestra experiencia entregando soluciones de calidad en República Dominicana."
+          action={<Link to="/projects" className={btnGhostInvert}>Ver todos <ArrowRight size={16} aria-hidden="true" /></Link>}
+        />
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(0, 6).map((project, idx) => (
+            <li key={project.id}>
+              <Reveal delay={idx * 80}>
+                <Link
+                  to={`/projects/${slugify(project.title)}`}
+                  className="group relative block aspect-[4/3] overflow-hidden rounded-2xl bg-slate-800"
+                >
+                  <img
+                    src={project.image}
+                    alt=""
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  {/* Caption is always visible: hover-only captions are invisible on touch screens */}
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{project.category}</span>
+                      <h3 className="mt-1 text-lg font-bold leading-snug text-white">{project.title}</h3>
+                    </div>
+                    <span aria-hidden="true" className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition group-hover:bg-white group-hover:text-ink">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </div>
+                </Link>
               </Reveal>
-              <Reveal delay={100}>
-                <h2 className="text-4xl font-bold mb-4">Proyectos Destacados</h2>
-                <p className="text-gray-400 max-w-2xl mx-auto">
-                  Una muestra de nuestra experiencia entregando soluciones de calidad en toda la República Dominicana.
-                </p>
-              </Reveal>
-           </div>
-           
-           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.map((project, idx) => (
-                 <Reveal key={project.id} delay={idx * 150}>
-                    <Link to={`/projects/${slugify(project.title)}`} className="block group relative overflow-hidden rounded-lg cursor-pointer h-72 bg-gray-800">
-                       <img 
-                          src={project.image} 
-                          alt={project.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                       />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                          <span className="text-blue-400 text-xs font-bold uppercase tracking-wider mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
-                             {project.category}
-                          </span>
-                          <h3 className="text-xl font-bold text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-200">
-                             {project.title}
-                          </h3>
-                       </div>
-                    </Link>
-                 </Reveal>
-              ))}
-           </div>
-           
-           <Reveal delay={300} className="text-center mt-12">
-              <Link to="/projects" className="inline-block border border-white/20 hover:bg-white hover:text-dark text-white px-8 py-3 rounded font-semibold transition">
-                 Ver Todos los Proyectos
-              </Link>
-           </Reveal>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 };
 
-export const StatsSection = () => (
-  <section className="py-24 bg-white overflow-hidden">
-    <div className="container mx-auto px-6">
-      <div className="flex flex-col lg:flex-row items-center gap-16">
-        <div className="lg:w-1/2">
-           <Reveal direction="left">
-             <span className="bg-gray-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
-                Nuestra Trayectoria
-             </span>
-            <h2 className="text-4xl font-bold text-dark mb-6">Compromiso con la Calidad y Seguridad</h2>
-            <p className="text-gray-500 mb-8 leading-relaxed">
-              En Didusa SRL, cada proyecto es una oportunidad para demostrar nuestra excelencia. Trabajamos con los más altos estándares para garantizar la durabilidad y eficiencia de nuestras instalaciones en hoteles, industrias y residencias.
+/* ----------------------------------------------------------------- Stats */
+export const StatsSection = () => {
+  const { projects } = useData();
+  const stats = [
+    { value: '10+', label: 'Años de experiencia' },
+    { value: '2', label: 'Países: Rep. Dominicana y Jamaica' },
+    { value: '24/7', label: 'Atención de emergencias' },
+    { value: `${projects.length || '—'}`, label: 'Proyectos destacados' },
+  ];
+  return (
+    <section className="bg-white py-20 md:py-28">
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal direction="left">
+            <Eyebrow>Nuestra trayectoria</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+              Compromiso con la calidad y la seguridad
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Cada proyecto es una oportunidad para demostrar excelencia. Trabajamos con altos estándares para garantizar la durabilidad y eficiencia de nuestras instalaciones en hoteles, industrias y residencias.
             </p>
-            <div className="bg-primary text-white p-6 rounded inline-block text-center min-w-[200px]">
-              <div className="text-4xl font-bold mb-1">10+</div>
-              <div className="text-xs opacity-80 uppercase tracking-wide">Años de Experiencia</div>
-            </div>
-           </Reveal>
+            <Link to="/contact" className={`${btnPrimary} mt-8`}>Hablar con un especialista <ArrowRight size={16} aria-hidden="true" /></Link>
+          </Reveal>
+          <dl className="grid grid-cols-2 gap-4">
+            {stats.map((s, idx) => (
+              <Reveal key={s.label} delay={idx * 100}>
+                <div className="h-full rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8">
+                  <dd className="order-1 text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">{s.value}</dd>
+                  <dt className="mt-2 text-sm font-medium leading-snug text-slate-600">{s.label}</dt>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
         </div>
-        <div className="lg:w-1/2 grid grid-cols-2 gap-4">
-           <Reveal direction="up" delay={200}><img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=500" className="rounded-lg mb-8" alt="Project 1" /></Reveal>
-           <Reveal direction="up" delay={400} className="relative pt-12">
-              <div className="bg-white p-6 shadow-xl rounded-lg absolute -top-4 -left-12 z-10 flex flex-col items-center justify-center text-center w-40">
-                 <div className="text-3xl font-bold text-dark">100<span className="text-xs align-top">%</span></div>
-                 <div className="text-[10px] text-gray-500 uppercase">Compromiso</div>
-              </div>
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=500" className="rounded-lg" alt="Project 2" />
-           </Reveal>
-        </div>
-      </div>
-    </div>
-  </section>
-);
+      </Container>
+    </section>
+  );
+};
 
+/* ---------------------------------------------------------- Testimonials */
 export const TestimonialsSection = () => {
   const { testimonials } = useData();
   return (
-      <section className="py-24 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-             <Reveal>
-               <span className="bg-white text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block shadow-sm">
-                  Clientes
-               </span>
-             </Reveal>
-            <Reveal delay={100}>
-              <h2 className="text-4xl font-bold text-dark">Lo que dicen de nosotros</h2>
-            </Reveal>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, idx) => (
-              <Reveal key={t.id} delay={idx * 200}>
-                <div className="bg-white p-8 rounded shadow-sm hover:shadow-md transition text-center border-t-4 border-transparent hover:border-secondary h-full">
-                  <div className="text-secondary text-4xl leading-none mb-4 font-serif">“</div>
-                  <div className="w-16 h-16 mx-auto rounded-full overflow-hidden mb-4">
-                    <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
+    <section className="bg-surface py-20 md:py-28">
+      <Container>
+        <SectionHeading eyebrow="Clientes" title="Lo que dicen de nosotros" align="center" />
+        <ul className="grid gap-6 md:grid-cols-3">
+          {testimonials.map((t, idx) => (
+            <li key={t.id}>
+              <Reveal delay={idx * 120} className="h-full">
+                <figure className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8">
+                  <div className="flex gap-0.5 text-amber-400" role="img" aria-label={`${t.rating} de 5 estrellas`}>
+                    {[...Array(t.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}
                   </div>
-                  <h4 className="font-bold text-dark">{t.name}</h4>
-                  <div className="text-xs text-gray-400 uppercase mb-4">{t.role}</div>
-                  <p className="text-gray-500 text-sm italic">"{t.content}"</p>
-                  <div className="flex justify-center space-x-1 mt-4 text-yellow-400 text-xs">
-                     {[...Array(t.rating)].map((_, i) => <span key={i}>★</span>)}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-  );
-};
-
-export const FAQSection = () => {
-  const { faqItems } = useData();
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  return (
-    <section className="py-24 bg-white">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-12">
-            <Reveal>
-              <span className="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
-               Preguntas Frecuentes
-             </span>
-            </Reveal>
-          <Reveal delay={100}>
-            <h2 className="text-4xl font-bold text-dark">¿Tienes dudas?</h2>
-          </Reveal>
-        </div>
-
-        <div className="max-w-3xl mx-auto space-y-4">
-            {faqItems.map((item, index) => (
-               <Reveal key={index} delay={index * 100} direction="up">
-                 <div className="border border-gray-100 rounded-lg p-2 bg-gray-50/50 hover:bg-white transition-colors duration-300">
-                    <button 
-                    className="w-full flex justify-between items-center py-4 px-4 text-left focus:outline-none"
-                    onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                    >
-                    <span className={`font-semibold text-lg ${openIndex === index ? 'text-primary' : 'text-dark'}`}>{item.question}</span>
-                    {openIndex === index ? <ChevronUp size={20} className="text-primary" /> : <ChevronDown size={20} className="text-gray-400" />}
-                    </button>
-                    <div className={`overflow-hidden transition-all duration-300 px-4 ${openIndex === index ? 'max-h-96 pb-4' : 'max-h-0'}`}>
-                        <p className="text-gray-600 leading-relaxed">{item.answer}</p>
+                  <blockquote className="mt-5 flex-1 text-base leading-relaxed text-slate-700">“{t.content}”</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-6">
+                    <img src={t.image} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full object-cover" />
+                    <div>
+                      <div className="font-bold text-ink">{t.name}</div>
+                      <div className="text-xs text-slate-500">{t.role}</div>
                     </div>
-                 </div>
-               </Reveal>
-            ))}
-        </div>
-
-        <Reveal delay={200} className="text-center mt-12 pt-8 border-t border-gray-100">
-            <p className="text-gray-500 mb-4">¿Aún necesitas ayuda?</p>
-            <a 
-                href={WHATSAPP_LINK} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="inline-flex items-center justify-center gap-3 bg-white border border-gray-200 shadow-sm text-dark font-bold py-3 px-8 rounded-full hover:bg-gray-50 transition group"
-            >
-                <div className="bg-green-100 p-2 rounded-full group-hover:bg-green-200 transition">
-                    <Phone size={18} className="text-green-600" />
-                </div>
-                <span>{WHATSAPP_NUMBER}</span>
-            </a>
-        </Reveal>
-      </div>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
   );
 };
 
+/* ------------------------------------------------------------------- FAQ */
+export const FAQSection = () => {
+  const { faqItems } = useData();
+  return (
+    <section className="bg-surface py-20 md:py-28">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <Eyebrow>Preguntas frecuentes</Eyebrow>
+            <h2 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl">¿Tienes dudas?</h2>
+            <p className="mt-4 text-slate-600">Si no encuentras tu respuesta, escríbenos y te atendemos directamente.</p>
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-6`}>
+              <Phone size={16} aria-hidden="true" /> {WHATSAPP_NUMBER}
+            </a>
+          </Reveal>
+          {/* Native disclosure widgets: keyboard, screen-reader and find-in-page support for free;
+              the shared name makes them an exclusive accordion */}
+          <div className="space-y-3 lg:col-span-8">
+            {faqItems.map((item, index) => (
+              <details
+                key={index}
+                name="faq"
+                open={index === 0}
+                className="group rounded-2xl border border-slate-200 bg-white transition open:border-primary/30 open:shadow-lg open:shadow-ink/5"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left text-base font-bold text-ink marker:content-none [&::-webkit-details-marker]:hidden sm:text-lg">
+                  {item.question}
+                  <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-slate-100 text-lg leading-none text-primary transition group-open:rotate-45 group-open:bg-primary group-open:text-white">+</span>
+                </summary>
+                <p className="px-6 pb-6 leading-relaxed text-slate-600">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+};
+
+/* ------------------------------------------------------------------ News */
 export const NewsSection = () => {
   const { blogPosts } = useData();
   return (
-      <section id="blog" className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-              <Reveal>
-                <span className="bg-gray-100 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
-                  Blog y Noticias
-                </span>
-              </Reveal>
-            <Reveal delay={100}>
-              <h2 className="text-4xl font-bold text-dark">Novedades del Sector</h2>
-            </Reveal>
-          </div>
-    
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogPosts.map((post, idx) => (
-              <Reveal key={post.id} delay={idx * 200}>
-                <div className="group cursor-pointer flex flex-col h-full">
-                  <div className="relative overflow-hidden rounded-lg mb-6">
-                    <img 
-                      src={post.image} 
-                      alt={post.title} 
-                      className="w-full h-64 object-cover transform group-hover:scale-110 transition duration-700 bg-gray-200"
-                    />
-                    <div className="absolute top-4 right-4 bg-secondary text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
-                      {post.category}
-                    </div>
+    <section id="blog" className="bg-white py-20 md:py-28">
+      <Container>
+        <SectionHeading
+          eyebrow="Blog y noticias"
+          title="Novedades del sector"
+          action={<Link to="/blog" className={btnGhost}>Ver el blog <ArrowRight size={16} aria-hidden="true" /></Link>}
+        />
+        <ul className="grid gap-8 md:grid-cols-3">
+          {blogPosts.slice(0, 3).map((post, idx) => (
+            <li key={post.id}>
+              <Reveal delay={idx * 100} className="h-full">
+                <article className="group relative flex h-full flex-col">
+                  <div className="relative overflow-hidden rounded-2xl bg-slate-200">
+                    <img src={post.image} alt="" width={800} height={500} loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary shadow">{post.category}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-dark mb-3 group-hover:text-secondary transition line-clamp-2">
-                    {post.title}
+                  <h3 className="mt-5 line-clamp-2 text-xl font-bold leading-snug text-ink transition group-hover:text-primary">
+                    <Link to={`/blog/${post.id}`} className="after:absolute after:inset-0">{post.title}</Link>
                   </h3>
-                  <p className="text-gray-500 text-sm mb-4 line-clamp-3">
-                    {post.excerpt}
-                  </p>
-                  <div className="mt-auto">
-                    <Link to={`/blog/${post.id}`} className="inline-block text-center text-sm font-semibold bg-gray-100 px-4 py-2 rounded hover:bg-gray-200 transition">
-                      Leer artículo
-                    </Link>
-                  </div>
-                </div>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
+                  <span aria-hidden="true" className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-primary">Leer artículo <ArrowRight size={16} /></span>
+                </article>
               </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-  );
-};
-
-export const MapSection = () => (
-  <section className="h-96 w-full relative">
-    <iframe 
-      src="https://www.google.com/maps/embed?pb=!1m12!1m8!1m3!1d60497.639117290615!2d-68.3971127!3d18.6144614!3m2!1i1024!2i768!4f13.1!2m1!1sdidusa!5e0!3m2!1ses-419!2sdo!4v1765568162199!5m2!1ses-419!2sdo"
-      width="100%" 
-      height="100%" 
-      style={{ border: 0 }} 
-      allowFullScreen 
-      loading="lazy" 
-      referrerPolicy="no-referrer-when-downgrade"
-      className="filter grayscale hover:grayscale-0 transition duration-700"
-    ></iframe>
-    <div className="absolute top-6 left-6 z-10 bg-white/90 backdrop-blur px-4 py-2 rounded shadow text-dark font-bold text-sm hidden md:block">
-        DISEÑO E INSTALACIONES DE DUCTO DIDUSA S.R.L.
-    </div>
-    <div className="absolute bottom-6 left-6 z-10">
-       <a 
-         href="https://share.google/ywGkH0uL7C7lKnZRn" 
-         target="_blank" 
-         rel="noopener noreferrer"
-         className="bg-white text-primary px-6 py-3 rounded shadow-lg font-bold hover:bg-gray-50 transition flex items-center gap-2 border border-gray-100"
-       >
-         <MapPin size={20} className="text-secondary" />
-         Ver Ubicación Exacta
-       </a>
-    </div>
-  </section>
-);
-
-export const BottomBanner = () => (
-   <section className="relative">
-      <div className="h-64 md:h-80 overflow-hidden">
-         <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover" alt="Call us" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/80 to-primary flex items-center justify-end">
-         <div className="container mx-auto px-6 flex justify-end">
-             <div className="bg-primary p-8 md:p-12 text-center text-white rounded-l-lg shadow-2xl max-w-lg">
-                <div className="text-xs uppercase font-bold opacity-80 mb-2">24 Horas y Emergencias</div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-xl md:text-2xl font-bold">
-                   <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-blue-200">
-                     <Phone size={24}/>
-                     <span>{WHATSAPP_NUMBER}</span>
-                   </a>
-                   <div>
-                     <span>+1 (809) 662-8574</span>
-                   </div>
-                </div>
-             </div>
-         </div>
-      </div>
-      <div className="bg-primary py-8">
-         <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
-            <div className="flex items-center space-x-2 text-white mb-4 md:mb-0">
-               <div className="bg-white/20 p-1 rounded-full"><Check size={16} /></div>
-               <span className="font-semibold">Calidad, Seguridad e Innovación en cada proyecto</span>
-            </div>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-block bg-secondary hover:bg-white hover:text-secondary text-white px-6 py-2 rounded text-sm font-semibold transition">
-               Contáctanos por WhatsApp
-            </a>
-         </div>
-      </div>
-   </section>
-);
-
-export const JamaicaSection = () => {
-  return (
-    <section className="py-24 bg-gray-50 border-t border-b border-gray-100 overflow-hidden">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          <div className="lg:w-1/2 w-full">
-            <Reveal direction="left">
-              <span className="bg-secondary/10 text-secondary text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">
-                Nueva Expansión Internacional
-              </span>
-              <h2 className="text-4xl lg:text-5xl font-bold text-dark mb-6 leading-tight">
-                ¡Didusa SRL ahora está en Jamaica!
-              </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                Nos enorgullece anunciar el inicio de nuestras operaciones en territorio jamaicano. Llevamos más de una década de experiencia técnica y excelencia como líderes de confianza en diseño e instalación de ductos, climatización (HVAC), aislamiento térmico, acabados de sheetrock y fontanería profesional.
-              </p>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Nuestra nueva sede en Bahía de Montego está diseñada para brindar apoyo directo y continuo a los grandes complejos hoteleros, desarrolladores residenciales, proyectos comerciales e industriales del país.
-              </p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-8 rounded-xl border border-gray-100 shadow-sm">
-                <div>
-                  <h4 className="font-bold text-dark mb-2 flex items-center gap-2 text-base">
-                    <MapPin className="text-secondary" size={18} />
-                    Dirección
-                  </h4>
-                  <p className="text-sm text-gray-500 leading-relaxed">
-                    Half Moon Shopping Village<br />
-                    Unidad n.° 9 y 10, Rose Hall<br />
-                    Bahía de Montego, St. James
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-dark mb-2 flex items-center gap-2 text-base">
-                    <Phone className="text-secondary" size={18} />
-                    Contacto Directo
-                  </h4>
-                  <p className="text-sm text-gray-400">Teléfono Oficina:</p>
-                  <a href="tel:+18768263246" className="text-lg font-bold text-dark hover:text-secondary transition block mb-1">
-                    +1 (876) 826-3246
-                  </a>
-                  <span className="text-xs bg-green-50 text-green-700 font-semibold px-2 py-0.5 rounded border border-green-100 inline-block">
-                    Soporte e Ingeniería
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                <a 
-                  href="https://didusajamaica.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-teal-500 to-green-600 hover:from-teal-600 hover:to-green-700 text-white font-bold px-7 py-3 rounded-xl transition duration-300 shadow-lg shadow-teal-500/10 hover:shadow-xl active:scale-95 text-sm"
-                >
-                  <Globe size={16} />
-                  Visitar didusajamaica.com
-                </a>
-                <span className="text-xs text-gray-400 font-medium sm:max-w-xs leading-relaxed animate-[fadeIn_1s_ease-out]">
-                  Explore nuestro portal oficial exclusivo para operaciones y proyectos en Jamaica.
-                </span>
-              </div>
-            </Reveal>
-          </div>
-          <div className="lg:w-1/2 w-full relative">
-            <Reveal direction="right">
-              {/* Main Image */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
-                <img 
-                  src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=800&auto=format&fit=crop" 
-                  alt="Resort en Jamaica" 
-                  className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent"></div>
-                
-                {/* Text Badge absolute bottom */}
-                <div className="absolute bottom-8 left-8 right-8 text-white z-10">
-                  <span className="text-xs font-bold uppercase tracking-wider text-secondary mb-2 block">Creciendo Juntos</span>
-                  <p className="text-2xl font-bold font-sans drop-shadow-md">
-                    Comprometidos con el desarrollo de proyectos hoteleros y comerciales en el Caribe.
-                  </p>
-                </div>
-              </div>
-
-              {/* Float badge */}
-              <div className="absolute -top-6 -right-6 md:right-10 bg-primary text-white p-6 rounded-2xl shadow-xl flex items-center gap-4 max-w-xs border border-white/10 select-none">
-                <div className="text-3xl font-bold bg-white/15 p-3 rounded-xl border border-white/10">🇯🇲</div>
-                <div className="flex-1">
-                  <h4 className="font-bold text-sm">Didusa Jamaica</h4>
-                  <p className="text-xs opacity-85 leading-tight">Servicios electromecánicos integrales y construcción.</p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
   );
 };
+
+/* ------------------------------------------------------------------- Map */
+export const MapSection = () => (
+  <section aria-label="Ubicación" className="relative h-96 w-full">
+    <iframe
+      title="Mapa de la ubicación de Didusa SRL en Punta Cana"
+      src="https://www.google.com/maps/embed?pb=!1m12!1m8!1m3!1d60497.639117290615!2d-68.3971127!3d18.6144614!3m2!1i1024!2i768!4f13.1!2m1!1sdidusa!5e0!3m2!1ses-419!2sdo!4v1765568162199!5m2!1ses-419!2sdo"
+      width="100%"
+      height="100%"
+      style={{ border: 0 }}
+      allowFullScreen
+      loading="lazy"
+      referrerPolicy="no-referrer-when-downgrade"
+      className="grayscale transition duration-700 hover:grayscale-0"
+    />
+    <a
+      href="https://share.google/ywGkH0uL7C7lKnZRn"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute bottom-6 left-5 z-10 flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-ink shadow-xl transition hover:bg-slate-100 sm:left-8"
+    >
+      <MapPin size={18} className="text-primary" aria-hidden="true" /> Ver ubicación exacta
+    </a>
+  </section>
+);
+
+/* ---------------------------------------------------------- Bottom banner */
+export const BottomBanner = () => (
+  <section className="bg-ink py-16 text-white md:py-20">
+    <Container>
+      <div className="grid items-center gap-10 lg:grid-cols-2">
+        <Reveal>
+          <Eyebrow invert>24 horas y emergencias</Eyebrow>
+          <h2 className="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl">¿Necesita atención inmediata?</h2>
+          <p className="mt-4 max-w-md text-slate-300">Calidad, seguridad e innovación en cada proyecto. Escríbanos y respondemos a la brevedad.</p>
+        </Reveal>
+        <Reveal delay={100} className="flex flex-col gap-4 sm:flex-row lg:justify-end">
+          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} !bg-whatsapp !shadow-green-500/20 hover:!bg-whatsappDark`}>
+            <Phone size={16} aria-hidden="true" /> {WHATSAPP_NUMBER}
+          </a>
+          <a href="tel:+18096628574" className={btnGhostInvert}>+1 (809) 662-8574</a>
+        </Reveal>
+      </div>
+    </Container>
+  </section>
+);
+
+/* --------------------------------------------------------------- Jamaica */
+export const JamaicaSection = () => (
+  <section className="bg-surface py-20 md:py-28">
+    <Container>
+      <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <Reveal direction="left" className="lg:col-span-6">
+          <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+            <Globe size={14} aria-hidden="true" /> Nueva expansión internacional
+          </span>
+          <h2 className="mt-5 text-3xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+            Didusa SRL ahora está en Jamaica
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Iniciamos operaciones en Jamaica con más de una década de experiencia técnica en ductos, climatización (HVAC), aislamiento térmico, sheetrock y fontanería profesional.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+            Nuestra sede en Bahía de Montego brinda apoyo directo a complejos hoteleros, desarrolladores residenciales y proyectos comerciales e industriales.
+          </p>
+
+          <div className="mt-8 grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2 sm:p-8">
+            <div>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-ink"><MapPin size={16} className="text-primary" aria-hidden="true" /> Dirección</h3>
+              <address className="mt-2 text-sm not-italic leading-relaxed text-slate-600">
+                Half Moon Shopping Village<br />Unidad n.° 9 y 10, Rose Hall<br />Bahía de Montego, St. James
+              </address>
+            </div>
+            <div>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-ink"><Phone size={16} className="text-primary" aria-hidden="true" /> Contacto directo</h3>
+              <a href="tel:+18768263246" className="mt-2 block text-lg font-bold text-ink transition hover:text-primary">+1 (876) 826-3246</a>
+              <span className="text-xs text-slate-500">Oficina: soporte e ingeniería</span>
+            </div>
+          </div>
+
+          <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-8`}>
+            Visitar didusajamaica.com <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </Reveal>
+
+        <Reveal direction="right" className="lg:col-span-6">
+          <div className="relative overflow-hidden rounded-3xl bg-slate-200 shadow-2xl shadow-ink/10">
+            <img
+              src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=800&auto=format&fit=crop"
+              alt="Resort en la costa de Jamaica"
+              width={800}
+              height={1000}
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">Creciendo juntos</span>
+              <p className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
+                Comprometidos con el desarrollo de proyectos hoteleros y comerciales en el Caribe.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </Container>
+  </section>
+);

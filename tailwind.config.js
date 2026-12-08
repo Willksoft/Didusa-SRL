@@ -12,6 +12,8 @@ export default {
         whatsapp: '#25D366',
         whatsappDark: '#128C7E',
         dark: '#1a1a1a',
+        ink: '#0a1128',
+        surface: '#f5f7fa',
       },
       animation: {
         marquee: 'marquee 25s linear infinite',

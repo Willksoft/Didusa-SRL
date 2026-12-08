@@ -7,4 +7,8 @@ const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0cWZwYWZod25manRlY3BuampoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU1NzU5MzEsImV4cCI6MjA4MTE1MTkzMX0.59PFvxO_bPPmBG3Tp0em5LvdssVa_ARlVLnYPhfaRHc';
 
-export const supabase = createClient(supabaseUrl, supabaseKey);
+// En el servidor (prerender) no hay sesión: sin temporizadores que mantengan vivo el proceso de compilación.
+const isBrowser = typeof window !== 'undefined';
+export const supabase = createClient(supabaseUrl, supabaseKey, {
+  auth: { persistSession: isBrowser, autoRefreshToken: isBrowser, detectSessionInUrl: isBrowser },
+});

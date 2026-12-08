@@ -151,7 +151,7 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="wrap pb-8 pt-14">
+      <div className="wrap pb-24 pt-14">{/* el margen inferior deja libre la esquina del botón fijo de WhatsApp */}
         {/* Marca y enlaces */}
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -222,6 +222,10 @@ export const Footer = () => {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-slate-400 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} Didusa SRL. Todos los derechos reservados.</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li><Link to="/privacidad" className="underline-offset-4 transition hover:text-white hover:underline">Política de privacidad</Link></li>
+            <li><Link to="/terminos" className="underline-offset-4 transition hover:text-white hover:underline">Términos de uso</Link></li>
+          </ul>
           <p>Desarrollado por Willksoft</p>
         </div>
       </div>

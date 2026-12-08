@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import { useData } from '../../context/DataContext';
-import { RotateCcw, LayoutDashboard, Briefcase, FileText, HelpCircle, Image as ImageIcon, Layers, Tag, Monitor, Settings } from 'lucide-react';
+import { RotateCcw, LayoutDashboard, Briefcase, FileText, HelpCircle, Image as ImageIcon, Layers, Tag, Monitor, Settings, Inbox } from 'lucide-react';
 import { Link } from '../nav';
 import { 
     HeroEditor, 
@@ -16,6 +16,7 @@ import {
     FAQEditor,
     SettingsEditor
 } from './AdminEditors';
+import { MessagesViewer } from './Messages';
 
 const TabButton = ({ active, label, icon: Icon, onClick }: any) => (
   <button 
@@ -48,6 +49,7 @@ export const AdminPanel = ({ onLogout }: { onLogout: () => void }) => {
           <TabButton active={activeTab === 'projects'} label="Proyectos" icon={ImageIcon} onClick={() => setActiveTab('projects')} />
           <TabButton active={activeTab === 'blog'} label="Noticias" icon={FileText} onClick={() => setActiveTab('blog')} />
           <TabButton active={activeTab === 'faq'} label="Preguntas Freq." icon={HelpCircle} onClick={() => setActiveTab('faq')} />
+          <TabButton active={activeTab === 'messages'} label="Mensajes" icon={Inbox} onClick={() => setActiveTab('messages')} />
           <div className="pt-4 mt-4 border-t">
               <TabButton active={activeTab === 'settings'} label="Configuración" icon={Settings} onClick={() => setActiveTab('settings')} />
           </div>
@@ -72,6 +74,7 @@ export const AdminPanel = ({ onLogout }: { onLogout: () => void }) => {
            {activeTab === 'projects' && <ProjectsEditor />}
            {activeTab === 'blog' && <BlogEditor />}
            {activeTab === 'faq' && <FAQEditor />}
+           {activeTab === 'messages' && <MessagesViewer />}
            {activeTab === 'settings' && <SettingsEditor />}
         </div>
       </main>

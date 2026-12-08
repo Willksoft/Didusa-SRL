@@ -162,6 +162,45 @@
   .skip-link:focus { transform: translateY(0); }
 }
 
+/* Las entradas animadas desplazan elementos hacia un lado antes de mostrarse; sin este recorte
+   la página se ensanchaba en móvil y el menú y el botón de WhatsApp quedaban fuera de la pantalla. */
+.site-root { overflow-x: clip; }
+
+/* ---------------------------------------------------------------- WhatsApp fijo
+   Siempre visible por defecto. Donde el navegador sabe consultar el estado del scroll,
+   se oculta en lo alto de la portada (el hero ya trae sus botones) y aparece al bajar. */
+.wa-float {
+  position: fixed;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: 1rem;
+  z-index: 40;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-width: 3.5rem; min-height: 3.5rem; padding: 0 1rem;
+  background: var(--frio); color: #04192e;
+  font-weight: 800; font-size: .95rem; line-height: 1;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 10px 24px rgb(4 25 46 / .3);
+}
+.wa-float:hover { background: #fff; color: var(--ducto); }
+.wa-float-label { display: none; }
+@media (min-width: 640px) { .wa-float-label { display: inline; } }
+@media print { .wa-float { display: none; } }
+/* Mientras se escribe en un formulario, el botón se aparta para no tapar los campos */
+html:has(form:focus-within) .wa-float { visibility: hidden; opacity: 0; }
+
+@supports (container-type: scroll-state) {
+  html { container-type: scroll-state; }
+  .wa-float { visibility: hidden; opacity: 0; }
+  @container scroll-state(scrollable: top) {
+    .wa-float { visibility: visible; opacity: 1; translate: 0 0; }
+  }
+  /* Si tiene el foco del teclado no se esconde, para que el foco no se pierda al volver arriba */
+  .wa-float:focus-visible { visibility: visible; opacity: 1; translate: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-float { translate: 0 .75rem; transition: visibility .25s, opacity .25s ease, translate .25s ease, background-color .2s, color .2s; }
+  }
+}
+
 /* ---------------------------------------------------------------- Movimiento
    Solo cuando el usuario no pidió menos movimiento. Sin soporte, todo queda en su estado final. */
 div.hero-slide { opacity: 0; }

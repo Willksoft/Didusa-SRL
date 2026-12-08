@@ -16,7 +16,12 @@ export const ServiceZoneView = ({ service, zone }: { service: ServiceItem; zone?
   const slug = slugify(service.title);
   const where = zone ? `${zone.name}, ${zone.countryName}` : 'República Dominicana y Jamaica';
   const others = services.filter((s) => s && slugify(s.title) !== slug);
-  const shownProjects = projects.filter(Boolean).slice(0, 3);
+  // Obras reales: en una página de zona se muestran primero las del mismo país.
+  const norm = (t?: string) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const allProjects = projects.filter(Boolean);
+  const inCountry = zone ? allProjects.filter((p) => norm(p.location).includes(norm(zone.countryName))) : [];
+  const shownProjects = (inCountry.length ? inCountry : allProjects).slice(0, 3);
+  const projectsTitle = inCountry.length ? `Proyectos de Didusa en ${zone!.countryName}` : 'Proyectos realizados';
 
   return (
     <>
@@ -107,7 +112,36 @@ export const ServiceZoneView = ({ service, zone }: { service: ServiceItem; zone?
         </Fit>
       )}
 
-      <Fit tone="white" size="md" labelledBy="related-sz-title">
+      {shownProjects.length > 0 && (
+        <Fit tone={zone ? 'white' : 'light'} size="md" labelledBy="projects-sz-title">
+          <Wrap>
+            <H2 id="projects-sz-title" small>{projectsTitle}</H2>
+            <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {shownProjects.map((p) => (
+                <li key={p.title}>
+                  <Link to={`/projects/${slugify(p.title)}`} className="group block">
+                    <div className="chamfer overflow-hidden bg-chapa">
+                      <Img src={p.image} alt="" width={900} height={700} loading="lazy" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                    </div>
+                    <p className="mt-5 text-sm font-bold text-azul">{p.category}{p.location ? `, ${p.location}` : ''}</p>
+                    <h3 className="display mt-1 text-2xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h3>
+                  </Link>
+                  {p.scope && p.scope.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 text-acero">
+                      {p.scope.slice(0, 3).map((item) => (
+                        <li key={item} className="flex gap-2.5"><span aria-hidden="true" className="mt-[0.6em] h-1 w-2.5 flex-none bg-azul" /><span>{item.trim()}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10"><Link to="/projects" className="link-line font-bold">Ver todos los proyectos</Link></p>
+          </Wrap>
+        </Fit>
+      )}
+
+      <Fit tone={zone && shownProjects.length > 0 ? 'light' : 'white'} size="md" labelledBy="related-sz-title">
         <Wrap>
           <H2 id="related-sz-title" small>{zone ? 'Otros servicios y zonas' : 'Zonas donde trabajamos'}</H2>
           {zone ? (
@@ -136,14 +170,6 @@ export const ServiceZoneView = ({ service, zone }: { service: ServiceItem; zone?
               <p className="mt-10 text-sm font-bold text-acero">Otros servicios</p>
               <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                 {others.map((s) => (<li key={s.title}><Link to={`/services/${slugify(s.title)}`} className="link-line">{s.title}</Link></li>))}
-              </ul>
-            </>
-          )}
-          {shownProjects.length > 0 && (
-            <>
-              <p className="mt-10 text-sm font-bold text-acero">Proyectos recientes</p>
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                {shownProjects.map((p) => (<li key={p.title}><Link to={`/projects/${slugify(p.title)}`} className="link-line">{p.title}</Link></li>))}
               </ul>
             </>
           )}

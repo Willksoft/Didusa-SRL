@@ -4,7 +4,10 @@ import { slugify } from '../utils';
 
 export const SITE_URL = 'https://www.didusasrl.com';
 export const SITE_NAME = 'Didusa SRL';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/icon-512.png`;
+/** Tarjeta de marca de 1200×630 que se ve al compartir el enlace en WhatsApp, LinkedIn, etc. */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og.png`;
+export const OG_ALT = 'Didusa SRL: aire acondicionado, ductos y HVAC en Punta Cana, República Dominicana';
+export const ogImage = (url: string) => (url === DEFAULT_OG_IMAGE ? { url, width: 1200, height: 630, alt: OG_ALT, type: 'image/png' } : { url });
 
 const MESES: Record<string, string> = { enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06', julio: '07', agosto: '08', septiembre: '09', setiembre: '09', octubre: '10', noviembre: '11', diciembre: '12' };
 
@@ -24,7 +27,7 @@ export function pageMeta(opts: { title: string; description: string; path: strin
     title: { absolute: opts.title },
     description: opts.description,
     alternates: { canonical: url, languages: opts.path === '/' ? { 'es-DO': url, 'en': 'https://www.didusajamaica.com/', 'x-default': 'https://www.didusajamaica.com/' } : { 'es-DO': url, 'x-default': url } },
-    openGraph: { type: opts.type ?? 'website', locale: 'es_DO', siteName: SITE_NAME, url, title: opts.title, description: opts.description, images: [{ url: image }] },
+    openGraph: { type: opts.type ?? 'website', locale: 'es_DO', siteName: SITE_NAME, url, title: opts.title, description: opts.description, images: [ogImage(image)] },
     twitter: { card: 'summary_large_image', title: opts.title, description: opts.description, images: [image] },
   };
 }

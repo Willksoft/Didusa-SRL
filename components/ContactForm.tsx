@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
+import Link from 'next/link';
 import { WHATSAPP_LINK } from '../constants';
 
-// There is no message table in the backend, so the form hands the request over to the company's
-// primary channel (WhatsApp) with the fields pre-filled instead of silently doing nothing.
+// El formulario entrega la solicitud por el canal principal de la empresa (WhatsApp, con los campos ya escritos)
+// y, además, guarda una copia en la base de datos a través de /api/contact para que ningún contacto se pierda.
 const WHATSAPP_BASE = WHATSAPP_LINK.split('?')[0];
 
 type Fields = { name: string; phone: string; email: string; message: string };
@@ -40,6 +41,7 @@ export const ContactForm = () => {
   const [values, setValues] = useState<Fields>({ name: '', phone: '', email: '', message: '' });
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
   const [sent, setSent] = useState(false);
+  const [website, setWebsite] = useState(''); // campo trampa para robots; las personas no lo ven
   const errors = validate(values);
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -65,6 +67,13 @@ export const ContactForm = () => {
       values.message.trim(),
     ].filter(line => line !== null).join('\n');
     window.open(`${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    // Copia en la base de datos. No bloquea ni interrumpe: si falla, la solicitud ya va por WhatsApp.
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...values, website, page: window.location.pathname }),
+      keepalive: true,
+    }).catch(() => {});
     setSent(true);
   };
 
@@ -77,7 +86,7 @@ export const ContactForm = () => {
   return (
     <form onSubmit={onSubmit} noValidate aria-labelledby="contact-form-title" className="chamfer bg-galv p-6 md:p-10">
       <h2 id="contact-form-title" className="display mb-2 text-3xl" style={{ fontStretch: '112%' }}>Envíenos un mensaje</h2>
-      <p className="text-sm text-acero mb-6">Los campos con <span aria-hidden="true" className="text-red-700">*</span><span className="sr-only">asterisco</span> son obligatorios. Al enviar, se abrirá WhatsApp con su mensaje listo.</p>
+      <p className="text-sm text-acero mb-6">Los campos con <span aria-hidden="true" className="text-red-700">*</span><span className="sr-only">asterisco</span> son obligatorios. Al enviar, se abrirá WhatsApp con su mensaje listo y guardaremos sus datos para poder responderle. <Link href="/privacidad" className="font-semibold text-ducto underline underline-offset-2">Política de privacidad</Link>.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Field id="name" label="Nombre" required error={err('name')}>
@@ -100,6 +109,12 @@ export const ContactForm = () => {
           <textarea id="contact-message" name="message" rows={5} required value={values.message}
             onChange={set('message')} onBlur={blur('message')} {...ariaFor('message', true)} className={`${field} ${borderFor('message')} resize-y`} />
         </Field>
+      </div>
+
+      {/* Campo trampa: oculto para personas y lectores de pantalla; los robots suelen rellenarlo */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="contact-website">No rellene este campo</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
       <button type="submit" className="btn btn-azul w-full justify-center">

@@ -4,7 +4,7 @@ import { DataProvider } from '../context/DataContext';
 import { MaintenanceGate } from '../components/MaintenanceGate';
 import { JsonLd } from '../components/JsonLd';
 import { getSiteData } from '../lib/server';
-import { organizationJsonLd, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '../lib/seo';
+import { organizationJsonLd, SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE, ogImage } from '../lib/seo';
 
 export const revalidate = 300;
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: true, email: true, address: true },
   alternates: { canonical: SITE_URL + '/' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
-  openGraph: { type: 'website', locale: 'es_DO', siteName: SITE_NAME, url: SITE_URL + '/', images: [{ url: DEFAULT_OG_IMAGE }] },
+  openGraph: { type: 'website', locale: 'es_DO', siteName: SITE_NAME, url: SITE_URL + '/', images: [ogImage(DEFAULT_OG_IMAGE)] },
   twitter: { card: 'summary_large_image' },
   verification: { google: 'UxCYyNxcU0mi0VwXBWm7sZeU2eFq1orGORhra2bJiY0' },
   manifest: '/manifest.json',

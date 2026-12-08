@@ -118,6 +118,13 @@
     opacity: 0.45; /* sin scroll-driven: queda como ducto "tibio" estático */
   }
 
+  /* Red de ramales que cruzan las secciones (se dibuja con el scroll) */
+  .duct-net { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 6; pointer-events: none; overflow: visible; }
+  .duct-flow { animation: duct-flow 1.8s linear infinite; }
+  @keyframes duct-flow { to { stroke-dashoffset: -24; } }
+  @media (prefers-reduced-motion: reduce) { .duct-flow { animation: none; } }
+  @media print { .duct-net { display: none; } }
+
   /* Botones */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;

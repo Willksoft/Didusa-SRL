@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Link } from './nav';
+import { slugify } from '../utils';
 import { FEATURES, ICON_MAP, WHATSAPP_NUMBER } from '../constants';
 import { useData } from '../context/DataContext';
 import { Fit, H2, Lead, Wrap } from './ui';
@@ -78,7 +79,7 @@ export const ServicesSection = () => {
           <ul className="border-t-2 border-ducto lg:col-span-8">
             {services.map(service => (
               <li key={service.id} className="border-b border-chapa">
-                <Link to="/services" className="group grid gap-6 py-8 sm:grid-cols-[11rem_1fr] md:grid-cols-[13rem_1fr] md:gap-9 md:py-10">
+                <Link to={`/services/${slugify(service.title)}`} className="group grid gap-6 py-8 sm:grid-cols-[11rem_1fr] md:grid-cols-[13rem_1fr] md:gap-9 md:py-10">
                   <div className="chamfer chamfer-sm self-start bg-chapa">
                     <img src={service.image} alt="" width={400} height={300} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>

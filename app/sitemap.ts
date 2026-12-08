@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getSiteData } from '../lib/server';
 import { SITE_URL, projectSlug } from '../lib/seo';
+import { ZONES } from '../lib/zones';
 
 export const revalidate = 3600;
 
@@ -17,6 +18,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   return [
     ...fixed.map((f) => ({ url: `${SITE_URL}${f.path}`, lastModified: now, changeFrequency: f.changeFrequency, priority: f.priority })),
+    ...data.services.filter(Boolean).flatMap((s) => [
+      { url: `${SITE_URL}/services/${projectSlug(s.title)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.8 },
+      ...ZONES.map((z) => ({ url: `${SITE_URL}/services/${projectSlug(s.title)}/${z.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ]),
     ...data.projects.filter(Boolean).map((p) => ({ url: `${SITE_URL}/projects/${projectSlug(p.title)}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...data.blogPosts.filter((b) => b && b.id != null).map((b) => ({ url: `${SITE_URL}/blog/${b.id}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ];

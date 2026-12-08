@@ -80,7 +80,10 @@ export const ServicesPageLogic = () => {
                         ))}
                       </ul>
                     )}
-                    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-ducto mt-8">Solicitar cotización</a>
+                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                      <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-ducto">Solicitar cotización</a>
+                      <Link to={`/services/${slugify(s.title)}`} className="link-line">Ver detalle del servicio</Link>
+                    </div>
                   </div>
                 </div>
               </li>

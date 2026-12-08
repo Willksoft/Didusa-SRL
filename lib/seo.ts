@@ -97,3 +97,34 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+  };
+}
+
+export function serviceJsonLd(
+  service: { title: string; description: string; image: string; subcategories?: string[] },
+  path: string,
+  zone?: { name: string; region: string; country: 'DO' | 'JM'; countryName: string },
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: zone ? `${service.title} en ${zone.name}` : service.title,
+    description: service.description,
+    serviceType: service.title,
+    image: service.image,
+    url: `${SITE_URL}${path}`,
+    provider: { '@id': `${SITE_URL}/#empresa` },
+    areaServed: zone
+      ? { '@type': 'City', name: zone.name, containedInPlace: { '@type': 'AdministrativeArea', name: zone.region }, address: { '@type': 'PostalAddress', addressCountry: zone.country } }
+      : [{ '@type': 'Country', name: 'República Dominicana' }, { '@type': 'Country', name: 'Jamaica' }],
+    ...(service.subcategories?.length
+      ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: service.title, itemListElement: service.subcategories.map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) } }
+      : {}),
+  };
+}

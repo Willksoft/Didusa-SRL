@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { LandingPage } from '../../components/LandingPage';
 import { getSiteData } from '../../lib/server';
-import { pageMeta } from '../../lib/seo';
+import { JsonLd } from '../../components/JsonLd';
+import { pageMeta, faqJsonLd } from '../../lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteData();
@@ -13,6 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default function Page() {
-  return <LandingPage />;
+export default async function Page() {
+  const data = await getSiteData();
+  return (
+    <>
+      <JsonLd data={faqJsonLd(data.faqItems)} />
+      <LandingPage />
+    </>
+  );
 }

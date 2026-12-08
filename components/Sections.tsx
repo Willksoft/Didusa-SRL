@@ -53,7 +53,7 @@ export const CtaBanner = () => (
 );
 
 /* ------------------------------------------------------------------- Proceso */
-const STEPS = [
+export const STEPS = [
   { title: 'Evaluación', text: 'Visita técnica y levantamiento de las necesidades del proyecto.' },
   { title: 'Diseño', text: 'Planificación de ductos y sistemas a la medida de cada espacio.' },
   { title: 'Instalación', text: 'Montaje con estándares de calidad y seguridad industrial.' },

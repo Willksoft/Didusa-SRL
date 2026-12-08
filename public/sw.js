@@ -1,36 +1,17 @@
-// Network-first for pages so deploys are never masked by a stale cache;
-// stale-while-revalidate for static assets. Cross-origin and API traffic is left alone.
-const CACHE_NAME = 'didusa-cache-v2';
-
+// Service worker retirado: este archivo existe solo para que los navegadores que ya tenían
+// uno instalado lo reemplacen por este, borren todas las cachés y se desregistren.
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+      await self.registration.unregister();
+      const clients = await self.clients.matchAll({ type: 'window' });
+      clients.forEach(c => c.navigate(c.url));
+    })()
   );
 });
 
-self.addEventListener('fetch', event => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('/index.html')));
-    return;
-  }
-
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async cache => {
-      const cached = await cache.match(request);
-      const network = fetch(request).then(res => {
-        if (res.ok) cache.put(request, res.clone());
-        return res;
-      }).catch(() => cached);
-      return cached || network;
-    })
-  );
-});
+// Sin handler de fetch: todo va directo a la red.

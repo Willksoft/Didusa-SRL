@@ -14,9 +14,10 @@ root.render(
     <App />
   </React.StrictMode>
 );
-// PWA: register only in production builds so dev HMR is never served from cache
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
-  });
+// Sin service worker: se desregistra cualquiera previo y se vacían sus cachés.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+}
+if ('caches' in window) {
+  caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
 }

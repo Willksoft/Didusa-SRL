@@ -115,7 +115,7 @@ export const ProjectsPageLogic = () => {
                   <div className="chamfer overflow-hidden bg-chapa">
                     <Img src={p.image} alt="" width={900} height={700} loading="lazy" className="reveal-clip aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                   </div>
-                  <p className="mt-5 text-sm font-bold text-frio">{p.category}</p>
+                  <p className="mt-5 text-sm font-bold text-azul">{p.category}</p>
                   <h3 className="display mt-1 text-2xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h3>
                 </Link>
               </li>

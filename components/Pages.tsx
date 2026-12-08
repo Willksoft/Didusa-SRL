@@ -147,7 +147,7 @@ export const ProjectDetailPage = () => {
             <div className="bg-galv pb-12 pt-32 md:pt-40">
                 <Wrap>
                     <Link to="/projects" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver a proyectos</Link>
-                    <p className="mt-8 text-sm font-bold text-frio">{project.category}</p>
+                    <p className="mt-8 text-sm font-bold text-azul">{project.category}</p>
                     <h1 className="display mt-2 max-w-[22ch] text-[clamp(2.2rem,5vw,4.6rem)] text-ducto">{project.title}</h1>
                     <div className="chamfer mt-10 bg-chapa">
                         <Img src={project.image} alt={project.title} sizes="(min-width: 1280px) 1280px, 100vw" width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover"/>
@@ -284,7 +284,7 @@ export const ProjectDetailPage = () => {
                                      <div className="chamfer overflow-hidden bg-chapa">
                                         <Img src={p.image} alt="" width={700} height={500} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
                                      </div>
-                                     <p className="mt-4 text-sm font-bold text-frio">{p.category}</p>
+                                     <p className="mt-4 text-sm font-bold text-azul">{p.category}</p>
                                      <h4 className="display mt-1 text-xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h4>
                                 </Link>
                             ))}
@@ -377,7 +377,7 @@ export const BlogPage = () => {
               <li key={post.id} className="border-b border-chapa">
                 <Link to={`/blog/${post.id}`} className="group grid items-center gap-5 py-8 md:grid-cols-[9rem_1fr_13rem] md:gap-10">
                   <p className="text-sm font-bold text-acero">
-                    <span className="block text-frio">{post.category}</span>
+                    <span className="block text-azul">{post.category}</span>
                     <span className="block">{post.date}</span>
                   </p>
                   <div>
@@ -409,7 +409,7 @@ export const BlogPostPage = () => {
         <>
             <div className="bg-galv pb-12 pt-32 md:pt-40">
                 <Wrap>
-                    <p className="text-sm font-bold text-frio">{post.category}</p>
+                    <p className="text-sm font-bold text-azul">{post.category}</p>
                     <h1 className="display mt-2 max-w-[24ch] text-[clamp(2rem,4.6vw,4.2rem)] text-ducto">{post.title}</h1>
                     <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-acero"><Calendar size={16} aria-hidden="true"/> {post.date}</p>
                     <div className="chamfer mt-10 bg-chapa">

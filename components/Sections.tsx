@@ -112,7 +112,7 @@ export const ProjectsSection = () => {
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-sm font-bold text-frio">{project.category}</p>
+                      <p className="text-sm font-bold text-azul">{project.category}</p>
                       <h3 className="display mt-1 text-2xl md:text-[1.7rem]" style={{ fontStretch: '112%' }}>
                         <span className="u-grow">{project.title}</span>
                       </h3>
@@ -235,7 +235,7 @@ export const NewsSection = () => {
             <li key={post.id} className="border-b border-chapa">
               <Link to={`/blog/${post.id}`} className="group grid items-center gap-5 py-7 md:grid-cols-[9rem_1fr_11rem] md:gap-10">
                 <p className="text-sm font-bold text-acero">
-                  <span className="block text-frio">{post.category}</span>
+                  <span className="block text-azul">{post.category}</span>
                   {post.date && <span className="block">{post.date}</span>}
                 </p>
                 <div>

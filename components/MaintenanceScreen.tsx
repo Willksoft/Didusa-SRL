@@ -1,3 +1,5 @@
+'use client';
+
 
 import React from 'react';
 import { Lock, Clock, Hammer, Mail } from 'lucide-react';

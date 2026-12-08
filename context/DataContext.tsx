@@ -1,7 +1,9 @@
+'use client';
+
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
-import { SERVICES, PROJECTS, BLOG_POSTS, TESTIMONIALS, FAQ_ITEMS, CLIENT_BRANDS, DEFAULT_PAGE_HEADERS } from '../constants';
+import { DEFAULT_SITE_DATA, loadSiteData, SiteData } from '../lib/siteData';
 import { ServiceItem, Project, BlogPost, Testimonial, FAQItem, Feature, PageHeaderData, PageHeaderKeys, Brand } from '../types';
 
 interface DataContextType {
@@ -19,206 +21,41 @@ interface DataContextType {
   saveToDb: (key: string, data: any) => Promise<void>;
   toggleMaintenance: (enabled: boolean) => Promise<void>;
   resetData: () => void;
+  refresh: () => Promise<void>;
   loading: boolean;
 }
 
 // Fallback constants used only if DB is empty or fails initially
-const defaultHeroSlides = [
-    {
-      badge: "Puro Confort",
-      title: "Haciendo que cada temporada se sienta perfecta",
-      subtitle: "Soluciones de climatización para confort y fiabilidad total.",
-      buttonText: "Agendar Reparación",
-      bg: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200&auto=format&fit=crop"
-    },
-    {
-      badge: "Ductos",
-      title: "Diseño e instalación de ductos",
-      subtitle: "Conductos para aire acondicionado, ventilación, agua helada, agua caliente, contra incendios y electricidad.",
-      buttonText: "Pedir cotización",
-      bg: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1200&auto=format&fit=crop"
-    },
-    {
-      badge: "Construcción ligera",
-      title: "Acabados y construcción ligera",
-      subtitle: "Sheetrock, plafones y ventanas acústicas para proyectos comerciales e industriales.",
-      buttonText: "Pedir cotización",
-      bg: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop"
-    }
-];
-
-const defaultHeroFeatures: Feature[] = [
-    {
-        title: "Técnicos Expertos",
-        description: "Confíe en nosotros para soluciones fiables y servicio excepcional.",
-        icon: "Settings"
-    }
-];
-
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-export const DataProvider = ({ children }: { children?: React.ReactNode }) => {
-  const [loading, setLoading] = useState(true);
+export const DataProvider = ({ children, initial = DEFAULT_SITE_DATA }: { children?: React.ReactNode; initial?: SiteData }) => {
+  const [loading, setLoading] = useState(false);
   
-  const [services, setServices] = useState<ServiceItem[]>(SERVICES);
-  const [projects, setProjects] = useState<Project[]>(PROJECTS);
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(BLOG_POSTS);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(TESTIMONIALS);
-  const [faqItems, setFaqItems] = useState<FAQItem[]>(FAQ_ITEMS);
-  const [clientBrands, setClientBrands] = useState<Brand[]>(CLIENT_BRANDS);
-  const [heroSlides, setHeroSlides] = useState<any[]>(defaultHeroSlides);
-  const [heroFeatures, setHeroFeatures] = useState<Feature[]>(defaultHeroFeatures);
-  const [pageHeaders, setPageHeaders] = useState<Record<PageHeaderKeys, PageHeaderData>>(DEFAULT_PAGE_HEADERS);
-  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const [services, setServices] = useState<ServiceItem[]>(initial.services);
+  const [projects, setProjects] = useState<Project[]>(initial.projects);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(initial.blogPosts);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(initial.testimonials);
+  const [faqItems, setFaqItems] = useState<FAQItem[]>(initial.faqItems);
+  const [clientBrands, setClientBrands] = useState<Brand[]>(initial.clientBrands);
+  const [heroSlides, setHeroSlides] = useState<any[]>(initial.heroSlides);
+  const [heroFeatures, setHeroFeatures] = useState<Feature[]>(initial.heroFeatures);
+  const [pageHeaders, setPageHeaders] = useState<Record<PageHeaderKeys, PageHeaderData>>(initial.pageHeaders);
+  const [maintenanceMode, setMaintenanceMode] = useState(initial.maintenanceMode);
 
-  // FETCH DATA FROM SUPABASE
+  // Vuelve a leer la base de datos (lo usa el panel de administración para trabajar con datos frescos)
   const fetchData = async () => {
-      setLoading(true);
-      try {
-          // 1. Services
-          const { data: sData } = await supabase.from('services').select('*').order('id');
-          if (sData && sData.length > 0) setServices(sData);
-
-          // 2. Projects
-          const { data: pData } = await supabase.from('projects').select('*').order('id');
-          if (pData && pData.length > 0) {
-              let tempProjects = [...pData];
-
-              // Check and update/insert Lopesan
-              const lopesanIdx = tempProjects.findIndex((p: any) => p.title.toLowerCase().includes('lopesan') || p.title.toLowerCase().includes('lopesas') || p.id === 7);
-              if (lopesanIdx === -1) {
-                  const lopesanProject = PROJECTS.find((p: any) => p.id === 7);
-                  if (lopesanProject) {
-                      tempProjects.push(lopesanProject);
-                      supabase.from('projects').insert([lopesanProject]).then(() => {});
-                  }
-              } else {
-                  const p = tempProjects[lopesanIdx];
-                  const updatedDesc = p.description 
-                      ? p.description.replace(/Lopesas/g, 'Lopesan') 
-                      : "Diseño e instalación integral de sistemas de climatización (HVAC), soluciones avanzadas de ductos y acabados de construcción ligera para las instalaciones del Proyecto Lopesan.";
-                  
-                  if (p.title !== "Proyecto Lopesan" || p.cloudinaryTag !== "lopesan" || p.client !== "Lopesan SRL" || p.image !== "https://res.cloudinary.com/dap38hi9l/image/upload/v1779988205/lopesan-costa-bavaro_mmqs6l.jpg") {
-                      supabase.from('projects')
-                        .update({ 
-                            title: "Proyecto Lopesan", 
-                            client: "Lopesan SRL", 
-                            cloudinaryTag: "lopesan",
-                            cloudinaryCloudName: "dap38hi9l",
-                            image: "https://res.cloudinary.com/dap38hi9l/image/upload/v1779988205/lopesan-costa-bavaro_mmqs6l.jpg",
-                            description: updatedDesc
-                        })
-                        .eq('id', p.id)
-                        .then(() => {});
-                  }
-                  tempProjects[lopesanIdx] = {
-                      ...p,
-                      title: "Proyecto Lopesan",
-                      client: "Lopesan SRL",
-                      description: updatedDesc,
-                      cloudinaryCloudName: p.cloudinaryCloudName || "dap38hi9l",
-                      cloudinaryTag: "lopesan",
-                      image: "https://res.cloudinary.com/dap38hi9l/image/upload/v1779988205/lopesan-costa-bavaro_mmqs6l.jpg"
-                  };
-              }
-
-              // Check and update/insert Secrets & Breathless Jamaica
-              const breathlessIdx = tempProjects.findIndex((p: any) => p.title.toLowerCase().includes('breathless') || p.title.toLowerCase().includes('secrets') || p.id === 8);
-              if (breathlessIdx === -1) {
-                  const breathlessProject = PROJECTS.find((p: any) => p.id === 8);
-                  if (breathlessProject) {
-                      tempProjects.push(breathlessProject);
-                      supabase.from('projects').insert([breathlessProject]).then(() => {});
-                  }
-              } else {
-                  const p = tempProjects[breathlessIdx];
-                  if (p.title !== "Proyecto Secrets & Breathless Jamaica" || p.cloudinaryTag !== "BREATHLESS" || p.client !== "Secrets & Breathless Resorts" || p.image !== "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=800&auto=format&fit=crop") {
-                      supabase.from('projects')
-                        .update({ 
-                            title: "Proyecto Secrets & Breathless Jamaica", 
-                            client: "Secrets & Breathless Resorts", 
-                            location: "Jamaica",
-                            category: "Climatización y Construcción",
-                            cloudinaryTag: "BREATHLESS",
-                            cloudinaryCloudName: "dap38hi9l",
-                            image: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=800&auto=format&fit=crop"
-                        })
-                        .eq('id', p.id)
-                        .then(() => {});
-                  }
-                  tempProjects[breathlessIdx] = {
-                      ...p,
-                      title: "Proyecto Secrets & Breathless Jamaica",
-                      client: "Secrets & Breathless Resorts",
-                      location: "Jamaica",
-                      category: "Climatización y Construcción",
-                      cloudinaryCloudName: "dap38hi9l",
-                      cloudinaryTag: "BREATHLESS",
-                      image: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=800&auto=format&fit=crop"
-                  };
-              }
-
-              setProjects(tempProjects);
-          } else {
-              setProjects(PROJECTS);
-          }
-
-          // 3. Blog
-          const { data: bData } = await supabase.from('blog_posts').select('*').order('id');
-          if (bData && bData.length > 0) setBlogPosts(bData);
-          
-          // 4. Testimonials
-          const { data: tData } = await supabase.from('testimonials').select('*').order('id');
-          if (tData && tData.length > 0) setTestimonials(tData);
-
-          // 5. FAQ
-          const { data: fData } = await supabase.from('faq_items').select('*').order('id');
-          if (fData && fData.length > 0) setFaqItems(fData);
-
-          // 6. Brands
-          const { data: brData } = await supabase.from('client_brands').select('*').order('id');
-          if (brData && brData.length > 0) setClientBrands(brData);
-
-          // 7. Hero Slides
-          const { data: hData } = await supabase.from('hero_slides').select('*').order('id');
-          if (hData && hData.length > 0) setHeroSlides(hData);
-
-          // 8. Hero Features
-          const { data: hfData } = await supabase.from('hero_features').select('*').order('id');
-          if (hfData && hfData.length > 0) setHeroFeatures(hfData);
-
-          // 9. Page Headers
-          const { data: phData } = await supabase.from('page_headers').select('*');
-          if (phData && phData.length > 0) {
-              const mappedHeaders = { ...DEFAULT_PAGE_HEADERS };
-              phData.forEach((item: any) => {
-                  if (item.key && mappedHeaders[item.key as PageHeaderKeys]) {
-                      mappedHeaders[item.key as PageHeaderKeys] = {
-                          title: item.title,
-                          subtitle: item.subtitle,
-                          bgImage: item.bgImage
-                      };
-                  }
-              });
-              setPageHeaders(mappedHeaders);
-          }
-
-          // 10. Site Settings (Maintenance)
-          const { data: settings } = await supabase.from('site_settings').select('*').eq('key', 'maintenance_config').single();
-          if (settings && settings.value) {
-              setMaintenanceMode(settings.value.enabled);
-          }
-
-      } catch (error) {
-          console.error("Error connecting to Supabase:", error);
-      } finally {
-          setLoading(false);
-      }
+    setLoading(true);
+    try {
+      const d = await loadSiteData(supabase);
+      setServices(d.services); setProjects(d.projects); setBlogPosts(d.blogPosts); setTestimonials(d.testimonials);
+      setFaqItems(d.faqItems); setClientBrands(d.clientBrands); setHeroSlides(d.heroSlides); setHeroFeatures(d.heroFeatures);
+      setPageHeaders(d.pageHeaders); setMaintenanceMode(d.maintenanceMode);
+    } catch (error) {
+      console.error('Error connecting to Supabase:', error);
+    } finally {
+      setLoading(false);
+    }
   };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   // UPDATE LOCAL STATE (NO DB CALL)
   const updateData = (key: string, data: any) => {
@@ -335,7 +172,7 @@ export const DataProvider = ({ children }: { children?: React.ReactNode }) => {
   return (
     <DataContext.Provider value={{
       services, projects, blogPosts, testimonials, faqItems, clientBrands, heroSlides, heroFeatures, pageHeaders, maintenanceMode,
-      updateData, saveToDb, toggleMaintenance, resetData, loading
+      updateData, saveToDb, toggleMaintenance, resetData, refresh: fetchData, loading
     }}>
       {children}
     </DataContext.Provider>

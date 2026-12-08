@@ -1,6 +1,8 @@
+'use client';
+
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './nav';
 import { ArrowLeft, CheckCircle2, Check, MapPin, Briefcase, Phone, Globe } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { slugify } from '../utils';
@@ -8,7 +10,6 @@ import { Reveal } from './Reveal';
 import { AboutSection, WhyChooseUsSection } from './Features';
 import { CtaBanner, BottomBanner, MapSection, StatsSection } from './Sections';
 import { FEATURES, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
-import { SEO } from './SEO';
 import { ContactForm } from './ContactForm';
 import { Fit, H2, Wrap } from './ui';
 
@@ -39,12 +40,6 @@ export const AboutPageLogic = () => {
 
   return (
     <>
-      <SEO 
-        title={header.title} 
-        description={header.subtitle} 
-        image={header.bgImage}
-        url="https://www.didusasrl.com/about"
-      />
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <AboutSection />
       <StatsSection />
@@ -60,12 +55,6 @@ export const ServicesPageLogic = () => {
 
   return (
     <>
-      <SEO
-        title={header.title}
-        description={header.subtitle}
-        image={header.bgImage}
-        url="https://www.didusasrl.com/services"
-      />
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <Fit tone="white" size="md" labelledBy="services-list-title">
         <Wrap>
@@ -111,12 +100,6 @@ export const ProjectsPageLogic = () => {
 
   return (
     <>
-      <SEO
-        title={header.title}
-        description={header.subtitle}
-        image={header.bgImage}
-        url="https://www.didusasrl.com/projects"
-      />
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
       <Fit tone="white" size="md" labelledBy="projects-list-title">
         <Wrap>
@@ -147,12 +130,6 @@ export const ContactPageLogic = () => {
 
     return (
     <>
-        <SEO
-            title={header.title}
-            description={header.subtitle}
-            image={header.bgImage}
-            url="https://www.didusasrl.com/contact"
-        />
         <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
         <Fit tone="white" size="md" labelledBy="contact-offices-title">
             <Wrap>

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef } from 'react';
 
 /** Contenedor con el carril del ducto reservado a la izquierda */

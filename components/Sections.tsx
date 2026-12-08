@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './nav';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';

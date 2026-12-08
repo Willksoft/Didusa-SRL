@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './nav';
 import { FEATURES, ICON_MAP, WHATSAPP_NUMBER } from '../constants';
 import { useData } from '../context/DataContext';
 import { Fit, H2, Lead, Wrap } from './ui';

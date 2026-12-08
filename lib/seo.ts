@@ -1,0 +1,99 @@
+import type { Metadata } from 'next';
+import type { SiteData } from './siteData';
+import { slugify } from '../utils';
+
+export const SITE_URL = 'https://www.didusasrl.com';
+export const SITE_NAME = 'Didusa SRL';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/icon-512.png`;
+
+export const projectSlug = (title: string) => slugify(title);
+
+export function pageMeta(opts: { title: string; description: string; path: string; image?: string; type?: 'website' | 'article' }): Metadata {
+  const url = `${SITE_URL}${opts.path}`;
+  const image = opts.image || DEFAULT_OG_IMAGE;
+  return {
+    title: { absolute: opts.title },
+    description: opts.description,
+    alternates: { canonical: url, languages: { 'es-DO': url, 'x-default': url } },
+    openGraph: { type: opts.type ?? 'website', locale: 'es_DO', siteName: SITE_NAME, url, title: opts.title, description: opts.description, images: [{ url: image }] },
+    twitter: { card: 'summary_large_image', title: opts.title, description: opts.description, images: [image] },
+  };
+}
+
+export function organizationJsonLd(data: SiteData) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['HVACBusiness', 'GeneralContractor'],
+        '@id': `${SITE_URL}/#empresa`,
+        name: SITE_NAME,
+        legalName: 'Didusa SRL',
+        alternateName: ['Didusa Dominicana', 'Didusa Punta Cana'],
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon-512.png`,
+        image: data.heroSlides[0]?.bg || DEFAULT_OG_IMAGE,
+        description: 'Empresa dominicana de diseño e instalación de ductos, climatización (HVAC), aislamiento térmico, sheetrock y fontanería para hoteles, resorts, industria y comercio en República Dominicana y Jamaica.',
+        email: 'info@didusasrl.com',
+        telephone: '+18292088107',
+        areaServed: [
+          { '@type': 'Country', name: 'República Dominicana' },
+          { '@type': 'Country', name: 'Jamaica' },
+        ],
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Residencial Sol Bavaro, Av. Barceló',
+          addressLocality: 'Punta Cana',
+          addressRegion: 'La Altagracia',
+          addressCountry: 'DO',
+        },
+        openingHoursSpecification: [{
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00', closes: '23:59',
+        }],
+        sameAs: ['https://didusajamaica.com'],
+        subOrganization: {
+          '@type': 'LocalBusiness',
+          name: 'Didusa Jamaica',
+          url: 'https://didusajamaica.com',
+          telephone: '+18768263246',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Half Moon Shopping Village, Unidad 9 y 10, Rose Hall',
+            addressLocality: 'Montego Bay',
+            addressRegion: 'St. James',
+            addressCountry: 'JM',
+          },
+        },
+        knowsAbout: ['Ductos de aire acondicionado', 'Climatización HVAC', 'Aislamiento térmico', 'Sheetrock y plafones', 'Ventanas acústicas'],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Servicios de Didusa SRL',
+          itemListElement: data.services.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: s.title, description: s.description, areaServed: 'República Dominicana' },
+          })),
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#web`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        inLanguage: 'es-DO',
+        publisher: { '@id': `${SITE_URL}/#empresa` },
+      },
+    ],
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Inicio', path: '/' }, ...items].map((it, i) => ({
+      '@type': 'ListItem', position: i + 1, name: it.name, item: `${SITE_URL}${it.path}`,
+    })),
+  };
+}

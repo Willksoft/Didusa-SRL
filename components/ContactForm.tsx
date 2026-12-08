@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Send, CheckCircle2 } from 'lucide-react';
 import { WHATSAPP_LINK } from '../constants';

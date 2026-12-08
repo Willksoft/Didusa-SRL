@@ -1,8 +1,10 @@
+'use client';
+
 
 import React, { useState } from 'react';
 import { useData } from '../../context/DataContext';
 import { RotateCcw, LayoutDashboard, Briefcase, FileText, HelpCircle, Image as ImageIcon, Layers, Tag, Monitor, Settings } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '../nav';
 import { 
     HeroEditor, 
     HeroFeaturesEditor, 

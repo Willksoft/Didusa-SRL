@@ -1,12 +1,13 @@
+'use client';
+
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from './nav';
 import { ArrowLeft, Calendar, User, CheckCircle2, Play, Image as ImageIcon, X, ChevronLeft, ChevronRight, Info, Sliders, FolderOpen } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { PageHeader, AboutPageLogic, ServicesPageLogic, ProjectsPageLogic, ContactPageLogic } from './PublicPages';
 import { BottomBanner } from './Sections';
 import { WHATSAPP_LINK } from '../constants';
-import { SEO } from './SEO';
 import { slugify } from '../utils';
 import { Fit, Wrap } from './ui';
 
@@ -142,12 +143,6 @@ export const ProjectDetailPage = () => {
 
     return (
         <>
-            <SEO 
-                title={project.title} 
-                description={project.description || `Detalles técnicos y fotos del proyecto ${project.title}.`} 
-                image={project.image}
-                url={`https://www.didusasrl.com/projects/${slugify(project.title)}`}
-            />
             <div className="bg-galv pb-12 pt-32 md:pt-40">
                 <Wrap>
                     <Link to="/projects" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver a proyectos</Link>

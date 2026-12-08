@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from './nav';
 import { ChevronLeft, ChevronRight, Pause, Phone, Play } from 'lucide-react';
 import { ICON_MAP, WHATSAPP_LINK } from '../constants';
 import { useData } from '../context/DataContext';

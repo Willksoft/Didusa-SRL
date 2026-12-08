@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { Menu, X, MapPin, Phone, Mail, Globe, Facebook, Instagram } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from './nav';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
 
 // Completar con las URL reales para mostrar los iconos. Vacío a propósito: antes apuntaban a "#".

@@ -2,9 +2,9 @@ import { createClient } from '@supabase/supabase-js';
 
 // The anon key is a public, RLS-protected key by design. Prefer env vars so projects can be rotated
 // without code changes; the literal values remain as fallback so the current deployment keeps working.
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL ?? 'https://qtqfpafhwnfjtecpnjjh.supabase.co';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://qtqfpafhwnfjtecpnjjh.supabase.co';
 const supabaseKey =
-  import.meta.env.VITE_SUPABASE_ANON_KEY ??
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0cWZwYWZod25manRlY3BuampoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU1NzU5MzEsImV4cCI6MjA4MTE1MTkzMX0.59PFvxO_bPPmBG3Tp0em5LvdssVa_ARlVLnYPhfaRHc';
 
 export const supabase = createClient(supabaseUrl, supabaseKey);

@@ -287,7 +287,7 @@ export const BottomBanner = () => (
             <span>{WHATSAPP_NUMBER}</span>
           </a>
           <a href="tel:+18096628574" className="btn btn-linea w-full justify-between !py-5 text-lg lg:w-auto lg:min-w-[22rem]">
-            <span>Llamar</span>
+            <span className="flex items-center gap-3"><Phone size={20} aria-hidden="true" /> Llamar</span>
             <span>+1 (809) 662-8574</span>
           </a>
         </div>

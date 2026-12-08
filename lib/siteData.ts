@@ -1,3 +1,4 @@
+import { conArticulos } from './blogContent';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { SERVICES, PROJECTS, BLOG_POSTS, TESTIMONIALS, FAQ_ITEMS, CLIENT_BRANDS, DEFAULT_PAGE_HEADERS } from '../constants';
 import type { ServiceItem, Project, BlogPost, Testimonial, FAQItem, Feature, PageHeaderData, PageHeaderKeys, Brand } from '../types';
@@ -51,7 +52,7 @@ const defaultHeroFeatures: Feature[] = [
 export const DEFAULT_SITE_DATA: SiteData = {
   services: SERVICES,
   projects: PROJECTS,
-  blogPosts: BLOG_POSTS,
+  blogPosts: conArticulos(BLOG_POSTS),
   testimonials: TESTIMONIALS,
   faqItems: FAQ_ITEMS,
   clientBrands: CLIENT_BRANDS,
@@ -126,7 +127,7 @@ export async function loadSiteData(db: SupabaseClient): Promise<SiteData> {
 
   if (s) data.services = s as any;
   data.projects = p ? normalizeProjects(p) : PROJECTS;
-  if (b) data.blogPosts = b as any;
+  if (b) data.blogPosts = conArticulos(b as any);
   if (t) data.testimonials = t as any;
   if (f) data.faqItems = f as any;
   if (br) data.clientBrands = br as any;

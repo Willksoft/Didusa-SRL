@@ -89,6 +89,8 @@ export const DataProvider = ({ children, initial = DEFAULT_SITE_DATA }: { childr
 
   // MANUAL SAVE TO DB
   const saveToDb = async (key: string, data: any) => {
+    // Los artículos definidos en el código (ids 1000 en adelante) y su texto no existen en la base de datos: no se guardan.
+    if (key === 'blogPosts') data = data.filter((r: any) => !(r.id >= 1000 && r.id < 100000000000)).map(({ body, ...r }: any) => r);
     // DB Update Logic
     try {
         if (key === 'pageHeaders') {

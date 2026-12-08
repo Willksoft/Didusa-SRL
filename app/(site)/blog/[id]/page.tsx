@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { BlogPostPage } from '../../../../components/Pages';
 import { JsonLd } from '../../../../components/JsonLd';
 import { getSiteData } from '../../../../lib/server';
-import { pageMeta, breadcrumbJsonLd, SITE_URL } from '../../../../lib/seo';
+import { pageMeta, breadcrumbJsonLd, SITE_URL, isoDate } from '../../../../lib/seo';
 
 type Props = { params: { id: string } };
 
@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.id}` }])} />
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.excerpt,
-        image: post.image, datePublished: post.date, inLanguage: 'es-DO', articleSection: post.category,
+        image: post.image, datePublished: isoDate(post.date), inLanguage: 'es-DO', articleSection: post.category,
         mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
         author: { '@type': 'Organization', name: 'Didusa SRL' },
         publisher: { '@type': 'Organization', name: 'Didusa SRL', logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` } },

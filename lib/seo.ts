@@ -6,6 +6,15 @@ export const SITE_URL = 'https://www.didusasrl.com';
 export const SITE_NAME = 'Didusa SRL';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/icon-512.png`;
 
+const MESES: Record<string, string> = { enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06', julio: '07', agosto: '08', septiembre: '09', setiembre: '09', octubre: '10', noviembre: '11', diciembre: '12' };
+
+/** Convierte "12 de Agosto, 2024" en "2024-08-12", que es el formato que exige schema.org. Devuelve undefined si no se entiende. */
+export function isoDate(text?: string): string | undefined {
+  const m = (text || '').toLowerCase().match(/(\d{1,2})\s+de\s+([a-záéíóú]+),?\s+(\d{4})/);
+  if (!m || !MESES[m[2]]) return undefined;
+  return `${m[3]}-${MESES[m[2]]}-${m[1].padStart(2, '0')}`;
+}
+
 export const projectSlug = (title: string) => slugify(title);
 
 export function pageMeta(opts: { title: string; description: string; path: string; image?: string; type?: 'website' | 'article' }): Metadata {

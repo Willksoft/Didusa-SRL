@@ -30,6 +30,13 @@ export interface Feature {
   icon: string;
 }
 
+/** Un bloque del cuerpo de un artículo: subtítulo, párrafo o lista. */
+export interface BlogBlock {
+  h?: string;
+  p?: string;
+  ul?: string[];
+}
+
 export interface BlogPost {
   id?: number;
   title: string;
@@ -37,6 +44,7 @@ export interface BlogPost {
   image: string;
   date: string;
   excerpt: string;
+  body?: BlogBlock[];
 }
 
 export interface FAQItem {

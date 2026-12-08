@@ -425,6 +425,27 @@ export const BlogPostPage = () => {
                         <h2 id="article-title" className="sr-only">Contenido del artículo</h2>
                         <p className="mt-8 border-l-4 border-azul pl-5 text-xl font-medium leading-relaxed text-ducto">{post.excerpt}</p>
                         <div className="mt-8 space-y-6 text-lg leading-relaxed text-acero">
+                            {post.body ? (
+                              <>
+                                {post.body.map((block, i) => (
+                                  <React.Fragment key={i}>
+                                    {block.h && <h3 className="display pt-4 text-2xl text-ducto" style={{ fontStretch: '112%' }}>{block.h}</h3>}
+                                    {block.p && <p>{block.p}</p>}
+                                    {block.ul && (
+                                      <ul className="space-y-3">
+                                        {block.ul.map(t => (
+                                          <li key={t} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-azul" />{t}</li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </React.Fragment>
+                                ))}
+                                <p>
+                                  Para más información sobre cómo podemos asistirle en su próximo proyecto, <Link to="/contact" className="font-bold text-azul underline underline-offset-4">contacte a nuestro equipo de ingeniería</Link>.
+                                </p>
+                              </>
+                            ) : (
+                              <>
                             <p>
                               En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales.
                               {post.title} representa uno de los desafíos más interesantes que enfrentamos hoy en día.
@@ -442,6 +463,8 @@ export const BlogPostPage = () => {
                             <p>
                               Para más información sobre cómo podemos asistirle en su próximo proyecto, no dude en contactar a nuestro equipo de ingeniería.
                             </p>
+                              </>
+                            )}
                         </div>
                     </article>
                 </Wrap>

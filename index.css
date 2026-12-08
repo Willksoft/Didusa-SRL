@@ -1,68 +1,170 @@
-@import '@fontsource-variable/dm-sans/index.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/public-sans/index.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ducto: #0c2233;
+  --galv: #eef1f2;
+  --chapa: #c9d1d6;
+  --acero: #4f6270;
+  --frio: #16a5c8;
+  --calor: #ff5a2c;
+  /* El "ducto" que recorre la página vive en este carril */
+  --rail-x: clamp(0.8rem, 2.6vw, 2.6rem);
+}
+
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    @apply font-sans antialiased text-gray-800 bg-white;
-    line-height: 1.5;
+    font-family: 'Public Sans Variable', system-ui, sans-serif;
+    background: var(--galv);
+    color: var(--ducto);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  :where(h1, h2, h3) {
+  :where(h1, h2, h3, h4) {
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+    font-stretch: 112%;
+    font-weight: 800;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
-  :where(p, li) {
-    text-wrap: pretty;
-  }
-  /* Visible keyboard focus everywhere (WCAG 2.4.7) */
+  :where(p, li) { text-wrap: pretty; }
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid #00a8e8;
+    outline: 3px solid var(--frio);
     outline-offset: 3px;
-    border-radius: 0.25rem;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  /* Tipografía de placa de equipo: Archivo en ancho expandido */
+  .display {
+    font-family: 'Archivo Variable', system-ui, sans-serif;
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
+
+  /* Contenedor: deja libre el carril del ducto a la izquierda */
+  .wrap {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline-start: calc(var(--rail-x) + clamp(1.6rem, 4vw, 3.5rem));
+    padding-inline-end: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* Esquina biselada, como lámina cortada */
+  .chamfer {
+    --c: clamp(18px, 3vw, 38px);
+    clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  }
+  .chamfer-sm { --c: 14px; }
+
+  /* Cada sección arranca con una brida sobre el ducto */
+  .fit { position: relative; }
+  .fit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: var(--rail-x);
+    width: 2.1rem;
+    height: 0.5rem;
+    transform: translateX(-50%);
+    background: var(--ducto);
+    z-index: 6;
+  }
+  .fit[data-tone='dark']::before { background: var(--chapa); }
+
+  .duct-run { position: relative; }
+  .duct-rail {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--rail-x);
+    width: 0.9rem;
+    transform: translateX(-50%);
+    border-inline: 2px solid var(--chapa);
+    z-index: 5;
+    pointer-events: none;
+  }
+  .duct-rail::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--frio) 0%, var(--frio) 12%, var(--calor) 100%);
+    opacity: 0.45; /* sin scroll-driven: queda como ducto "tibio" estático */
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    padding: 0.95rem 1.6rem; border-radius: 2px;
+    font-weight: 800; font-size: 0.95rem; line-height: 1.1;
+    transition: background-color .2s, color .2s, transform .2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-calor { background: var(--calor); color: var(--ducto); }
+  .btn-calor:hover { background: var(--ducto); color: #fff; }
+  .btn-ducto { background: var(--ducto); color: #fff; }
+  .btn-ducto:hover { background: var(--calor); color: var(--ducto); }
+  .btn-linea { border: 2px solid var(--ducto); color: var(--ducto); }
+  .btn-linea:hover { background: var(--ducto); color: #fff; }
+  .btn-linea-claro { border: 2px solid rgba(255,255,255,.5); color: #fff; }
+  .btn-linea-claro:hover { background: #fff; color: var(--ducto); }
+
+  .link-line {
+    font-weight: 700;
+    background-image: linear-gradient(var(--calor), var(--calor));
+    background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 3px;
+    padding-bottom: 3px; transition: background-size .25s;
+  }
+  .link-line:hover { background-size: 100% 100%; color: var(--ducto); }
+
+  .u-grow {
+    background-image: linear-gradient(var(--calor), var(--calor));
+    background-repeat: no-repeat; background-position: 0 100%; background-size: 0 4px;
+    transition: background-size .35s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    padding-bottom: 2px;
+  }
+  .group:hover .u-grow, .group:focus-visible .u-grow { background-size: 100% 4px; }
+
+  /* Saltar al contenido */
+  .skip-link {
+    position: fixed; inset-block-start: .75rem; inset-inline-start: .75rem; z-index: 100;
+    padding: .75rem 1.25rem; background: var(--ducto); color: #fff; font-weight: 800; border-radius: 2px;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus { transform: translateY(0); }
 }
 
-.hero-gradient {
-  background: linear-gradient(rgba(0, 86, 179, 0.4), rgba(26, 26, 26, 0.6));
-}
-
-/* Skip link: first focusable element on every page */
-.skip-link {
-  position: fixed;
-  inset-block-start: 0.75rem;
-  inset-inline-start: 0.75rem;
-  z-index: 100;
-  padding: 0.75rem 1.25rem;
-  border-radius: 9999px;
-  background: #0056b3;
-  color: #fff;
-  font-weight: 700;
-  transform: translateY(-200%);
-}
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-/* Scroll reveal: CSS-only where scroll-driven animations exist, only if motion is OK */
+/* ---------------------------------------------------------------- Movimiento
+   Solo cuando el usuario no pidió menos movimiento. Sin soporte, todo queda en su estado final. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal-on-scroll {
-      animation: reveal-in linear both;
+  /* 1. Los anillos del puerto del ducto se dibujan una vez al cargar */
+  .ring-draw { animation: ring-draw 1.8s cubic-bezier(.2,.7,.2,1) .25s backwards; }
+  @keyframes ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* 2. El ducto se llena de frío a calor mientras se baja por la página */
+  @supports (animation-timeline: scroll()) {
+    .duct-rail::after {
+      opacity: 1;
+      animation: duct-fill linear both;
+      animation-timeline: scroll(root);
+    }
+    /* El borde del relleno siempre queda dentro de la pantalla: arranca al 65% del alto visible y llega al final de la página */
+    @keyframes duct-fill { from { clip-path: inset(0 0 calc(100% - 65vh) 0); } to { clip-path: inset(0 0 0 0); } }
+
+    /* 3. Las fotos de proyecto se destapan al entrar en pantalla */
+    .reveal-clip {
+      animation: clip-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 5% cover 30%;
     }
-    @keyframes reveal-in {
-      from { opacity: 0; translate: 0 2rem; }
-      to { opacity: 1; translate: 0 0; }
-    }
+    @keyframes clip-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   }
 }

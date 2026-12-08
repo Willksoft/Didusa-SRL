@@ -10,18 +10,26 @@ import { CtaBanner, BottomBanner, MapSection, StatsSection } from './Sections';
 import { FEATURES, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
 import { SEO } from './SEO';
 import { ContactForm } from './ContactForm';
+import { Fit, H2, Wrap } from './ui';
 
-// Helper for dynamic headers
+// Cabecera de página: título grande a la izquierda y la foto en una lámina biselada
 export const PageHeader = ({ title, subtitle, bgImage }: { title: string, subtitle: string, bgImage: string }) => (
-  <div className="relative min-h-[320px] md:min-h-[400px] flex items-center justify-center text-center bg-dark">
-    <div className="absolute inset-0 bg-black/60 z-10" />
-    <img src={bgImage} alt="" aria-hidden="true" {...({ fetchpriority: 'high' } as Record<string, string>)} className="absolute inset-0 w-full h-full object-cover" />
-    <div className="relative z-20 container mx-auto px-6 pt-20">
-      <Reveal>
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
-        <p className="text-xl text-gray-300 max-w-2xl mx-auto">{subtitle}</p>
-      </Reveal>
-    </div>
+  <div className="bg-galv pb-14 pt-32 md:pb-20 md:pt-44">
+    <Wrap>
+      <div className="grid items-end gap-10 lg:grid-cols-12">
+        <div className={bgImage ? 'lg:col-span-7' : 'lg:col-span-10'}>
+          <h1 className="display text-[clamp(2.3rem,5.4vw,5rem)] text-ducto">{title}</h1>
+          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-acero">{subtitle}</p>
+        </div>
+        {bgImage && (
+          <div className="lg:col-span-5">
+            <div className="chamfer bg-chapa">
+              <img src={bgImage} alt="" aria-hidden="true" width={900} height={600} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[3/2] w-full object-cover" />
+            </div>
+          </div>
+        )}
+      </div>
+    </Wrap>
   </div>
 );
 
@@ -41,24 +49,6 @@ export const AboutPageLogic = () => {
       <AboutSection />
       <StatsSection />
       <WhyChooseUsSection />
-      <section className="py-24 bg-gray-50">
-          <div className="container mx-auto px-6 text-center">
-              <h2 className="text-3xl font-bold mb-12">Nuestros Valores</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {FEATURES.slice(0,3).map((f: any, i: number) => (
-                      <div key={i} className="bg-white p-8 rounded shadow-sm hover:shadow-lg transition">
-                          <div className="flex justify-center mb-4 text-primary">
-                               <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-                                  <CheckCircle2 size={20} />
-                               </div>
-                          </div>
-                          <h3 className="text-xl font-bold mb-2 text-dark">{f.title}</h3>
-                          <p className="text-gray-500">{f.description}</p>
-                      </div>
-                  ))}
-              </div>
-          </div>
-      </section>
       <BottomBanner />
     </>
   );
@@ -67,47 +57,49 @@ export const AboutPageLogic = () => {
 export const ServicesPageLogic = () => {
   const { services, pageHeaders } = useData();
   const header = pageHeaders['services'];
-  
+
   return (
     <>
-      <SEO 
-        title={header.title} 
-        description={header.subtitle} 
+      <SEO
+        title={header.title}
+        description={header.subtitle}
         image={header.bgImage}
         url="https://www.didusasrl.com/services"
       />
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 gap-16">
-             {services.map((s, idx) => (
-               <Reveal key={s.id} delay={idx * 100}>
-                 <div className={`flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}>
-                    <div className="lg:w-1/2 w-full h-80 lg:h-96 rounded-lg overflow-hidden shadow-xl relative group">
-                        <img src={s.image} alt={s.title} className="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
-                        <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition"></div>
+      <Fit tone="white" size="md" labelledBy="services-list-title">
+        <Wrap>
+          <h2 id="services-list-title" className="sr-only">Lista de servicios</h2>
+          <ul className="border-t-2 border-ducto">
+            {services.map((s, idx) => (
+              <li key={s.id} className="border-b border-chapa py-12 md:py-16">
+                <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <div className="chamfer bg-chapa">
+                      <img src={s.image} alt="" width={900} height={700} loading="lazy" className="aspect-[9/7] w-full object-cover" />
                     </div>
-                    <div className="lg:w-1/2">
-                        <div className="flex items-center space-x-3 mb-4 text-primary">
-                          <h2 className="text-3xl font-bold text-dark">{s.title}</h2>
-                        </div>
-                        <p className="text-gray-600 text-lg mb-6 leading-relaxed">{s.description}</p>
-                        <div className="flex flex-wrap gap-2 mb-8">
-                           {s.subcategories?.map((sub, i) => (
-                              <span key={i} className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-semibold flex items-center">
-                                 <Check size={12} className="mr-1 text-primary"/> {sub}
-                              </span>
-                           ))}
-                        </div>
-                        <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-block bg-dark text-white px-8 py-3 rounded font-semibold hover:bg-primary transition shadow-lg">Solicitar Cotización</a>
-                    </div>
-                 </div>
-               </Reveal>
-             ))}
-          </div>
-        </div>
-      </section>
-      <div className="bg-gray-50"><CtaBanner /></div>
+                  </div>
+                  <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                    <h3 className="display text-[clamp(1.7rem,3vw,2.6rem)]" style={{ fontStretch: '112%' }}>{s.title}</h3>
+                    <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-acero">{s.description}</p>
+                    {s.subcategories && s.subcategories.length > 0 && (
+                      <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                        {s.subcategories.map((sub, i) => (
+                          <li key={i} className="flex items-center gap-3 font-semibold text-ducto">
+                            <span aria-hidden="true" className="h-1.5 w-3 flex-none bg-calor" /> {sub}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-ducto mt-8">Solicitar cotización</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </Fit>
+      <CtaBanner />
       <BottomBanner />
     </>
   );
@@ -119,31 +111,31 @@ export const ProjectsPageLogic = () => {
 
   return (
     <>
-      <SEO 
-        title={header.title} 
-        description={header.subtitle} 
+      <SEO
+        title={header.title}
+        description={header.subtitle}
         image={header.bgImage}
         url="https://www.didusasrl.com/projects"
       />
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
-      <section className="py-24 bg-white">
-          <div className="container mx-auto px-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {projects.map((p) => (
-                      <Link to={`/projects/${slugify(p.title)}`} key={p.id} className="group block shadow-lg rounded-lg overflow-hidden hover:shadow-2xl transition duration-300">
-                          <div className="h-64 overflow-hidden relative">
-                              <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
-                              <div className="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded">{p.category}</div>
-                          </div>
-                          <div className="p-6">
-                              <h3 className="text-xl font-bold text-dark mb-2 group-hover:text-primary transition">{p.title}</h3>
-                              <span className="text-secondary font-semibold text-sm flex items-center">Ver Detalles <ArrowLeft className="rotate-180 ml-2" size={14}/></span>
-                          </div>
-                      </Link>
-                  ))}
-              </div>
-          </div>
-      </section>
+      <Fit tone="white" size="md" labelledBy="projects-list-title">
+        <Wrap>
+          <h2 id="projects-list-title" className="sr-only">Todos los proyectos</h2>
+          <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <Link to={`/projects/${slugify(p.title)}`} className="group block">
+                  <div className="chamfer overflow-hidden bg-chapa">
+                    <img src={p.image} alt="" width={900} height={700} loading="lazy" className="reveal-clip aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                  </div>
+                  <p className="mt-5 text-sm font-bold text-frio">{p.category}</p>
+                  <h3 className="display mt-1 text-2xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </Fit>
       <BottomBanner />
     </>
   );
@@ -155,97 +147,69 @@ export const ContactPageLogic = () => {
 
     return (
     <>
-        <SEO 
-            title={header.title} 
-            description={header.subtitle} 
+        <SEO
+            title={header.title}
+            description={header.subtitle}
             image={header.bgImage}
             url="https://www.didusasrl.com/contact"
         />
         <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
-        <section className="py-24 bg-white">
-            <div className="container mx-auto px-6">
-                <div className="flex flex-col lg:flex-row gap-16">
-                    <div className="lg:w-1/3">
-                        <h2 className="text-2xl font-bold mb-6 text-dark flex items-center gap-2">Nuestras Oficinas</h2>
-                        <div className="space-y-6">
-                            {/* República Dominicana */}
-                            <div className="bg-gray-50 p-6 rounded-lg border border-gray-100 shadow-sm">
-                                <div className="flex items-center gap-2 mb-4">
-                                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-primary/10 text-primary rounded-full">República Dominicana</span>
-                                </div>
-                                <div className="space-y-4 text-sm text-gray-600">
-                                    <div className="flex items-start">
-                                        <MapPin className="text-primary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                        <div>
-                                            <p className="font-semibold text-dark">Sede Central</p>
-                                            <p>Residencial Sol Bavaro, Av. Barceló, Punta Cana, República Dominicana</p>
-                                            <p className="text-xs text-gray-400">Servicio a nivel nacional e internacional</p>
-                                        </div>
+        <Fit tone="white" size="md" labelledBy="contact-offices-title">
+            <Wrap>
+                <div className="grid gap-14 lg:grid-cols-12">
+                    <div className="lg:col-span-5">
+                        <h2 id="contact-offices-title" className="display text-3xl" style={{ fontStretch: '112%' }}>Nuestras oficinas</h2>
+                        <div className="mt-8 border-t-2 border-ducto">
+                            <section aria-labelledby="office-do" className="border-b border-chapa py-8">
+                                <h3 id="office-do" className="display text-xl" style={{ fontStretch: '112%' }}>República Dominicana</h3>
+                                <dl className="mt-4 space-y-4 text-acero">
+                                    <div className="flex items-start gap-3">
+                                        <dt className="mt-0.5 text-calor"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Sede central</span></dt>
+                                        <dd>Residencial Sol Bavaro, Av. Barceló, Punta Cana, República Dominicana. Servicio a nivel nacional e internacional.</dd>
                                     </div>
-                                    <div className="flex items-start">
-                                        <Phone className="text-primary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                        <div>
-                                            <p className="font-semibold text-dark">Teléfonos</p>
-                                            <p className="hover:text-primary transition"><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER} (WhatsApp)</a></p>
-                                            <p>+1 (809) 662-8574</p>
-                                        </div>
+                                    <div className="flex items-start gap-3">
+                                        <dt className="mt-0.5 text-calor"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfonos</span></dt>
+                                        <dd>
+                                            <a className="link-line font-semibold text-ducto" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER} (WhatsApp)</a><br />
+                                            <a className="link-line" href="tel:+18096628574">+1 (809) 662-8574</a>
+                                        </dd>
                                     </div>
-                                </div>
-                            </div>
+                                </dl>
+                            </section>
 
-                            {/* Jamaica */}
-                            <div className="bg-gray-50 p-6 rounded-lg border border-gray-100 shadow-sm">
-                                <div className="flex items-center gap-2 mb-4">
-                                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-secondary/10 text-secondary rounded-full">Jamaica Office</span>
-                                </div>
-                                <div className="space-y-4 text-sm text-gray-600">
-                                    <div className="flex items-start">
-                                        <MapPin className="text-secondary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                        <div>
-                                            <p className="font-semibold text-dark">Dirección</p>
-                                            <p>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall</p>
-                                            <p>Bahía de Montego, St. James</p>
-                                        </div>
+                            <section aria-labelledby="office-jm" className="border-b border-chapa py-8">
+                                <h3 id="office-jm" className="display text-xl" style={{ fontStretch: '112%' }}>Jamaica</h3>
+                                <dl className="mt-4 space-y-4 text-acero">
+                                    <div className="flex items-start gap-3">
+                                        <dt className="mt-0.5 text-calor"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Dirección</span></dt>
+                                        <dd>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</dd>
                                     </div>
-                                    <div className="flex items-start">
-                                        <Phone className="text-secondary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                        <div>
-                                            <p className="font-semibold text-dark">Teléfono</p>
-                                            <p className="hover:text-secondary transition font-medium"><a href="tel:+18768263246">+1 (876) 826-3246</a></p>
-                                        </div>
+                                    <div className="flex items-start gap-3">
+                                        <dt className="mt-0.5 text-calor"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfono</span></dt>
+                                        <dd><a className="link-line font-semibold text-ducto" href="tel:+18768263246">+1 (876) 826-3246</a></dd>
                                     </div>
-                                    <div className="flex items-start">
-                                        <Globe className="text-secondary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                        <div>
-                                            <p className="font-semibold text-dark">Sitio Web Oficial</p>
-                                            <p className="hover:text-secondary font-bold text-teal-600 transition">
-                                                <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer">
-                                                    didusajamaica.com
-                                                </a>
-                                            </p>
-                                        </div>
+                                    <div className="flex items-start gap-3">
+                                        <dt className="mt-0.5 text-calor"><Globe size={18} aria-hidden="true" /><span className="sr-only">Sitio web</span></dt>
+                                        <dd><a className="link-line font-semibold text-ducto" href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer">didusajamaica.com</a></dd>
                                     </div>
-                                </div>
-                            </div>
+                                </dl>
+                            </section>
 
-                            {/* Correo general */}
-                            <div className="bg-blue-50/40 p-5 rounded-lg border border-blue-100/30 text-sm text-gray-600">
-                                <div className="flex items-start">
-                                    <Briefcase className="text-primary mr-3 flex-shrink-0 mt-0.5" size={18} />
-                                    <div>
-                                        <p className="font-semibold text-dark">Correos Corporativos</p>
-                                        <a href="mailto:info@didusasrl.com" className="text-gray-600 break-all hover:text-primary transition">info@didusasrl.com</a>
-                                    </div>
-                                </div>
-                            </div>
+                            <section aria-labelledby="office-mail" className="border-b border-chapa py-8">
+                                <h3 id="office-mail" className="display text-xl" style={{ fontStretch: '112%' }}>Correo corporativo</h3>
+                                <p className="mt-4 flex items-start gap-3 text-acero">
+                                    <Briefcase size={18} aria-hidden="true" className="mt-0.5 flex-none text-calor" />
+                                    <a href="mailto:info@didusasrl.com" className="link-line break-all font-semibold text-ducto">info@didusasrl.com</a>
+                                </p>
+                            </section>
                         </div>
                     </div>
-                    <div className="lg:w-2/3">
+                    <div className="lg:col-span-7">
                         <ContactForm />
                     </div>
                 </div>
-            </div>
-        </section>
+            </Wrap>
+        </Fit>
         <MapSection />
     </>
     );

@@ -19,6 +19,7 @@ import {
 import { CorporatePresentation } from './components/CorporatePresentation';
 import { supabase } from './supabaseClient';
 import { Loader2 } from 'lucide-react';
+import { DuctRun } from './components/ui';
 
 // ScrollToTop Component
 const ScrollToTop = () => {
@@ -76,9 +77,9 @@ const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
 
 // Wrapper for internal pages to include Navbar and Footer automatically
 const LayoutWrapper = ({ children }: { children?: React.ReactNode }) => (
-    <div className="font-sans antialiased text-gray-800 bg-white">
+    <div className="bg-galv text-ducto">
         <Navbar />
-        <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
+        <DuctRun id="contenido">{children}</DuctRun>
         <Footer />
     </div>
 );

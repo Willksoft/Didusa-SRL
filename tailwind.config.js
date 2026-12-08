@@ -4,16 +4,25 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"DM Sans Variable"', 'DM Sans', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Public Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        primary: '#0056b3',
-        secondary: '#00a8e8',
+        // Paleta "ducto": tinta, chapa galvanizada y el par frío/calor del aire acondicionado
+        ducto: '#0c2233',
+        galv: '#eef1f2',
+        chapa: '#c9d1d6',
+        acero: '#4f6270',
+        frio: '#16a5c8',
+        calor: '#ff5a2c',
+        // alias para las páginas interiores que aún usan los nombres anteriores
+        primary: '#0c2233',
+        secondary: '#16a5c8',
         whatsapp: '#25D366',
         whatsappDark: '#128C7E',
-        dark: '#1a1a1a',
-        ink: '#0a1128',
-        surface: '#f5f7fa',
+        dark: '#0c2233',
+        ink: '#0c2233',
+        surface: '#eef1f2',
       },
       animation: {
         marquee: 'marquee 25s linear infinite',

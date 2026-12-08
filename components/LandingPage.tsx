@@ -17,6 +17,7 @@ import {
   JamaicaSection
 } from './Sections';
 import { SEO } from './SEO';
+import { DuctRun } from './ui';
 import { useData } from '../context/DataContext';
 
 export const LandingPage = () => {
@@ -24,7 +25,7 @@ export const LandingPage = () => {
   const heroImage = heroSlides[0]?.bg;
 
   return (
-    <div className="font-sans antialiased text-gray-800 bg-white relative">
+    <div className="relative bg-galv text-ducto">
       <SEO 
         title="Inicio" 
         description="Didusa SRL: Líderes en República Dominicana en diseño e instalación de ductos, climatización (HVAC), aislamiento térmico y sheetrock."
@@ -33,22 +34,21 @@ export const LandingPage = () => {
       />
       <Navbar />
       
-      <main id="contenido" tabIndex={-1} className="outline-none">
+      <DuctRun id="contenido">
         <Hero />
         <BrandsSection />
         <AboutSection />
-        <JamaicaSection />
         <ServicesSection />
         <WhyChooseUsSection />
-        <CtaBanner />
+        <JamaicaSection />
         <ProcessSection />
         <ProjectsSection />
-        <StatsSection />
+        <CtaBanner />
         <FAQSection />
         <NewsSection />
         <MapSection />
         <BottomBanner />
-      </main>
+      </DuctRun>
 
       <Footer />
     </div>

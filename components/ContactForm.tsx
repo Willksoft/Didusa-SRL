@@ -19,17 +19,17 @@ const validate = (v: Fields): Errors => {
 };
 
 const field =
-  'block w-full rounded-lg border bg-white px-4 py-3 text-base text-gray-900 placeholder:text-gray-400 transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30';
+  'block w-full border-2 bg-white px-4 py-3 text-base text-ducto placeholder:text-acero/60 transition focus:border-frio focus:outline-none focus:ring-2 focus:ring-frio/30';
 
 const Field = ({ id, label, required, error, hint, children }: {
   id: keyof Fields; label: string; required?: boolean; error?: string; hint?: string; children: React.ReactNode;
 }) => (
   <div>
-    <label htmlFor={`contact-${id}`} className="block text-sm font-semibold text-gray-700 mb-2">
-      {label} {required ? <span aria-hidden="true" className="text-red-600">*</span> : <span className="font-normal text-gray-500">(opcional)</span>}
+    <label htmlFor={`contact-${id}`} className="block text-sm font-semibold text-ducto mb-2">
+      {label} {required ? <span aria-hidden="true" className="text-red-700">*</span> : <span className="font-normal text-acero">(opcional)</span>}
     </label>
     {children}
-    {hint && !error && <p id={`contact-${id}-hint`} className="mt-1.5 text-xs text-gray-500">{hint}</p>}
+    {hint && !error && <p id={`contact-${id}-hint`} className="mt-1.5 text-xs text-acero">{hint}</p>}
     {error && <p id={`contact-${id}-error`} className="mt-1.5 text-sm text-red-700" role="alert">{error}</p>}
   </div>
 );
@@ -70,12 +70,12 @@ export const ContactForm = () => {
     'aria-invalid': err(k) ? true : undefined,
     'aria-describedby': err(k) ? `contact-${k}-error` : hint ? `contact-${k}-hint` : undefined,
   });
-  const borderFor = (k: keyof Fields) => (err(k) ? 'border-red-500' : 'border-gray-300');
+  const borderFor = (k: keyof Fields) => (err(k) ? 'border-red-500' : 'border-chapa');
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-labelledby="contact-form-title" className="bg-gray-50 p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
-      <h2 id="contact-form-title" className="text-xl font-bold mb-1 text-dark">Envíenos un mensaje</h2>
-      <p className="text-sm text-gray-600 mb-6">Los campos con <span aria-hidden="true" className="text-red-600">*</span><span className="sr-only">asterisco</span> son obligatorios. Al enviar, se abrirá WhatsApp con su mensaje listo.</p>
+    <form onSubmit={onSubmit} noValidate aria-labelledby="contact-form-title" className="chamfer bg-galv p-6 md:p-10">
+      <h2 id="contact-form-title" className="display mb-2 text-3xl" style={{ fontStretch: '112%' }}>Envíenos un mensaje</h2>
+      <p className="text-sm text-acero mb-6">Los campos con <span aria-hidden="true" className="text-red-700">*</span><span className="sr-only">asterisco</span> son obligatorios. Al enviar, se abrirá WhatsApp con su mensaje listo.</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Field id="name" label="Nombre" required error={err('name')}>
@@ -100,11 +100,11 @@ export const ContactForm = () => {
         </Field>
       </div>
 
-      <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bold text-white shadow-lg transition hover:bg-blue-800 active:scale-[0.99]">
+      <button type="submit" className="btn btn-calor w-full justify-center">
         <Send size={18} aria-hidden="true" /> Enviar por WhatsApp
       </button>
 
-      <p role="status" className="mt-4 text-sm text-green-800 min-h-[1.25rem]">
+      <p role="status" className="mt-4 text-sm text-ducto min-h-[1.25rem]">
         {sent && (
           <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} aria-hidden="true" /> Abrimos WhatsApp con su mensaje. Si no se abrió, habilite las ventanas emergentes e inténtelo de nuevo.</span>
         )}

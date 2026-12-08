@@ -8,6 +8,7 @@ import { BottomBanner } from './Sections';
 import { WHATSAPP_LINK } from '../constants';
 import { SEO } from './SEO';
 import { slugify } from '../utils';
+import { Fit, Wrap } from './ui';
 
 // --- EXPORTED PAGES FROM MODULE ---
 export const AboutPage = AboutPageLogic;
@@ -147,65 +148,63 @@ export const ProjectDetailPage = () => {
                 image={project.image}
                 url={`https://www.didusasrl.com/projects/${slugify(project.title)}`}
             />
-            <div className="h-[60vh] relative">
-                <div className="absolute inset-0 bg-black/40 z-10"/>
-                <img src={project.image} alt={project.title} className="w-full h-full object-cover"/>
-                <div className="absolute bottom-0 left-0 w-full z-20 p-12 bg-gradient-to-t from-black/80 to-transparent text-white">
-                    <div className="container mx-auto px-6">
-                        <Link to="/projects" className="inline-flex items-center text-white/80 hover:text-white mb-4"><ArrowLeft size={16} className="mr-2"/> Volver</Link>
-                        <h1 className="text-4xl md:text-5xl font-bold mb-2">{project.title}</h1>
-                        <span className="bg-primary px-3 py-1 rounded text-sm font-bold">{project.category}</span>
+            <div className="bg-galv pb-12 pt-32 md:pt-40">
+                <Wrap>
+                    <Link to="/projects" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver a proyectos</Link>
+                    <p className="mt-8 text-sm font-bold text-frio">{project.category}</p>
+                    <h1 className="display mt-2 max-w-[22ch] text-[clamp(2.2rem,5vw,4.6rem)] text-ducto">{project.title}</h1>
+                    <div className="chamfer mt-10 bg-chapa">
+                        <img src={project.image} alt={project.title} width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover"/>
                     </div>
-                </div>
+                </Wrap>
             </div>
-            
-            <section className="py-20 bg-white">
-                <div className="container mx-auto px-6 flex flex-col lg:flex-row gap-16">
-                    <div className="lg:w-2/3">
-                        <h2 className="text-2xl font-bold mb-6 text-dark">Sobre el Proyecto</h2>
+
+            <Fit tone="white" size="md" labelledBy="project-about-title">
+                <Wrap>
+                <div className="grid gap-14 lg:grid-cols-12">
+                    <div className="lg:col-span-8">
+                        <h2 id="project-about-title" className="display mb-6 text-3xl" style={{ fontStretch: '112%' }}>Sobre el proyecto</h2>
                         
                         {project.description ? (
-                             <p className="text-gray-600 text-lg leading-relaxed mb-6 whitespace-pre-line">
+                             <p className="text-acero text-lg leading-relaxed mb-6 whitespace-pre-line">
                                 {project.description}
                              </p>
                         ) : (
-                            <p className="text-gray-600 text-lg leading-relaxed mb-6">
+                            <p className="text-acero text-lg leading-relaxed mb-6">
                                 Este proyecto destaca por la implementación de técnicas avanzadas en {project.category}. 
                                 Nuestro equipo se encargó de garantizar los más altos estándares de calidad y seguridad.
                                 <br/><br/>
-                                <span className="text-sm italic text-gray-400">* Descripción pendiente de actualización en admin.</span>
+                                <span className="text-sm italic text-acero">* Descripción pendiente de actualización en admin.</span>
                             </p>
                         )}
                         
-                        <h3 className="font-bold text-xl mb-4 text-dark mt-8">Alcance del Trabajo</h3>
+                        <h3 className="display mb-4 mt-10 text-2xl" style={{ fontStretch: '112%' }}>Alcance del trabajo</h3>
                         {project.scope && project.scope.length > 0 ? (
                             <ul className="space-y-2 mb-12">
                                {project.scope.map((item, i) => (
-                                    <li key={i} className="flex items-center text-gray-600">
-                                        <CheckCircle2 className="text-green-500 mr-2 flex-shrink-0" size={18}/> 
+                                    <li key={i} className="flex items-center text-acero">
+                                        <CheckCircle2 className="text-frio mr-2 flex-shrink-0" size={18}/> 
                                         <span>{item}</span>
                                     </li>
                                ))}
                             </ul>
                         ) : (
-                            <ul className="space-y-2 mb-12 opacity-50">
-                               <li className="flex items-center text-gray-600"><CheckCircle2 className="text-green-500 mr-2" size={18}/> Planificación y Diseño Técnico</li>
-                               <li className="flex items-center text-gray-600"><CheckCircle2 className="text-green-500 mr-2" size={18}/> Ejecución y Supervisión</li>
-                               <li className="flex items-center text-gray-600"><CheckCircle2 className="text-green-500 mr-2" size={18}/> Pruebas de Calidad</li>
+                            <ul className="space-y-2 mb-12">
+                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Planificación y Diseño Técnico</li>
+                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Ejecución y Supervisión</li>
+                               <li className="flex items-center text-acero"><CheckCircle2 className="text-frio mr-2" size={18}/> Pruebas de Calidad</li>
                             </ul>
                         )}
 
                         {/* GALLERY SECTION */}
                         {gallery.length > 0 && (
                             <div className="mt-12">
-                                <h3 className="text-2xl font-bold mb-6 text-dark flex items-center">
-                                    <ImageIcon className="mr-2" size={24}/> Galería Multimedia
-                                </h3>
+                                <h3 className="display mb-6 text-2xl" style={{ fontStretch: '112%' }}>Galería multimedia</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {gallery.map((item, idx) => (
                                         <div 
                                             key={idx} 
-                                            className="rounded-lg overflow-hidden shadow-md bg-black cursor-pointer transform hover:scale-[1.02] transition duration-300"
+                                            className="chamfer chamfer-sm overflow-hidden bg-ducto cursor-pointer"
                                             onClick={() => setLightboxIndex(idx)}
                                         >
                                             {item.type === 'video' ? (
@@ -247,59 +246,55 @@ export const ProjectDetailPage = () => {
 
 
                     </div>
-                    <div className="lg:w-1/3">
-                        <div className="bg-gray-50 border border-gray-100 rounded-lg p-8 sticky top-24">
-                            <h3 className="font-bold text-xl mb-6 pb-4 border-b">Ficha Técnica</h3>
+                    <div className="lg:col-span-4">
+                        <div className="chamfer bg-galv p-8 lg:sticky lg:top-24">
+                            <h3 className="display mb-6 border-b-2 border-ducto pb-4 text-2xl" style={{ fontStretch: '112%' }}>Ficha técnica</h3>
                             <div className="space-y-4">
                                 <div>
-                                    <span className="block text-xs font-bold text-gray-400 uppercase">Cliente</span>
-                                    <span className="text-dark font-medium">{project.client || "Cliente Confidencial"}</span>
+                                    <span className="block text-sm font-bold text-acero">Cliente</span>
+                                    <span className="font-semibold text-ducto">{project.client || "Cliente Confidencial"}</span>
                                 </div>
                                 <div>
-                                    <span className="block text-xs font-bold text-gray-400 uppercase">Ubicación</span>
-                                    <span className="text-dark font-medium">{project.location || "República Dominicana"}</span>
+                                    <span className="block text-sm font-bold text-acero">Ubicación</span>
+                                    <span className="font-semibold text-ducto">{project.location || "República Dominicana"}</span>
                                 </div>
                                 <div>
-                                    <span className="block text-xs font-bold text-gray-400 uppercase">Servicios</span>
-                                    <span className="text-dark font-medium">{project.category}</span>
+                                    <span className="block text-sm font-bold text-acero">Servicios</span>
+                                    <span className="font-semibold text-ducto">{project.category}</span>
                                 </div>
                             </div>
                             <a 
                                 href={WHATSAPP_LINK}
                                 target="_blank"
                                 rel="noopener noreferrer" 
-                                className="block w-full bg-primary text-white text-center py-3 rounded mt-8 hover:bg-blue-700 transition font-bold"
+                                className="btn btn-calor mt-8 w-full justify-center"
                             >
-                               Cotizar Similar
+                               Cotizar un proyecto similar
                             </a>
                         </div>
                     </div>
                 </div>
-            </section>
-            
+                </Wrap>
+            </Fit>
+
             {/* RELATED PROJECTS SECTION */}
             {relatedProjects.length > 0 && (
-                <section className="py-20 bg-gray-50 border-t border-gray-200">
-                    <div className="container mx-auto px-6">
-                        <h3 className="text-2xl font-bold mb-8 text-dark">Quizás te pueda interesar</h3>
+                <Fit tone="light" size="md" labelledBy="related-title">
+                    <Wrap>
+                        <h3 id="related-title" className="display mb-8 text-3xl" style={{ fontStretch: '112%' }}>Quizás le interese</h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {relatedProjects.map(p => (
-                                <Link to={`/projects/${slugify(p.title)}`} key={p.id} className="group block bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
-                                     <div className="h-48 overflow-hidden relative">
-                                        <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700"/>
-                                        <div className="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">{p.category}</div>
+                                <Link to={`/projects/${slugify(p.title)}`} key={p.id} className="group block">
+                                     <div className="chamfer overflow-hidden bg-chapa">
+                                        <img src={p.image} alt="" width={700} height={500} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
                                      </div>
-                                     <div className="p-6">
-                                        <h4 className="font-bold text-dark group-hover:text-primary transition line-clamp-1 mb-2">{p.title}</h4>
-                                        <div className="flex items-center text-xs text-secondary font-semibold">
-                                            Ver proyecto <ArrowLeft className="rotate-180 ml-1" size={12}/>
-                                        </div>
-                                     </div>
+                                     <p className="mt-4 text-sm font-bold text-frio">{p.category}</p>
+                                     <h4 className="display mt-1 text-xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h4>
                                 </Link>
                             ))}
                         </div>
-                    </div>
-                </section>
+                    </Wrap>
+                </Fit>
             )}
 
             {/* LIGHTBOX MODAL */}
@@ -352,7 +347,7 @@ export const ProjectDetailPage = () => {
                         {/* Caption & Counter */}
                         <div className="mt-4 text-center text-white">
                             <p className="text-lg font-medium">{gallery[lightboxIndex].caption}</p>
-                            <p className="text-sm text-gray-400 mt-1">
+                            <p className="text-sm text-acero mt-1">
                                 {lightboxIndex + 1} / {gallery.length}
                             </p>
                         </div>
@@ -378,27 +373,30 @@ export const BlogPage = () => {
   return (
     <>
       <PageHeader title={header.title} subtitle={header.subtitle} bgImage={header.bgImage} />
-      <section className="py-24 bg-white">
-          <div className="container mx-auto px-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {blogPosts.map(post => (
-                      <Link to={`/blog/${post.id}`} key={post.id} className="group cursor-pointer">
-                          <div className="relative overflow-hidden rounded-lg mb-4 h-64">
-                               <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
-                               <div className="absolute top-4 right-4 bg-white text-primary text-xs font-bold px-2 py-1 rounded">{post.category}</div>
-                          </div>
-                          <div className="flex items-center text-gray-400 text-xs mb-2 space-x-4">
-                              <span className="flex items-center"><Calendar size={12} className="mr-1"/> {post.date}</span>
-                              <span className="flex items-center"><User size={12} className="mr-1"/> Didusa</span>
-                          </div>
-                          <h3 className="text-xl font-bold text-dark mb-2 group-hover:text-primary transition">{post.title}</h3>
-                          <p className="text-gray-500 text-sm line-clamp-3 mb-4">{post.excerpt}</p>
-                          <span className="text-primary font-semibold text-sm underline">Leer artículo completo</span>
-                      </Link>
-                  ))}
-              </div>
-          </div>
-      </section>
+      <Fit tone="white" size="md" labelledBy="blog-list-title">
+        <Wrap>
+          <h2 id="blog-list-title" className="sr-only">Artículos</h2>
+          <ul className="border-t-2 border-ducto">
+            {blogPosts.map(post => (
+              <li key={post.id} className="border-b border-chapa">
+                <Link to={`/blog/${post.id}`} className="group grid items-center gap-5 py-8 md:grid-cols-[9rem_1fr_13rem] md:gap-10">
+                  <p className="text-sm font-bold text-acero">
+                    <span className="block text-frio">{post.category}</span>
+                    <span className="block">{post.date}</span>
+                  </p>
+                  <div>
+                    <h3 className="display text-2xl md:text-3xl" style={{ fontStretch: '112%' }}><span className="u-grow">{post.title}</span></h3>
+                    <p className="mt-2 line-clamp-2 max-w-[62ch] text-acero">{post.excerpt}</p>
+                  </div>
+                  <div className="chamfer chamfer-sm hidden bg-chapa md:block">
+                    <img src={post.image} alt="" width={520} height={340} loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </Fit>
       <BottomBanner />
     </>
   );
@@ -413,49 +411,45 @@ export const BlogPostPage = () => {
 
     return (
         <>
-            <div className="relative h-[50vh] min-h-[400px]">
-                <div className="absolute inset-0 bg-dark/60 z-10" />
-                <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
-                <div className="absolute bottom-0 left-0 w-full z-20 p-12 text-white text-center">
-                    <div className="container mx-auto">
-                        <span className="bg-secondary text-white px-3 py-1 rounded text-xs font-bold uppercase mb-4 inline-block">{post.category}</span>
-                        <h1 className="text-3xl md:text-5xl font-bold mb-6 max-w-4xl mx-auto">{post.title}</h1>
-                        <div className="flex justify-center space-x-6 text-gray-300">
-                            <span className="flex items-center"><Calendar size={16} className="mr-2"/> {post.date}</span>
-                            <span className="flex items-center"><User size={16} className="mr-2"/> Didusa Admin</span>
-                        </div>
+            <div className="bg-galv pb-12 pt-32 md:pt-40">
+                <Wrap>
+                    <p className="text-sm font-bold text-frio">{post.category}</p>
+                    <h1 className="display mt-2 max-w-[24ch] text-[clamp(2rem,4.6vw,4.2rem)] text-ducto">{post.title}</h1>
+                    <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-acero"><Calendar size={16} aria-hidden="true"/> {post.date}</p>
+                    <div className="chamfer mt-10 bg-chapa">
+                        <img src={post.image} alt="" width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover" />
                     </div>
-                </div>
+                </Wrap>
             </div>
 
-            <article className="py-24 bg-white">
-                <div className="container mx-auto px-6 max-w-3xl">
-                     <Link to="/blog" className="inline-flex items-center text-gray-500 hover:text-primary mb-8"><ArrowLeft size={16} className="mr-2"/> Volver al Blog</Link>
-                     
-                     <div className="prose prose-lg prose-blue mx-auto">
-                        <p className="lead text-xl text-gray-600 font-medium mb-8 border-l-4 border-secondary pl-4">{post.excerpt}</p>
-                        <div className="text-gray-600 leading-relaxed space-y-6">
+            <Fit tone="white" size="md" labelledBy="article-title">
+                <Wrap>
+                    <article className="max-w-[68ch]">
+                        <Link to="/blog" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver al blog</Link>
+                        <h2 id="article-title" className="sr-only">Contenido del artículo</h2>
+                        <p className="mt-8 border-l-4 border-calor pl-5 text-xl font-medium leading-relaxed text-ducto">{post.excerpt}</p>
+                        <div className="mt-8 space-y-6 text-lg leading-relaxed text-acero">
                             <p>
-                              En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales. 
+                              En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales.
                               {post.title} representa uno de los desafíos más interesantes que enfrentamos hoy en día.
                             </p>
                             <p>
                               Este artículo explora en detalle las mejores prácticas y metodologías aplicadas por Didusa SRL para garantizar resultados óptimos.
                               La integración de nuevas tecnologías y el cumplimiento de normativas internacionales nos permiten ofrecer soluciones duraderas.
                             </p>
-                            <h3>Puntos Clave</h3>
-                            <ul className="list-disc pl-5 space-y-2">
-                               <li>Selección rigurosa de materiales certificados.</li>
-                               <li>Cumplimiento de normativas vigentes en República Dominicana.</li>
-                               <li>Impacto positivo en la vida útil de la edificación y reducción de costos operativos.</li>
+                            <h3 className="display pt-4 text-2xl text-ducto" style={{ fontStretch: '112%' }}>Puntos clave</h3>
+                            <ul className="space-y-3">
+                               {['Selección rigurosa de materiales certificados.','Cumplimiento de normativas vigentes en República Dominicana.','Impacto positivo en la vida útil de la edificación y reducción de costos operativos.'].map(t => (
+                                 <li key={t} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-calor" />{t}</li>
+                               ))}
                             </ul>
                             <p>
                               Para más información sobre cómo podemos asistirle en su próximo proyecto, no dude en contactar a nuestro equipo de ingeniería.
                             </p>
                         </div>
-                     </div>
-                </div>
-            </article>
+                    </article>
+                </Wrap>
+            </Fit>
             <BottomBanner />
         </>
     );

@@ -8,21 +8,21 @@ export default {
         display: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Paleta "ducto": tinta, chapa galvanizada y el par frío/calor del aire acondicionado
-        ducto: '#0c2233',
-        galv: '#eef1f2',
-        chapa: '#c9d1d6',
-        acero: '#4f6270',
-        frio: '#16a5c8',
-        calor: '#ff5a2c',
+        // Paleta "ducto": tinta, chapa galvanizada y el azul claro de la marca con blanco y grises
+        ducto: '#0a3560',
+        galv: '#f1f5f8',
+        chapa: '#cfd9e1',
+        acero: '#4a5f73',
+        frio: '#00a8e8',
+        azul: '#0069b8',
         // alias para las páginas interiores que aún usan los nombres anteriores
-        primary: '#0c2233',
-        secondary: '#16a5c8',
+        primary: '#0069b8',
+        secondary: '#00a8e8',
         whatsapp: '#25D366',
         whatsappDark: '#128C7E',
-        dark: '#0c2233',
-        ink: '#0c2233',
-        surface: '#eef1f2',
+        dark: '#0a3560',
+        ink: '#0a3560',
+        surface: '#f1f5f8',
       },
       animation: {
         marquee: 'marquee 25s linear infinite',

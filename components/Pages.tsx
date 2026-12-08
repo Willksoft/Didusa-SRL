@@ -267,7 +267,7 @@ export const ProjectDetailPage = () => {
                                 href={WHATSAPP_LINK}
                                 target="_blank"
                                 rel="noopener noreferrer" 
-                                className="btn btn-calor mt-8 w-full justify-center"
+                                className="btn btn-azul mt-8 w-full justify-center"
                             >
                                Cotizar un proyecto similar
                             </a>
@@ -427,7 +427,7 @@ export const BlogPostPage = () => {
                     <article className="max-w-[68ch]">
                         <Link to="/blog" className="inline-flex items-center gap-2 font-bold text-acero transition hover:text-ducto"><ArrowLeft size={16} aria-hidden="true"/> Volver al blog</Link>
                         <h2 id="article-title" className="sr-only">Contenido del artículo</h2>
-                        <p className="mt-8 border-l-4 border-calor pl-5 text-xl font-medium leading-relaxed text-ducto">{post.excerpt}</p>
+                        <p className="mt-8 border-l-4 border-azul pl-5 text-xl font-medium leading-relaxed text-ducto">{post.excerpt}</p>
                         <div className="mt-8 space-y-6 text-lg leading-relaxed text-acero">
                             <p>
                               En la industria de la construcción moderna, la eficiencia y la calidad son pilares fundamentales.
@@ -440,7 +440,7 @@ export const BlogPostPage = () => {
                             <h3 className="display pt-4 text-2xl text-ducto" style={{ fontStretch: '112%' }}>Puntos clave</h3>
                             <ul className="space-y-3">
                                {['Selección rigurosa de materiales certificados.','Cumplimiento de normativas vigentes en República Dominicana.','Impacto positivo en la vida útil de la edificación y reducción de costos operativos.'].map(t => (
-                                 <li key={t} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-calor" />{t}</li>
+                                 <li key={t} className="flex items-start gap-3"><span aria-hidden="true" className="mt-3 h-1.5 w-3 flex-none bg-azul" />{t}</li>
                                ))}
                             </ul>
                             <p>

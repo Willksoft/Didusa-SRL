@@ -1,17 +1,56 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /** Contenedor con el carril del ducto reservado a la izquierda */
 export const Wrap = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <div className={`wrap ${className}`}>{children}</div>
 );
 
+/**
+ * Cada sección (menos la primera, que ya está a la vista) entra con una animación al llegar a la pantalla.
+ * Solo se oculta lo que está por debajo del pliegue, así que sin JavaScript o con "reducir movimiento" todo se ve igual.
+ */
+function useSectionReveal(host: React.RefObject<HTMLElement>) {
+  useEffect(() => {
+    const main = host.current;
+    if (!main || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          (e.target as HTMLElement).dataset.reveal = 'in';
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    const scan = () => {
+      Array.from(main.children).forEach((el, i) => {
+        const node = el as HTMLElement;
+        if (i === 0 || node.tagName !== 'SECTION' || node.dataset.reveal) return;
+        if (node.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+        node.dataset.reveal = 'pending';
+        io.observe(node);
+      });
+    };
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(main, { childList: true });
+    return () => { mo.disconnect(); io.disconnect(); };
+  }, [host]);
+}
+
 /** Toda la página es un ducto: este envoltorio dibuja el carril que se llena al hacer scroll */
-export const DuctRun = ({ children, id, className = '' }: { children: React.ReactNode; id?: string; className?: string }) => (
-  <main id={id} tabIndex={-1} className={`duct-run outline-none ${className}`}>
-    <div className="duct-rail" aria-hidden="true" />
-    {children}
-  </main>
-);
+export const DuctRun = ({ children, id, className = '' }: { children: React.ReactNode; id?: string; className?: string }) => {
+  const ref = useRef<HTMLElement>(null);
+  useSectionReveal(ref);
+  return (
+    <main ref={ref} id={id} tabIndex={-1} className={`duct-run outline-none ${className}`}>
+      <div className="duct-rail" aria-hidden="true" />
+      {children}
+    </main>
+  );
+};
 
 /** Sección con su brida sobre el ducto */
 export const Fit = ({

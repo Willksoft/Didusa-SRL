@@ -12,8 +12,8 @@ const SOCIAL_LINKS: { label: string; href: string; Icon: typeof Facebook }[] = [
 const Logo = ({ light = false }: { light?: boolean }) => (
   <span className="flex items-center gap-3">
     <svg aria-hidden="true" focusable="false" width="38" height="26" viewBox="0 0 50 30" fill="none">
-      <path d="M5,12 Q15,2 25,12 T45,12" stroke="#16a5c8" strokeWidth="5" strokeLinecap="round" />
-      <path d="M5,24 Q15,14 25,24 T45,24" stroke="#ff5a2c" strokeWidth="5" strokeLinecap="round" />
+      <path d="M5,12 Q15,2 25,12 T45,12" stroke="#00a8e8" strokeWidth="5" strokeLinecap="round" />
+      <path d="M5,24 Q15,14 25,24 T45,24" stroke="#0069b8" strokeWidth="5" strokeLinecap="round" />
     </svg>
     <span className={`font-display text-xl font-black leading-none ${light ? 'text-white' : 'text-ducto'}`} style={{ fontStretch: '125%', letterSpacing: '-0.02em' }}>
       DIDUSA <span className="font-medium opacity-70">SRL</span>
@@ -72,7 +72,7 @@ export const Navbar = () => {
                     <Link
                       to={link.path}
                       aria-current={current ? 'page' : undefined}
-                      className={`border-b-[3px] py-1 text-[0.95rem] font-bold transition-colors ${current ? 'border-calor text-ducto' : 'border-transparent text-acero hover:border-chapa hover:text-ducto'}`}
+                      className={`border-b-[3px] py-1 text-[0.95rem] font-bold transition-colors ${current ? 'border-azul text-ducto' : 'border-transparent text-acero hover:border-chapa hover:text-ducto'}`}
                     >
                       {link.name}
                     </Link>
@@ -83,7 +83,7 @@ export const Navbar = () => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-calor hidden !py-3 lg:inline-flex">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-azul hidden !py-3 lg:inline-flex">
               <Phone size={16} aria-hidden="true" /> Pedir cotización
             </a>
             <button
@@ -108,14 +108,14 @@ export const Navbar = () => {
                   <Link
                     to={link.path}
                     aria-current={location.pathname === link.path ? 'page' : undefined}
-                    className={`display block py-4 text-3xl ${location.pathname === link.path ? 'text-calor' : 'text-ducto'}`}
+                    className={`display block py-4 text-3xl ${location.pathname === link.path ? 'text-azul' : 'text-ducto'}`}
                   >
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-calor mt-8 w-full">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-azul mt-8 w-full">
               <Phone size={18} aria-hidden="true" /> Pedir cotización por WhatsApp
             </a>
           </nav>
@@ -138,7 +138,7 @@ export const Footer = () => (
             <ul className="mt-8 flex gap-3" aria-label="Redes sociales">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <li key={label}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center border border-slate-500 text-white transition hover:border-calor hover:bg-calor hover:text-ducto">
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center border border-slate-500 text-white transition hover:border-azul hover:bg-azul hover:text-ducto">
                     <Icon size={18} aria-hidden="true" />
                   </a>
                 </li>
@@ -152,7 +152,7 @@ export const Footer = () => (
             <h3 className="text-sm font-extrabold text-white">Compañía</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {[['Inicio', '/'], ['Servicios', '/services'], ['Proyectos', '/projects'], ['Noticias', '/blog'], ['Contacto', '/contact'], ['Dossier corporativo', '/presentation']].map(([n, to]) => (
-                <li key={to}><Link to={to} className="transition hover:text-white hover:underline hover:decoration-calor hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
+                <li key={to}><Link to={to} className="transition hover:text-white hover:underline hover:decoration-frio hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
               ))}
             </ul>
           </div>
@@ -160,7 +160,7 @@ export const Footer = () => (
             <h3 className="text-sm font-extrabold text-white">Servicios</h3>
             <ul className="mt-5 space-y-3 text-sm">
               {['Ductos e instalación', 'Climatización (HVAC)', 'Aislamiento térmico', 'Sheetrock y plafones', 'Fontanería', 'Ventanas acústicas'].map(n => (
-                <li key={n}><Link to="/services" className="transition hover:text-white hover:underline hover:decoration-calor hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
+                <li key={n}><Link to="/services" className="transition hover:text-white hover:underline hover:decoration-frio hover:decoration-2 hover:underline-offset-4">{n}</Link></li>
               ))}
             </ul>
           </div>
@@ -169,15 +169,15 @@ export const Footer = () => (
         <div className="space-y-8 text-sm lg:col-span-4">
           <div>
             <h3 className="text-sm font-extrabold text-white">República Dominicana</h3>
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-calor">
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-frio">
               <Phone size={16} aria-hidden="true" /> {WHATSAPP_NUMBER}
             </a>
-            <a href="tel:+18096628574" className="mt-1 block text-lg font-bold text-white transition hover:text-calor">+1 (809) 662-8574</a>
+            <a href="tel:+18096628574" className="mt-1 block text-lg font-bold text-white transition hover:text-frio">+1 (809) 662-8574</a>
             <p className="mt-3 flex items-start gap-2"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /> Residencial Sol Bavaro, Av. Barceló, Punta Cana</p>
           </div>
           <div>
             <h3 className="text-sm font-extrabold text-white">Jamaica</h3>
-            <a href="tel:+18768263246" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-calor">
+            <a href="tel:+18768263246" className="mt-3 flex items-center gap-2 text-lg font-bold text-white transition hover:text-frio">
               <Phone size={16} aria-hidden="true" /> +1 (876) 826-3246
             </a>
             <p className="mt-3 flex items-start gap-2"><MapPin size={16} className="mt-0.5 flex-none text-frio" aria-hidden="true" /> Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</p>

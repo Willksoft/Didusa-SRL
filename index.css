@@ -5,12 +5,12 @@
 @tailwind utilities;
 
 :root {
-  --ducto: #0c2233;
-  --galv: #eef1f2;
-  --chapa: #c9d1d6;
-  --acero: #4f6270;
-  --frio: #16a5c8;
-  --calor: #ff5a2c;
+  --ducto: #0a3560;
+  --galv: #f1f5f8;
+  --chapa: #cfd9e1;
+  --acero: #4a5f73;
+  --frio: #00a8e8;
+  --azul: #0069b8;
   /* El "ducto" que recorre la página vive en este carril */
   --rail-x: clamp(0.8rem, 2.6vw, 2.6rem);
 }
@@ -96,7 +96,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, var(--frio) 0%, var(--frio) 12%, var(--calor) 100%);
+    background: linear-gradient(to bottom, var(--frio) 0%, var(--frio) 12%, var(--azul) 100%);
     opacity: 0.45; /* sin scroll-driven: queda como ducto "tibio" estático */
   }
 
@@ -108,10 +108,12 @@
     transition: background-color .2s, color .2s, transform .2s;
   }
   .btn:active { transform: translateY(1px); }
-  .btn-calor { background: var(--calor); color: var(--ducto); }
-  .btn-calor:hover { background: var(--ducto); color: #fff; }
+  .btn-azul { background: var(--azul); color: #fff; }
+  .btn-azul:hover { background: var(--ducto); color: #fff; }
+  .btn-frio { background: var(--frio); color: #04192e; }
+  .btn-frio:hover { background: #fff; color: var(--ducto); }
   .btn-ducto { background: var(--ducto); color: #fff; }
-  .btn-ducto:hover { background: var(--calor); color: var(--ducto); }
+  .btn-ducto:hover { background: var(--azul); color: #fff; }
   .btn-linea { border: 2px solid var(--ducto); color: var(--ducto); }
   .btn-linea:hover { background: var(--ducto); color: #fff; }
   .btn-linea-claro { border: 2px solid rgba(255,255,255,.5); color: #fff; }
@@ -119,14 +121,14 @@
 
   .link-line {
     font-weight: 700;
-    background-image: linear-gradient(var(--calor), var(--calor));
+    background-image: linear-gradient(var(--frio), var(--frio));
     background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 3px;
     padding-bottom: 3px; transition: background-size .25s;
   }
   .link-line:hover { background-size: 100% 100%; color: var(--ducto); }
 
   .u-grow {
-    background-image: linear-gradient(var(--calor), var(--calor));
+    background-image: linear-gradient(var(--azul), var(--azul));
     background-repeat: no-repeat; background-position: 0 100%; background-size: 0 4px;
     transition: background-size .35s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone;
     padding-bottom: 2px;
@@ -149,7 +151,33 @@
   .ring-draw { animation: ring-draw 1.8s cubic-bezier(.2,.7,.2,1) .25s backwards; }
   @keyframes ring-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-  /* 2. El ducto se llena de frío a calor mientras se baja por la página */
+  /* Entrada de cada sección: la brida se dibuja y el contenido sube escalonado */
+  [data-reveal] > .fit-flange, .fit[data-reveal]::before { transform-origin: left center; }
+  .fit[data-reveal='pending']::before { transform: translateX(-50%) scaleX(0); }
+  .fit[data-reveal='in']::before { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal='pending'] > .wrap > *, [data-reveal='pending'] > :not(.wrap) {
+    opacity: 0; transform: translateY(2.25rem);
+  }
+  [data-reveal='in'] > .wrap > *, [data-reveal='in'] > :not(.wrap) {
+    transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-reveal='in'] > .wrap > :nth-child(2) { transition-delay: .12s; }
+  [data-reveal='in'] > .wrap > :nth-child(3) { transition-delay: .24s; }
+  [data-reveal='in'] > .wrap > :nth-child(4) { transition-delay: .36s; }
+  [data-reveal='in'] > .wrap > :nth-child(n+5) { transition-delay: .48s; }
+
+  /* Hero: cada diapositiva entra con su texto escalonado y la foto con un zoom suave */
+  .hero-slide .hero-in { opacity: 0; transform: translateX(2rem); }
+  .hero-slide[data-active='true'] .hero-in {
+    opacity: 1; transform: none;
+    transition: opacity .8s ease var(--d, 0ms), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
+  }
+  .hero-img { transform: scale(1.12); transition: transform 7s ease-out; }
+  .hero-slide[data-active='true'] .hero-img { transform: scale(1); }
+  .hero-progress { width: 100%; animation: hero-progress linear both; transform-origin: left; }
+  @keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* 2. El ducto se llena de azul claro a azul intenso mientras se baja por la página */
   @supports (animation-timeline: scroll()) {
     .duct-rail::after {
       opacity: 1;

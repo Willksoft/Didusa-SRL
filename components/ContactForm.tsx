@@ -100,7 +100,7 @@ export const ContactForm = () => {
         </Field>
       </div>
 
-      <button type="submit" className="btn btn-calor w-full justify-center">
+      <button type="submit" className="btn btn-azul w-full justify-center">
         <Send size={18} aria-hidden="true" /> Enviar por WhatsApp
       </button>
 

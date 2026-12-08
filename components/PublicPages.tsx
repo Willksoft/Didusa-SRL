@@ -86,7 +86,7 @@ export const ServicesPageLogic = () => {
                       <ul className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                         {s.subcategories.map((sub, i) => (
                           <li key={i} className="flex items-center gap-3 font-semibold text-ducto">
-                            <span aria-hidden="true" className="h-1.5 w-3 flex-none bg-calor" /> {sub}
+                            <span aria-hidden="true" className="h-1.5 w-3 flex-none bg-azul" /> {sub}
                           </li>
                         ))}
                       </ul>
@@ -164,11 +164,11 @@ export const ContactPageLogic = () => {
                                 <h3 id="office-do" className="display text-xl" style={{ fontStretch: '112%' }}>República Dominicana</h3>
                                 <dl className="mt-4 space-y-4 text-acero">
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-calor"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Sede central</span></dt>
+                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Sede central</span></dt>
                                         <dd>Residencial Sol Bavaro, Av. Barceló, Punta Cana, República Dominicana. Servicio a nivel nacional e internacional.</dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-calor"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfonos</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfonos</span></dt>
                                         <dd>
                                             <a className="link-line font-semibold text-ducto" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER} (WhatsApp)</a><br />
                                             <a className="link-line" href="tel:+18096628574">+1 (809) 662-8574</a>
@@ -181,15 +181,15 @@ export const ContactPageLogic = () => {
                                 <h3 id="office-jm" className="display text-xl" style={{ fontStretch: '112%' }}>Jamaica</h3>
                                 <dl className="mt-4 space-y-4 text-acero">
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-calor"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Dirección</span></dt>
+                                        <dt className="mt-0.5 text-azul"><MapPin size={18} aria-hidden="true" /><span className="sr-only">Dirección</span></dt>
                                         <dd>Half Moon Shopping Village, Unidad n.° 9 y 10, Rose Hall, Bahía de Montego, St. James</dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-calor"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfono</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Phone size={18} aria-hidden="true" /><span className="sr-only">Teléfono</span></dt>
                                         <dd><a className="link-line font-semibold text-ducto" href="tel:+18768263246">+1 (876) 826-3246</a></dd>
                                     </div>
                                     <div className="flex items-start gap-3">
-                                        <dt className="mt-0.5 text-calor"><Globe size={18} aria-hidden="true" /><span className="sr-only">Sitio web</span></dt>
+                                        <dt className="mt-0.5 text-azul"><Globe size={18} aria-hidden="true" /><span className="sr-only">Sitio web</span></dt>
                                         <dd><a className="link-line font-semibold text-ducto" href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer">didusajamaica.com</a></dd>
                                     </div>
                                 </dl>
@@ -198,7 +198,7 @@ export const ContactPageLogic = () => {
                             <section aria-labelledby="office-mail" className="border-b border-chapa py-8">
                                 <h3 id="office-mail" className="display text-xl" style={{ fontStretch: '112%' }}>Correo corporativo</h3>
                                 <p className="mt-4 flex items-start gap-3 text-acero">
-                                    <Briefcase size={18} aria-hidden="true" className="mt-0.5 flex-none text-calor" />
+                                    <Briefcase size={18} aria-hidden="true" className="mt-0.5 flex-none text-azul" />
                                     <a href="mailto:info@didusasrl.com" className="link-line break-all font-semibold text-ducto">info@didusasrl.com</a>
                                 </p>
                             </section>

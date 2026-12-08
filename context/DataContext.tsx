@@ -29,7 +29,21 @@ const defaultHeroSlides = [
       title: "Haciendo que cada temporada se sienta perfecta",
       subtitle: "Soluciones de climatización para confort y fiabilidad total.",
       buttonText: "Agendar Reparación",
-      bg: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=2070&auto=format&fit=crop"
+      bg: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      badge: "Ductos",
+      title: "Diseño e instalación de ductos",
+      subtitle: "Conductos para aire acondicionado, ventilación, agua helada, agua caliente, contra incendios y electricidad.",
+      buttonText: "Pedir cotización",
+      bg: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      badge: "Construcción ligera",
+      title: "Acabados y construcción ligera",
+      subtitle: "Sheetrock, plafones y ventanas acústicas para proyectos comerciales e industriales.",
+      buttonText: "Pedir cotización",
+      bg: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop"
     }
 ];
 

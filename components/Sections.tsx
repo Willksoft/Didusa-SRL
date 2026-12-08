@@ -41,7 +41,7 @@ export const CtaBanner = () => (
           Servicios técnicos especializados para proyectos de gran escala
         </h2>
         <div className="lg:col-span-4 lg:justify-self-end">
-          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-calor">
+          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-azul">
             <Phone size={18} aria-hidden="true" /> Solicitar cotización
           </a>
         </div>
@@ -66,7 +66,7 @@ export const ProcessSection = () => (
       <ol className="mt-16 grid gap-12 md:grid-cols-4 md:gap-0">
         {STEPS.map((step, i) => (
           <li key={step.title} className="relative border-t-2 border-ducto pt-8 md:pr-10">
-            <span aria-hidden="true" className="absolute -top-[9px] left-0 h-4 w-8 bg-calor" />
+            <span aria-hidden="true" className="absolute -top-[9px] left-0 h-4 w-8 bg-azul" />
             <p className="display text-6xl text-chapa" aria-hidden="true">{i + 1}</p>
             <h3 className="mt-4 text-2xl font-extrabold">
               <span className="sr-only">Fase {i + 1}: </span>{step.title}
@@ -114,7 +114,7 @@ export const ProjectsSection = () => {
                         <span className="u-grow">{project.title}</span>
                       </h3>
                     </div>
-                    <ArrowUpRight aria-hidden="true" className="mt-1 h-6 w-6 flex-none text-ducto transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-calor" />
+                    <ArrowUpRight aria-hidden="true" className="mt-1 h-6 w-6 flex-none text-ducto transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-frio" />
                   </div>
                 </Link>
               </li>
@@ -204,7 +204,7 @@ export const FAQSection = () => {
                   <span className="display text-xl md:text-2xl" style={{ fontStretch: '112%' }}>{item.question}</span>
                   <span aria-hidden="true" className="relative h-5 w-5 flex-none">
                     <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-ducto" />
-                    <span className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-calor transition-transform duration-300 group-open:scale-y-0" />
+                    <span className="absolute inset-y-0 left-1/2 w-[3px] -translate-x-1/2 bg-azul transition-transform duration-300 group-open:scale-y-0" />
                   </span>
                 </summary>
                 <p className="max-w-[62ch] pb-7 text-lg leading-relaxed text-acero">{item.answer}</p>
@@ -272,7 +272,7 @@ export const MapSection = () => (
 
 /* ------------------------------------------------------------- Cierre / contacto */
 export const BottomBanner = () => (
-  <section aria-labelledby="urgent-title" className="fit bg-calor py-20 text-ducto md:py-28">
+  <section aria-labelledby="urgent-title" className="fit bg-frio py-20 text-[#04192e] md:py-28">
     <Wrap>
       <div className="grid items-end gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -317,11 +317,11 @@ export const JamaicaSection = () => (
             </div>
             <div>
               <h3 className="text-sm font-extrabold text-white">Contacto directo</h3>
-              <a href="tel:+18768263246" className="display mt-2 block text-3xl text-white transition hover:text-calor" style={{ fontStretch: '112%' }}>+1 (876) 826-3246</a>
+              <a href="tel:+18768263246" className="display mt-2 block text-3xl text-white transition hover:text-frio" style={{ fontStretch: '112%' }}>+1 (876) 826-3246</a>
               <p className="mt-1 text-sm text-slate-400">Oficina: soporte e ingeniería</p>
             </div>
           </div>
-          <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className="btn btn-calor mt-10">
+          <a href="https://didusajamaica.com" target="_blank" rel="noopener noreferrer" className="btn btn-frio mt-10">
             Visitar didusajamaica.com <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>

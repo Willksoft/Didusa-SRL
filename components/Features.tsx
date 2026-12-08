@@ -92,7 +92,7 @@ export const ServicesSection = () => {
                       <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold text-ducto">
                         {service.subcategories.map((item, i) => (
                           <li key={i} className="flex items-center gap-2">
-                            <span aria-hidden="true" className="h-1.5 w-3 bg-calor" />
+                            <span aria-hidden="true" className="h-1.5 w-3 bg-azul" />
                             {item}
                           </li>
                         ))}
@@ -122,7 +122,7 @@ export const WhyChooseUsSection = () => (
       <ul className="mt-14 grid border-l border-t border-chapa sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map((feature, idx) => (
           <li key={idx} className="border-b border-r border-chapa p-7 md:p-9">
-            <DynamicIcon icon={feature.icon} className="h-8 w-8 text-calor" />
+            <DynamicIcon icon={feature.icon} className="h-8 w-8 text-azul" />
             <h3 className="mt-6 text-xl font-extrabold text-ducto">{feature.title}</h3>
             <p className="mt-2 max-w-[40ch] text-acero">{feature.description}</p>
           </li>

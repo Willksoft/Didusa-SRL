@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   openGraph: { type: 'website', locale: 'es_DO', siteName: SITE_NAME, url: SITE_URL + '/', images: [{ url: DEFAULT_OG_IMAGE }] },
   twitter: { card: 'summary_large_image' },
+  verification: { google: 'UxCYyNxcU0mi0VwXBWm7sZeU2eFq1orGORhra2bJiY0' },
   manifest: '/manifest.json',
   icons: { icon: '/favicon.svg', apple: '/icon-192.png' },
 };

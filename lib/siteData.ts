@@ -130,7 +130,9 @@ export async function loadSiteData(db: SupabaseClient): Promise<SiteData> {
   if (t) data.testimonials = t as any;
   if (f) data.faqItems = f as any;
   if (br) data.clientBrands = br as any;
-  if (h) data.heroSlides = h;
+  // SEO: el título del segundo banner incluye "aire acondicionado", la búsqueda más común. Solo cambia si el texto es el original.
+  if (h) data.heroSlides = h.map((slide: any) => slide?.title === 'Expertos en Climatización y Ductos Industriales'
+    ? { ...slide, title: 'Expertos en Aire Acondicionado, Climatización y Ductos Industriales' } : slide);
   if (hf) data.heroFeatures = hf as any;
   if (ph) {
     const mapped = { ...DEFAULT_PAGE_HEADERS };

@@ -11,8 +11,8 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
-  title: { default: 'Didusa SRL | Ductos y Climatización HVAC en República Dominicana', template: '%s | Didusa SRL' },
-  description: 'Didusa SRL diseña e instala ductos, climatización HVAC, aislamiento térmico y sheetrock en Punta Cana y toda República Dominicana. Cotice por WhatsApp: +1 (829) 208-8107.',
+  title: { default: 'Didusa SRL | Aire Acondicionado y Ductos HVAC en República Dominicana', template: '%s | Didusa SRL' },
+  description: 'Didusa SRL diseña e instala aire acondicionado, ductos, climatización HVAC, aislamiento térmico y sheetrock en Punta Cana y toda República Dominicana. Cotice por WhatsApp: +1 (829) 208-8107.',
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,

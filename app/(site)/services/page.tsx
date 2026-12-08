@@ -7,8 +7,8 @@ import { pageMeta, breadcrumbJsonLd } from '../../../lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteData();
   return pageMeta({
-    title: 'Servicios de Ductos, HVAC y Aislamiento Térmico en Punta Cana | Didusa SRL',
-    description: 'Diseño e instalación de ductos, aire acondicionado, agua helada, contra incendios, aislamiento térmico de tuberías, sheetrock y ventanas acústicas en República Dominicana.',
+    title: 'Ductos, Aire Acondicionado y Aislamiento en Punta Cana | Didusa SRL',
+    description: 'Instalación de aire acondicionado, diseño e instalación de ductos, agua helada, contra incendios, aislamiento térmico de tuberías, sheetrock y ventanas acústicas en República Dominicana.',
     path: '/services',
     image: data.pageHeaders.services.bgImage,
   });

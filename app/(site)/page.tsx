@@ -7,8 +7,8 @@ import { pageMeta, faqJsonLd } from '../../lib/seo';
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getSiteData();
   return pageMeta({
-    title: 'Didusa SRL | Ductos y Climatización HVAC en Punta Cana, República Dominicana',
-    description: 'Diseño e instalación de ductos, climatización HVAC, aislamiento térmico y sheetrock para hoteles, resorts e industria en Punta Cana y toda República Dominicana. Atención 24 horas.',
+    title: 'Didusa SRL | Aire Acondicionado, Ductos y HVAC en Punta Cana',
+    description: 'Instalación de aire acondicionado, diseño e instalación de ductos, climatización HVAC, aislamiento térmico y sheetrock para hoteles, resorts e industria en Punta Cana y toda República Dominicana. Atención 24 horas.',
     path: '/',
     image: data.heroSlides[0]?.bg,
   });

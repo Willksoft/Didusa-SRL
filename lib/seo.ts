@@ -14,7 +14,7 @@ export function pageMeta(opts: { title: string; description: string; path: strin
   return {
     title: { absolute: opts.title },
     description: opts.description,
-    alternates: { canonical: url, languages: { 'es-DO': url, 'x-default': url } },
+    alternates: { canonical: url, languages: opts.path === '/' ? { 'es-DO': url, 'en': 'https://www.didusajamaica.com/', 'x-default': 'https://www.didusajamaica.com/' } : { 'es-DO': url, 'x-default': url } },
     openGraph: { type: opts.type ?? 'website', locale: 'es_DO', siteName: SITE_NAME, url, title: opts.title, description: opts.description, images: [{ url: image }] },
     twitter: { card: 'summary_large_image', title: opts.title, description: opts.description, images: [image] },
   };

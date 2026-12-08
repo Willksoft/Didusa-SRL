@@ -13,10 +13,14 @@ export const Reveal: React.FC<RevealProps> = ({
   delay = 0,
   direction = 'up'
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const prefersReduced =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // With reduced motion (or no IntersectionObserver) content is simply always visible
+  const [isVisible, setIsVisible] = useState(prefersReduced || typeof IntersectionObserver === 'undefined');
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isVisible) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -27,10 +31,8 @@ export const Reveal: React.FC<RevealProps> = ({
       { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
     );
     if (ref.current) observer.observe(ref.current);
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [isVisible]);
 
   const getTransform = () => {
     if (!isVisible) {
@@ -44,7 +46,7 @@ export const Reveal: React.FC<RevealProps> = ({
   return (
     <div
       ref={ref}
-      className={`${className} transition-all duration-1000 transform ${
+      className={`${className} transition-[opacity,transform] duration-700 ease-out transform ${
         isVisible ? 'opacity-100' : 'opacity-0'
       } ${getTransform()}`}
       style={{ transitionDelay: `${delay}ms` }}

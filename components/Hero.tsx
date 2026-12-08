@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ICON_MAP, WHATSAPP_LINK } from '../constants';
 import { useData } from '../context/DataContext';
-import { ChevronLeft, ChevronRight, Phone } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Phone, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const DynamicIcon = ({ icon, className }: { icon: string; className?: string }) => {
@@ -13,6 +13,12 @@ const DynamicIcon = ({ icon, className }: { icon: string; className?: string }) 
 const Hero = () => {
   const { heroSlides, heroFeatures } = useData();
   const [activeSlide, setActiveSlide] = useState(0);
+  // Motion is opt-out for users who prefer reduced motion, and always pausable (WCAG 2.2.2)
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [paused, setPaused] = useState(false);
+  const isPlaying = !paused && !reducedMotion;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Helper to split slide title for that dual-colored typography shown in reference (WAOOO)
@@ -29,10 +35,17 @@ const Hero = () => {
     };
   };
 
-  // --- PARTICLE SYSTEM LOGIC ---
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // --- PARTICLE SYSTEM LOGIC (decorative: off for reduced motion / paused, and while the tab is hidden) ---
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !isPlaying) return;
     
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -46,7 +59,7 @@ const Hero = () => {
         radius: 150
     };
 
-    const particleCount = 120;
+    const particleCount = window.innerWidth < 768 ? 40 : 90;
     
     class Particle {
       x: number;
@@ -127,6 +140,11 @@ const Hero = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
+    const handleVisibility = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden) animate();
+    };
+
     const handleResize = () => {
       canvas.width = window.innerWidth;
       canvas.height = canvas.parentElement?.clientHeight || 580;
@@ -148,22 +166,24 @@ const Hero = () => {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseout', handleMouseLeave);
     animate();
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseout', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [isPlaying]);
 
   useEffect(() => {
-    if(heroSlides.length === 0) return;
+    if (heroSlides.length < 2 || !isPlaying) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 8500); 
+    }, 8500);
     return () => clearInterval(timer);
-  }, [heroSlides.length]);
+  }, [heroSlides.length, isPlaying]);
 
   if(heroSlides.length === 0) return null;
 
@@ -171,7 +191,11 @@ const Hero = () => {
   const { main, accent } = splitTitle(currentSlide.title);
 
   return (
-    <div className="relative h-[580px] w-full flex flex-col justify-between">
+    <section
+      aria-roledescription="carrusel"
+      aria-label="Presentación de servicios"
+      className="relative min-h-[36rem] md:min-h-[580px] w-full flex flex-col justify-between"
+    >
       
       {/* Background Images Layer with rounded bottom corners and overflow-hidden */}
       <div className="absolute inset-0 z-0 overflow-hidden rounded-b-[40px] md:rounded-b-[50px] lg:rounded-b-[60px] shadow-2xl bg-[#070b19]">
@@ -183,28 +207,37 @@ const Hero = () => {
             {/* Elegant dark radial and linear gradient overlays */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#070b19] via-slate-900/40 to-[#070b19]/75 z-10" />
             <div className="absolute inset-0 bg-radial-gradient from-transparent to-[#070b19]/80 z-10" />
+            {/* Only the first slide is the LCP candidate; the rest load lazily at low priority */}
             <img 
               src={slide.bg} 
-              alt="Hero Background" 
-              className={`w-full h-full object-cover transform transition-transform duration-[12000ms] ease-linear ${activeSlide === index ? 'scale-105' : 'scale-100'}`}
+              alt=""
+              aria-hidden="true"
+              width={1920}
+              height={1080}
+              decoding={index === 0 ? 'sync' : 'async'}
+              {...(index === 0
+                ? ({ fetchpriority: 'high' } as Record<string, string>)
+                : ({ loading: 'lazy', fetchpriority: 'low' } as Record<string, string>))}
+              className={`w-full h-full object-cover transform motion-safe:transition-transform duration-[12000ms] ease-linear ${isPlaying && activeSlide === index ? 'scale-105' : 'scale-100'}`}
             />
           </div>
         ))}
 
         {/* Interactive dynamic particle canvas inside the clipped region */}
-        <canvas 
+         <canvas 
           ref={canvasRef} 
+          aria-hidden="true" 
           className="absolute inset-0 z-10 pointer-events-none opacity-50"
         />
       </div>
 
       {/* Main Content Content Wrapper */}
       <div className="relative z-20 container mx-auto px-6 lg:px-12 flex-1 flex flex-col justify-center pt-28 pb-20">
-        <div key={activeSlide} className="flex flex-col items-start text-left max-w-4xl">
+        <div key={activeSlide} role="group" aria-roledescription="diapositiva" aria-label={`${activeSlide + 1} de ${heroSlides.length}`} className="flex flex-col items-start text-left max-w-4xl">
             
             {/* Elegant Pill Badge - Glassmorphism style exactly as reference (WAOOO) */}
             {currentSlide.badge && (
-               <div className="mb-4 animate-[fadeInDown_1.2s_ease-out]">
+               <div className="mb-4 motion-safe:animate-[fadeInDown_1.2s_ease-out]">
                   <span className="bg-white/10 backdrop-blur-md border border-white/20 text-white text-[11px] font-semibold px-4 py-1 rounded-full uppercase tracking-wider shadow-md">
                     {currentSlide.badge}
                   </span>
@@ -212,17 +245,17 @@ const Hero = () => {
             )}
 
             {/* Headline - Dual color styling to mirror reference */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-extrabold text-white mb-4 leading-[1.15] tracking-tight animate-[fadeInUp_1s_ease-out_0.2s] drop-shadow-md">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-extrabold text-white mb-4 leading-[1.15] tracking-tight motion-safe:animate-[fadeInUp_1s_ease-out_0.2s] drop-shadow-md [text-wrap:balance]">
               {main} <span className="text-blue-400 font-extrabold">{accent}</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="text-sm sm:text-base text-gray-200/90 mb-10 font-normal max-w-2xl leading-relaxed animate-[fadeInUp_1s_ease-out_0.4s]">
+            <p className="text-sm sm:text-base text-gray-100 mb-10 font-normal max-w-2xl leading-relaxed motion-safe:animate-[fadeInUp_1s_ease-out_0.4s]">
               {currentSlide.subtitle}
             </p>
 
             {/* CTA Buttons in a single row - matching WAOOO structure */}
-            <div className="flex flex-col sm:flex-row gap-3.5 items-center animate-[fadeInUp_1s_ease-out_0.6s]">
+            <div className="flex flex-col sm:flex-row gap-3.5 items-center motion-safe:animate-[fadeInUp_1s_ease-out_0.6s]">
               <a 
                 href={WHATSAPP_LINK}
                 target="_blank"
@@ -265,31 +298,46 @@ const Hero = () => {
       </div>
 
       {/* Navigation Arrows & Counter Side Indicators */}
-      <div className="absolute right-8 bottom-28 z-30 text-white font-mono text-sm tracking-widest hidden lg:flex items-center gap-2">
-        <span className="font-bold">0{activeSlide + 1}</span>
-        <span className="opacity-40">/</span> 
-        <span className="opacity-40">0{heroSlides.length}</span>
+      <div className="absolute right-6 lg:right-8 bottom-6 md:bottom-28 z-30 text-white font-mono text-sm tracking-widest flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => setPaused(p => !p)}
+          disabled={reducedMotion}
+          className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/30 bg-black/20 backdrop-blur-sm hover:bg-white/10 transition disabled:opacity-40"
+          aria-label={isPlaying ? 'Pausar animaciones' : 'Reanudar animaciones'}
+        >
+          {isPlaying ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+        </button>
+        <span aria-hidden="true" className="hidden lg:inline-flex items-center gap-2">
+          <span className="font-bold">{String(activeSlide + 1).padStart(2, '0')}</span>
+          <span className="opacity-60">/</span>
+          <span className="opacity-60">{String(heroSlides.length).padStart(2, '0')}</span>
+        </span>
       </div>
 
       {/* Navigation Arrows */}
-      <div className="absolute top-1/2 -translate-y-1/2 left-6 z-30 hidden xl:block">
+      <div className="absolute top-1/2 -translate-y-1/2 left-6 z-30 hidden md:block">
          <button 
-           className="text-white/40 hover:text-white p-3.5 transition rounded-full hover:bg-white/5 border border-white/10 backdrop-blur-sm"
+           type="button"
+           aria-label="Diapositiva anterior"
+           className="text-white/80 hover:text-white p-3.5 transition rounded-full hover:bg-white/10 border border-white/20 backdrop-blur-sm"
            onClick={() => setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
          >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={24} aria-hidden="true" />
          </button>
       </div>
-      <div className="absolute top-1/2 -translate-y-1/2 right-6 z-30 hidden xl:block">
+      <div className="absolute top-1/2 -translate-y-1/2 right-6 z-30 hidden md:block">
          <button 
-           className="text-white/40 hover:text-white p-3.5 transition rounded-full hover:bg-white/5 border border-white/10 backdrop-blur-sm"
+           type="button"
+           aria-label="Diapositiva siguiente"
+           className="text-white/80 hover:text-white p-3.5 transition rounded-full hover:bg-white/10 border border-white/20 backdrop-blur-sm"
            onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
          >
-             <ChevronRight size={24} />
+             <ChevronRight size={24} aria-hidden="true" />
          </button>
       </div>
       
-    </div>
+    </section>
   );
 };
 

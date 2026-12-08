@@ -33,7 +33,7 @@ export const LandingPage = () => {
       />
       <Navbar />
       
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
         <BrandsSection />
         <AboutSection />

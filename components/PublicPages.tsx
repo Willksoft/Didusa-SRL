@@ -9,12 +9,13 @@ import { AboutSection, WhyChooseUsSection } from './Features';
 import { CtaBanner, BottomBanner, MapSection, StatsSection } from './Sections';
 import { FEATURES, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
 import { SEO } from './SEO';
+import { ContactForm } from './ContactForm';
 
 // Helper for dynamic headers
 export const PageHeader = ({ title, subtitle, bgImage }: { title: string, subtitle: string, bgImage: string }) => (
-  <div className="relative h-[400px] flex items-center justify-center text-center bg-dark">
+  <div className="relative min-h-[320px] md:min-h-[400px] flex items-center justify-center text-center bg-dark">
     <div className="absolute inset-0 bg-black/60 z-10" />
-    <img src={bgImage} alt={title} className="absolute inset-0 w-full h-full object-cover" />
+    <img src={bgImage} alt="" aria-hidden="true" {...({ fetchpriority: 'high' } as Record<string, string>)} className="absolute inset-0 w-full h-full object-cover" />
     <div className="relative z-20 container mx-auto px-6 pt-20">
       <Reveal>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
@@ -240,51 +241,7 @@ export const ContactPageLogic = () => {
                         </div>
                     </div>
                     <div className="lg:w-2/3">
-                        <form className="bg-gray-50 p-8 rounded-lg shadow-sm border border-gray-100">
-                            <h3 className="text-xl font-bold mb-6 text-dark">Envíenos un mensaje</h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                <div>
-                                   <label htmlFor="contact-name" className="block text-sm font-semibold text-gray-700 mb-2">Nombre</label>
-                                   <input 
-                                     id="contact-name" 
-                                     name="name" 
-                                     autoComplete="name"
-                                     type="text" 
-                                     className="p-3 rounded border border-gray-200 w-full focus:border-primary outline-none transition" 
-                                   />
-                                </div>
-                                <div>
-                                   <label htmlFor="contact-phone" className="block text-sm font-semibold text-gray-700 mb-2">Teléfono</label>
-                                   <input 
-                                     id="contact-phone" 
-                                     name="phone" 
-                                     autoComplete="tel"
-                                     type="text" 
-                                     className="p-3 rounded border border-gray-200 w-full focus:border-primary outline-none transition" 
-                                   />
-                                </div>
-                            </div>
-                            <div className="mb-6">
-                               <label htmlFor="contact-email" className="block text-sm font-semibold text-gray-700 mb-2">Correo Electrónico</label>
-                               <input 
-                                 id="contact-email" 
-                                 name="email" 
-                                 autoComplete="email"
-                                 type="email" 
-                                 className="p-3 rounded border border-gray-200 w-full focus:border-primary outline-none transition" 
-                               />
-                            </div>
-                            <div className="mb-6">
-                               <label htmlFor="contact-message" className="block text-sm font-semibold text-gray-700 mb-2">Mensaje</label>
-                               <textarea 
-                                 id="contact-message" 
-                                 name="message" 
-                                 rows={4} 
-                                 className="p-3 rounded border border-gray-200 w-full focus:border-primary outline-none transition"
-                               ></textarea>
-                            </div>
-                            <button className="bg-secondary text-white px-8 py-4 rounded font-bold w-full hover:bg-blue-600 transition shadow-lg">Enviar Mensaje</button>
-                        </form>
+                        <ContactForm />
                     </div>
                 </div>
             </div>

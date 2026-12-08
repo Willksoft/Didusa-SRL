@@ -17,6 +17,13 @@ import {
 import { Link, useLocation } from 'react-router-dom';
 import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../constants';
 
+// Fill in real profile URLs to show the social icons. Empty on purpose: the previous
+// markup linked to "#", which is a dead end for visitors and for crawlers.
+const SOCIAL_LINKS: { label: string; href: string; Icon: typeof Facebook }[] = [
+  // { label: 'Facebook de Didusa SRL', href: 'https://facebook.com/...', Icon: Facebook },
+  // { label: 'Instagram de Didusa SRL', href: 'https://instagram.com/...', Icon: Instagram },
+];
+
 const TopBar = () => {
   return (
     <div className="bg-primary text-white text-xs py-3 hidden lg:block">
@@ -35,10 +42,7 @@ const TopBar = () => {
             <span>Servicio 24 Horas</span>
           </div>
         </div>
-        <div className="flex space-x-4">
-          <a href="#" className="hover:text-blue-200 transition"><Facebook size={14} /></a>
-          <a href="#" className="hover:text-blue-200 transition"><Instagram size={14} /></a>
-        </div>
+
       </div>
     </div>
   );
@@ -50,12 +54,28 @@ export const Navbar = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Close the mobile menu on navigation and with Escape (returns focus to the toggle)
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        document.getElementById('mobile-menu-button')?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { name: 'Inicio', path: '/' },
@@ -67,6 +87,8 @@ export const Navbar = () => {
   ];
 
   return (
+    <>
+    <a href="#contenido" className="skip-link">Saltar al contenido</a>
     <header className={`fixed w-full z-50 transition-all duration-300 top-0 left-0 right-0 ${
       isScrolled || mobileMenuOpen 
         ? 'py-4 bg-[#0a1128]/95 backdrop-blur-md shadow-xl border-b border-white/5' 
@@ -77,23 +99,24 @@ export const Navbar = () => {
           
           {/* Left Side: Logo */}
           <div className="flex-1 flex justify-start">
-            <Link to="/" className="flex items-center space-x-2.5 text-2xl font-bold tracking-tight" onClick={() => setMobileMenuOpen(false)}>
+            <Link to="/" className="flex items-center space-x-2.5 text-xl sm:text-2xl font-bold tracking-tight whitespace-nowrap" onClick={() => setMobileMenuOpen(false)}>
               <div className="text-blue-400">
-                 <svg width="36" height="26" viewBox="0 0 50 30" fill="currentColor">
+                 <svg aria-hidden="true" focusable="false" width="36" height="26" viewBox="0 0 50 30" fill="currentColor">
                     <path d="M5,15 Q15,5 25,15 T45,15" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
                     <path d="M5,22 Q15,12 25,22 T45,22" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" opacity="0.6" />
                  </svg>
               </div>
-              <span className="font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-blue-200">DIDUSA SRL</span>
+              <span className="font-extrabold tracking-wide sm:tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-blue-200">DIDUSA SRL</span>
             </Link>
           </div>
 
           {/* Center Side: Desktop Menu links */}
-          <nav className="hidden lg:flex items-center space-x-10">
+          <nav aria-label="Principal" className="hidden lg:flex items-center space-x-10">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 to={link.path} 
+                aria-current={location.pathname === link.path ? 'page' : undefined}
                 className={`text-sm font-medium tracking-wide uppercase transition-all duration-300 hover:text-blue-400 relative py-1.5 ${
                   location.pathname === link.path 
                     ? 'text-blue-400 font-semibold' 
@@ -102,7 +125,7 @@ export const Navbar = () => {
               >
                 {link.name}
                 {location.pathname === link.path && (
-                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-400 rounded-full animate-[scaleX_0.3s_ease]" />
+                  <span aria-hidden="true" className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-400 rounded-full motion-safe:animate-[scaleX_0.3s_ease]" />
                 )}
               </Link>
             ))}
@@ -121,10 +144,15 @@ export const Navbar = () => {
 
             {/* Mobile Menu Button */}
             <button 
-              className="lg:hidden text-white p-1 hover:text-blue-400 transition"
+              id="mobile-menu-button"
+              type="button"
+              className="lg:hidden text-white p-2 -m-1 hover:text-blue-400 transition"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              {mobileMenuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
             </button>
           </div>
           
@@ -133,13 +161,14 @@ export const Navbar = () => {
 
       {/* Mobile Menu Options */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a1128]/98 backdrop-blur-lg absolute left-0 w-full px-6 py-8 border-t border-white/5 shadow-2xl">
+        <nav id="mobile-menu" aria-label="Principal (móvil)" className="lg:hidden bg-[#0a1128]/98 backdrop-blur-lg absolute left-0 w-full px-6 py-8 border-t border-white/5 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           <div className="flex flex-col space-y-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 to={link.path}
-                className="text-white text-lg font-medium hover:text-blue-400 uppercase tracking-widest"
+                aria-current={location.pathname === link.path ? 'page' : undefined}
+                className={`text-lg font-medium hover:text-blue-400 uppercase tracking-widest ${location.pathname === link.path ? 'text-blue-400' : 'text-white'}`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {link.name}
@@ -156,9 +185,10 @@ export const Navbar = () => {
               Contactar por WhatsApp
             </a>
           </div>
-        </div>
+        </nav>
       )}
     </header>
+    </>
   );
 };
 
@@ -171,7 +201,7 @@ export const Footer = () => {
           <div>
             <div className="flex items-center space-x-2 text-2xl font-bold text-white mb-6">
               <div className="text-blue-400">
-                 <svg width="40" height="30" viewBox="0 0 50 30" fill="currentColor">
+                 <svg aria-hidden="true" focusable="false" width="40" height="30" viewBox="0 0 50 30" fill="currentColor">
                     <path d="M5,15 Q15,5 25,15 T45,15" fill="none" stroke="currentColor" strokeWidth="4" />
                     <path d="M5,22 Q15,12 25,22 T45,22" fill="none" stroke="currentColor" strokeWidth="4" opacity="0.6" />
                  </svg>
@@ -181,10 +211,17 @@ export const Footer = () => {
             <p className="text-sm leading-relaxed mb-6 text-gray-400">
               Líderes en diseño e instalación de ductos, climatización, aislamiento y construcción ligera en República Dominicana.
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="bg-gray-800 hover:bg-blue-600 w-8 h-8 flex items-center justify-center rounded transition text-white"><Facebook size={14} /></a>
-              <a href="#" className="bg-gray-800 hover:bg-blue-600 w-8 h-8 flex items-center justify-center rounded transition text-white"><Instagram size={14} /></a>
-            </div>
+            {SOCIAL_LINKS.length > 0 && (
+              <ul className="flex space-x-3" aria-label="Redes sociales">
+                {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="bg-gray-800 hover:bg-blue-600 w-10 h-10 flex items-center justify-center rounded-full transition text-white">
+                      <Icon size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Links 1 */}
@@ -196,7 +233,7 @@ export const Footer = () => {
               <li><Link to="/projects" className="hover:text-blue-400 transition">Proyectos</Link></li>
               <li><Link to="/blog" className="hover:text-blue-400 transition">Noticias</Link></li>
               <li><Link to="/contact" className="hover:text-blue-400 transition">Contacto</Link></li>
-              <li className="pt-1"><Link to="/presentation" className="text-secondary hover:text-white font-bold transition flex items-center gap-1.5">🖨️ Dossier Corporativo</Link></li>
+              <li className="pt-1"><Link to="/presentation" className="text-secondary hover:text-white font-bold transition">Dossier Corporativo</Link></li>
             </ul>
           </div>
 
@@ -261,14 +298,11 @@ export const Footer = () => {
 
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
           <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-             <p>Copyright 2026 - Didusa SRL</p>
+             <p>© {new Date().getFullYear()} Didusa SRL. Todos los derechos reservados.</p>
              <span className="hidden md:block text-gray-700">|</span>
              <p className="opacity-75">Desarrollado por <span className="text-blue-400">Willksoft</span></p>
           </div>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="hover:text-white">Términos y Condiciones</a>
-            <a href="#" className="hover:text-white">Política de Privacidad</a>
-          </div>
+
         </div>
       </div>
     </footer>

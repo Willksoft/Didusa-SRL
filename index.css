@@ -1,0 +1,68 @@
+@import '@fontsource-variable/dm-sans/index.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans antialiased text-gray-800 bg-white;
+    line-height: 1.5;
+  }
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  :where(p, li) {
+    text-wrap: pretty;
+  }
+  /* Visible keyboard focus everywhere (WCAG 2.4.7) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #00a8e8;
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(rgba(0, 86, 179, 0.4), rgba(26, 26, 26, 0.6));
+}
+
+/* Skip link: first focusable element on every page */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #0056b3;
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Scroll reveal: CSS-only where scroll-driven animations exist, only if motion is OK */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal-in {
+      from { opacity: 0; translate: 0 2rem; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+}

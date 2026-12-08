@@ -78,7 +78,7 @@ const ProtectedRoute = ({ children }: { children?: React.ReactNode }) => {
 const LayoutWrapper = ({ children }: { children?: React.ReactNode }) => (
     <div className="font-sans antialiased text-gray-800 bg-white">
         <Navbar />
-        <main>{children}</main>
+        <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
     </div>
 );

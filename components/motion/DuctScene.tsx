@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type * as THREE from 'three';
 import { useData } from '../../context/DataContext';
 import { useT } from '../../lib/i18n/context';
+import { Layers, Pause, Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { Fit, H2, Lead, Wrap } from '../ui';
 
 const COPY = {
@@ -15,6 +16,26 @@ const COPY = {
       'Tubería de acero roja con rociadores automáticos y válvula de control.',
       'Bandeja portacables con conductores, cajas de paso, tubería conduit y tablero.',
     ],
+    spots: [
+      { name: 'Manejadora de aire', text: 'Enfría el aire y lo impulsa hacia el ducto principal.' },
+      { name: 'Ducto rectangular galvanizado', text: 'Lámina galvanizada con bridas y soportes colgantes; reduce su sección a medida que reparte el aire.' },
+      { name: 'Ducto flexible aislado', text: 'Conecta el ducto principal con el difusor y absorbe pequeñas desalineaciones.' },
+      { name: 'Difusor de techo', text: 'Reparte el aire frío en la habitación sin corrientes molestas.' },
+      { name: 'Ducto circular espiral', text: 'Ligero y hermético, con costura helicoidal y un collarín en cada unión.' },
+      { name: 'Extractor de aire', text: 'Saca el aire viciado, los humos y los olores hacia el exterior.' },
+      { name: 'Bomba de circulación', text: 'Mueve el agua helada por el circuito entre la planta y las unidades.' },
+      { name: 'Válvula de compuerta', text: 'Aísla un tramo para dar mantenimiento sin parar todo el sistema.' },
+      { name: 'Tubería aislada', text: 'El aislamiento evita que el agua helada gotee por condensación y pierda temperatura.' },
+      { name: 'Rociador automático', text: 'Se abre solo con el calor de un incendio y descarga agua sobre el fuego.' },
+      { name: 'Válvula de control', text: 'Abre y cierra el suministro de agua de toda la red contra incendios.' },
+      { name: 'Bandeja portacables', text: 'Ordena y sostiene los conductores a lo largo de todo el edificio.' },
+      { name: 'Tablero eléctrico', text: 'Reparte la energía y protege cada circuito con sus interruptores.' },
+    ],
+    parts: 'Piezas de este sistema',
+    zoomIn: 'Acercar', zoomOut: 'Alejar', reset: 'Vista general',
+    explode: 'Separar sistemas', assemble: 'Unir sistemas',
+    tour: 'Recorrido guiado', stopTour: 'Detener recorrido',
+    hint: 'Arrastre para girar. Ctrl + rueda, o los botones, para acercar. Toque los puntos para ver cada pieza.',
     title: 'Un edificio, cinco sistemas',
     lead: 'Elija un sistema para verlo resaltado en el modelo. Arrastre para girarlo.',
     all: 'Mostrando los cinco sistemas.',
@@ -30,6 +51,26 @@ const COPY = {
       'Red steel pipe with automatic sprinklers and a control valve.',
       'Cable tray with conductors, junction boxes, conduit and a distribution panel.',
     ],
+    spots: [
+      { name: 'Air handling unit', text: 'Cools the air and pushes it into the main duct.' },
+      { name: 'Galvanized rectangular duct', text: 'Galvanized sheet metal with flanged joints and hangers; it steps down in size as it delivers air.' },
+      { name: 'Insulated flexible duct', text: 'Links the main duct to the diffuser and absorbs small misalignments.' },
+      { name: 'Ceiling diffuser', text: 'Spreads the cold air through the room without uncomfortable drafts.' },
+      { name: 'Round spiral duct', text: 'Lightweight and airtight, with a helical seam and a collar at every joint.' },
+      { name: 'Exhaust fan', text: 'Pulls stale air, fumes and odors out of the building.' },
+      { name: 'Circulation pump', text: 'Moves chilled water around the loop between the chiller and the units.' },
+      { name: 'Gate valve', text: 'Isolates a section for maintenance without shutting down the whole system.' },
+      { name: 'Insulated pipe', text: 'Insulation stops chilled water from sweating and losing its cold.' },
+      { name: 'Automatic sprinkler', text: 'Opens on its own in the heat of a fire and sprays water over it.' },
+      { name: 'Control valve', text: 'Opens and closes the water supply to the whole fire protection network.' },
+      { name: 'Cable tray', text: 'Organizes and supports the conductors along the whole building.' },
+      { name: 'Distribution panel', text: 'Distributes power and protects each circuit with breakers.' },
+    ],
+    parts: 'Parts of this system',
+    zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Full view',
+    explode: 'Separate systems', assemble: 'Join systems',
+    tour: 'Guided tour', stopTour: 'Stop tour',
+    hint: 'Drag to rotate. Ctrl + scroll, or the buttons, to zoom. Tap the dots to see each part.',
     title: 'One building, five systems',
     lead: 'Choose a system to see it highlighted in the model. Drag to rotate it.',
     all: 'Showing all five systems.',
@@ -41,7 +82,33 @@ const COLORS = ['#00a8e8', '#7fd8ff', '#3b82f6', '#ff6b6b', '#ffd166'];
 const CEIL = 4.2; // underside of the slab the hangers hang from
 const FLOOR = -3;
 
-type SceneApi = { select: (i: number | null) => void; dispose: () => void };
+/** Points of interest: system, anchor in the system's local space, preferred view angle and camera distance */
+const HOTSPOTS: { sys: number; pos: number[]; ry: number; dist: number }[] = [
+  { sys: 0, pos: [-6.1, 1.6, 0.85], ry: -0.25, dist: 5.5 },
+  { sys: 0, pos: [-2.3, 1.95, 0], ry: -0.3, dist: 6.5 },
+  { sys: 0, pos: [0.95, 0.45, 0.4], ry: -0.3, dist: 5 },
+  { sys: 0, pos: [0.95, -0.24, 0.85], ry: -0.3, dist: 5 },
+  { sys: 1, pos: [-3, 0.58, -1.5], ry: -0.3, dist: 6 },
+  { sys: 1, pos: [5.56, 0.4, -1.5], ry: -1.15, dist: 5.5 },
+  { sys: 2, pos: [-0.6, -1.15, 1.0], ry: -0.3, dist: 5 },
+  { sys: 2, pos: [1.8, -0.9, 1.3], ry: -0.3, dist: 5 },
+  { sys: 2, pos: [-3.7, -0.35, 1.3], ry: -0.3, dist: 6 },
+  { sys: 3, pos: [-1.4, 2.2, 0.75], ry: -0.3, dist: 5 },
+  { sys: 3, pos: [-5.6, 0.8, -1.0], ry: -0.3, dist: 5.5 },
+  { sys: 4, pos: [1.0, -2.0, 0.6], ry: -0.3, dist: 6 },
+  { sys: 4, pos: [-5.85, -0.6, 0.2], ry: -0.1, dist: 5.5 },
+];
+const EXPLODE_Y = [1.3, 0.1, -1.1, 2.5, -2.4];
+const TOUR_MS = 4800;
+
+type SceneApi = {
+  select: (i: number | null) => void;
+  focus: (i: number | null) => void;
+  zoomBy: (f: number) => void;
+  reset: () => void;
+  explode: (on: boolean) => void;
+  dispose: () => void;
+};
 
 /** Interactive 3D model of a building's services: five systems, each with its own kind of duct or pipe. Drag to rotate; pick a system to highlight it. */
 export const DuctScene = () => {
@@ -51,6 +118,14 @@ export const DuctScene = () => {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<SceneApi | null>(null);
   const [active, setActive] = useState<number | null>(null);
+  const [spot, setSpot] = useState<number | null>(null);
+  const [exploded, setExploded] = useState(false);
+  const [tour, setTour] = useState(false);
+  const hotRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const userCb = useRef<() => void>(() => {});
+  userCb.current = () => setTour(false);
+  const latest = useRef({ active, spot, exploded });
+  latest.current = { active, spot, exploded };
 
   useEffect(() => {
     const el = host.current;
@@ -77,12 +152,11 @@ export const DuctScene = () => {
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(38, width() / height(), 0.1, 100);
-      const fit = () => {
-        const aspect = width() / height();
-        camera.position.set(0, 1.1, Math.min(30, Math.max(15, (15 * 1.5) / aspect)));
-        camera.lookAt(0, 0.45, 0);
-      };
+      let baseDist = 16;
+      const fit = () => { baseDist = Math.min(30, Math.max(15, (15 * 1.5) / (width() / height()))); };
       fit();
+      camera.position.set(0, 1.1, baseDist);
+      camera.lookAt(0, 0.45, 0);
       scene.add(new THREE.AmbientLight(0xffffff, 0.8));
       const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(4, 7, 7); scene.add(key);
       const fill = new THREE.DirectionalLight(0x9ccfff, 0.7); fill.position.set(-6, 1, -4); scene.add(fill);
@@ -536,15 +610,48 @@ export const DuctScene = () => {
         });
       });
 
-      const sys: Sys[] = builders.slice(0, systems.length).map((build, i) => { const s = makeSys(i); build(s); return s; });
+      const anchors: (THREE.Object3D | null)[] = HOTSPOTS.map(() => null);
+      const sys: Sys[] = builders.slice(0, systems.length).map((build, i) => {
+        const s = makeSys(i);
+        build(s);
+        HOTSPOTS.forEach((h, k) => {
+          if (h.sys !== i) return;
+          const o = new THREE.Object3D();
+          o.position.set(h.pos[0], h.pos[1], h.pos[2]);
+          s.g.add(o);
+          anchors[k] = o;
+        });
+        return s;
+      });
 
       let selected: number | null = null;
       const select = (i: number | null) => { selected = i; };
 
-      // Pointer rotation with inertia
+      // Camera: orbit with the pointer, smooth zoom, fly to a point of interest
       let rotY = -0.5, rotX = 0.18, velY = 0, velX = 0, dragging = false, lx = 0, ly = 0;
+      let focusIdx: number | null = null, zoomT = 1, spread = false, engaged = false;
+      const look = new THREE.Vector3(0, 0.45, 0), lookT = new THREE.Vector3(), hv = new THREE.Vector3();
+      let distS = baseDist;
+      const clampZoom = (z: number) => Math.max(focusIdx !== null ? 0.6 : 0.35, Math.min(1.6, z));
+      const focus = (i: number | null) => {
+        focusIdx = i;
+        zoomT = 1;
+        velY = 0;
+        if (i !== null) {
+          const target = HOTSPOTS[i].ry;
+          rotY = target + Math.round((group.rotation.y - target) / (Math.PI * 2)) * Math.PI * 2;
+          rotX = 0.12;
+        }
+      };
       const dom = renderer.domElement;
-      const down = (e: PointerEvent) => { dragging = true; lx = e.clientX; ly = e.clientY; dom.setPointerCapture(e.pointerId); dom.style.cursor = 'grabbing'; };
+      const down = (e: PointerEvent) => { engaged = true; userCb.current(); dragging = true; lx = e.clientX; ly = e.clientY; dom.setPointerCapture(e.pointerId); dom.style.cursor = 'grabbing'; };
+      const wheel = (e: WheelEvent) => {
+        if (!engaged && !e.ctrlKey && !e.metaKey) return; // plain scrolling keeps scrolling the page until the model is clicked
+        e.preventDefault();
+        userCb.current();
+        zoomT = clampZoom(zoomT * Math.exp(e.deltaY * 0.0014));
+      };
+      const leave = () => { engaged = false; };
       const move = (e: PointerEvent) => {
         if (!dragging) return;
         velY = (e.clientX - lx) * 0.006; velX = (e.clientY - ly) * 0.004;
@@ -553,6 +660,7 @@ export const DuctScene = () => {
       const up = () => { dragging = false; dom.style.cursor = 'grab'; };
       dom.addEventListener('pointerdown', down); dom.addEventListener('pointermove', move);
       dom.addEventListener('pointerup', up); dom.addEventListener('pointercancel', up);
+      dom.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('pointerleave', leave);
 
       const resize = () => { renderer.setSize(width(), height()); camera.aspect = width() / height(); fit(); camera.updateProjectionMatrix(); };
       const ro = new ResizeObserver(resize); ro.observe(el);
@@ -563,7 +671,7 @@ export const DuctScene = () => {
         if (!visible || document.hidden) { last = now; return; }
         const dt = Math.min((now - last) / 1000, 0.05); last = now;
         if (!reduced) time += dt;
-        if (!dragging) { velY *= 0.94; rotY += velY + (reduced ? 0 : dt * 0.12); }
+        if (!dragging) { velY *= 0.94; rotY += velY + (reduced || focusIdx !== null ? 0 : dt * 0.12); }
         group.rotation.y += (rotY - group.rotation.y) * 0.1;
         group.rotation.x += (rotX - group.rotation.x) * 0.1;
         group.position.y = reduced ? 0 : Math.sin(time * 0.6) * 0.08;
@@ -582,6 +690,30 @@ export const DuctScene = () => {
             pm.opacity += ((on ? pm.userData.base : 0.03) - pm.opacity) * 0.12;
           }
           for (const fn of s.anim) fn(dt, time, hot ? 1 : 0);
+          s.g.position.y += ((spread ? EXPLODE_Y[i] : 0) - s.g.position.y) * 0.08;
+        });
+
+        // Camera follows the point of interest (or the whole model) and eases to the wanted distance
+        group.updateMatrixWorld(true);
+        const fa = focusIdx !== null ? anchors[focusIdx] : null;
+        if (fa) fa.getWorldPosition(lookT); else lookT.set(0, 0.45, 0);
+        look.lerp(lookT, 0.08);
+        distS += ((fa ? HOTSPOTS[focusIdx as number].dist : baseDist * (spread ? 1.22 : 1)) * zoomT - distS) * 0.08;
+        camera.position.set(look.x, look.y + (fa ? 0.5 : 1.1), look.z + distS);
+        camera.lookAt(look);
+        camera.updateMatrixWorld();
+
+        // Place the clickable dots over their 3D anchors
+        const w = width(), h = height();
+        hotRefs.current.forEach((btn, k) => {
+          const a = anchors[k];
+          if (!btn || !a) return;
+          a.getWorldPosition(hv).project(camera);
+          const on = selected === null || selected === HOTSPOTS[k].sys;
+          const hide = hv.z > 1 || !on;
+          btn.style.transform = `translate(${(hv.x * 0.5 + 0.5) * w}px, ${(-hv.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+          btn.style.opacity = hide ? '0' : '1';
+          btn.style.pointerEvents = hide ? 'none' : 'auto';
         });
         renderer.render(scene, camera);
       };
@@ -591,14 +723,22 @@ export const DuctScene = () => {
 
       api.current = {
         select,
+        focus,
+        zoomBy: (f) => { zoomT = clampZoom(zoomT * f); },
+        reset: () => { focus(null); rotY = -0.5; rotX = 0.18; },
+        explode: (on) => { spread = on; },
         dispose: () => {
           cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
           dom.removeEventListener('pointerdown', down); dom.removeEventListener('pointermove', move);
           dom.removeEventListener('pointerup', up); dom.removeEventListener('pointercancel', up);
+          dom.removeEventListener('wheel', wheel); el.removeEventListener('pointerleave', leave);
           scene.traverse((o: any) => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x: any) => x.dispose()); });
           renderer.dispose(); dom.remove();
         },
       };
+      // The scene boots lazily: apply whatever the visitor already chose
+      const now0 = latest.current;
+      api.current.select(now0.active); api.current.explode(now0.exploded); api.current.focus(now0.spot);
     };
 
     // Three.js is loaded only when the section nears the viewport
@@ -609,6 +749,35 @@ export const DuctScene = () => {
   }, [systems.length]);
 
   useEffect(() => { api.current?.select(active); }, [active]);
+  useEffect(() => { api.current?.focus(spot); }, [spot]);
+  useEffect(() => { api.current?.explode(exploded); }, [exploded]);
+
+  const spots = HOTSPOTS.map((h, i) => ({ ...h, i })).filter((h) => h.sys < systems.length);
+  const flyTo = (i: number | null) => {
+    setTour(false);
+    setSpot(i);
+    if (i === null) return;
+    setActive(HOTSPOTS[i].sys);
+    // On narrow screens the model sits below the list: bring it into view so the fly-to is seen
+    const box = host.current?.getBoundingClientRect();
+    if (box && (box.top < 0 || box.bottom > window.innerHeight)) {
+      host.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    }
+  };
+
+  // Guided tour: fly through every part in turn until the visitor takes over
+  useEffect(() => {
+    if (!tour) return;
+    const order = spots.map((h) => h.i);
+    let n = 0;
+    const go = () => { const i = order[n % order.length]; setSpot(i); setActive(HOTSPOTS[i].sys); n++; };
+    go();
+    const id = window.setInterval(go, TOUR_MS);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tour, systems.length]);
+
+  const ctl = 'inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-2 rounded-full border border-white/30 bg-ducto/85 px-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white hover:text-ducto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
   return (
     <Fit tone="dark" labelledBy="duct3d-title">
@@ -623,7 +792,7 @@ export const DuctScene = () => {
                   <button
                     type="button"
                     aria-pressed={active === i}
-                    onClick={() => setActive(active === i ? null : i)}
+                    onClick={() => { setTour(false); setSpot(null); setActive(active === i ? null : i); }}
                     onMouseEnter={() => api.current?.select(i)}
                     onMouseLeave={() => api.current?.select(active)}
                     onFocus={() => api.current?.select(i)}
@@ -636,17 +805,68 @@ export const DuctScene = () => {
                 </li>
               ))}
             </ul>
-            <p role="status" className="mt-6 min-h-[4.5rem] max-w-md text-base leading-relaxed text-slate-300">
-              {active === null ? t.all : t.highlighting(systems[active], t.kinds[active] ?? '')}
-            </p>
+            <div className="mt-6 min-h-[7.5rem] max-w-md">
+              <p role="status" className="text-base leading-relaxed text-slate-300">
+                {spot !== null
+                  ? <><strong className="font-bold text-white">{t.spots[spot].name}.</strong> {t.spots[spot].text}</>
+                  : active === null ? t.all : t.highlighting(systems[active], t.kinds[active] ?? '')}
+              </p>
+              {active !== null && (
+                <div className="mt-4" role="group" aria-label={t.parts}>
+                  <div className="flex flex-wrap gap-2">
+                    {spots.filter((h) => h.sys === active).map((h) => (
+                      <button
+                        key={h.i}
+                        type="button"
+                        aria-pressed={spot === h.i}
+                        onClick={() => flyTo(spot === h.i ? null : h.i)}
+                        className={`min-h-[2.75rem] rounded-full border px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${spot === h.i ? 'border-white bg-white text-ducto' : 'border-white/40 text-white hover:border-white hover:bg-white/10'}`}
+                      >
+                        {t.spots[h.i].name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
           <div className="lg:col-span-7">
-            <div
-              ref={host}
-              role="img"
-              aria-label={t.model}
-              className="relative h-[22rem] w-full overflow-hidden md:h-[30rem] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]"
-            />
+            <div className="relative">
+              <div
+                ref={host}
+                role="img"
+                aria-label={t.model}
+                className="relative h-[24rem] w-full overflow-hidden md:h-[32rem] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+              />
+              {/* Clickable dots pinned to parts of the model; the same parts are also listed as buttons for keyboard users */}
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[24rem] overflow-hidden md:h-[32rem]" aria-hidden="true">
+                {spots.map((h) => (
+                  <button
+                    key={h.i}
+                    type="button"
+                    tabIndex={-1}
+                    ref={(b) => { hotRefs.current[h.i] = b; }}
+                    onClick={() => flyTo(spot === h.i ? null : h.i)}
+                    className="group absolute left-0 top-0 flex h-11 w-11 items-center justify-center opacity-0 transition-opacity duration-300"
+                  >
+                    <span className={`absolute h-5 w-5 rounded-full motion-safe:animate-ping ${spot === h.i ? 'opacity-0' : 'opacity-50'}`} style={{ background: COLORS[h.sys % COLORS.length] }} />
+                    <span className={`relative rounded-full border-2 border-white transition-all ${spot === h.i ? 'h-5 w-5' : 'h-3.5 w-3.5 group-hover:h-5 group-hover:w-5'}`} style={{ background: COLORS[h.sys % COLORS.length] }} />
+                    <span className={`absolute left-full top-1/2 ml-1 -translate-y-1/2 whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-bold text-ducto shadow ${spot === h.i ? 'block' : 'hidden group-hover:block'}`}>{t.spots[h.i].name}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="absolute inset-x-0 bottom-1 flex flex-wrap items-center justify-center gap-2 px-2">
+                <button type="button" className={ctl} aria-label={t.zoomOut} title={t.zoomOut} onClick={() => { setTour(false); api.current?.zoomBy(1.28); }}><ZoomOut size={18} aria-hidden="true" /></button>
+                <button type="button" className={ctl} aria-label={t.zoomIn} title={t.zoomIn} onClick={() => { setTour(false); api.current?.zoomBy(0.78); }}><ZoomIn size={18} aria-hidden="true" /></button>
+                <button type="button" className={ctl} onClick={() => { setTour(false); setSpot(null); api.current?.reset(); }}><RotateCcw size={18} aria-hidden="true" /><span className="hidden sm:inline">{t.reset}</span><span className="sr-only sm:hidden">{t.reset}</span></button>
+                <button type="button" className={ctl} aria-pressed={exploded} onClick={() => setExploded(!exploded)}><Layers size={18} aria-hidden="true" /><span className="hidden sm:inline">{exploded ? t.assemble : t.explode}</span><span className="sr-only sm:hidden">{exploded ? t.assemble : t.explode}</span></button>
+                <button type="button" className={`${ctl} ${tour ? '!bg-white !text-ducto' : ''}`} aria-pressed={tour} onClick={() => { if (tour) setTour(false); else { setSpot(null); setTour(true); } }}>
+                  {tour ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+                  <span>{tour ? t.stopTour : t.tour}</span>
+                </button>
+              </div>
+            </div>
+            <p className="mt-3 text-center text-sm text-slate-400">{t.hint}</p>
           </div>
         </div>
       </Wrap>

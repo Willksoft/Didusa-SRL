@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -149,7 +150,7 @@ export const ProjectDetailPage = () => {
                     <p className="mt-8 text-sm font-bold text-frio">{project.category}</p>
                     <h1 className="display mt-2 max-w-[22ch] text-[clamp(2.2rem,5vw,4.6rem)] text-ducto">{project.title}</h1>
                     <div className="chamfer mt-10 bg-chapa">
-                        <img src={project.image} alt={project.title} width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover"/>
+                        <Img src={project.image} alt={project.title} sizes="(min-width: 1280px) 1280px, 100vw" width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover"/>
                     </div>
                 </Wrap>
             </div>
@@ -281,7 +282,7 @@ export const ProjectDetailPage = () => {
                             {relatedProjects.map(p => (
                                 <Link to={`/projects/${slugify(p.title)}`} key={p.id} className="group block">
                                      <div className="chamfer overflow-hidden bg-chapa">
-                                        <img src={p.image} alt="" width={700} height={500} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
+                                        <Img src={p.image} alt="" width={700} height={500} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]"/>
                                      </div>
                                      <p className="mt-4 text-sm font-bold text-frio">{p.category}</p>
                                      <h4 className="display mt-1 text-xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h4>
@@ -384,7 +385,7 @@ export const BlogPage = () => {
                     <p className="mt-2 line-clamp-2 max-w-[62ch] text-acero">{post.excerpt}</p>
                   </div>
                   <div className="chamfer chamfer-sm hidden bg-chapa md:block">
-                    <img src={post.image} alt="" width={520} height={340} loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <Img src={post.image} alt="" width={520} height={340} loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>
                 </Link>
               </li>
@@ -412,7 +413,7 @@ export const BlogPostPage = () => {
                     <h1 className="display mt-2 max-w-[24ch] text-[clamp(2rem,4.6vw,4.2rem)] text-ducto">{post.title}</h1>
                     <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-acero"><Calendar size={16} aria-hidden="true"/> {post.date}</p>
                     <div className="chamfer mt-10 bg-chapa">
-                        <img src={post.image} alt="" width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover" />
+                        <Img src={post.image} alt="" width={1600} height={800} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[16/8] w-full object-cover" />
                     </div>
                 </Wrap>
             </div>

@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 
 import React from 'react';
 import { Link } from './nav';
@@ -20,7 +21,7 @@ export const BrandsSection = () => {
             {clientBrands.map((brand, idx) => (
               <li key={brand.id ?? idx} className="flex items-center">
                 {brand.logo ? (
-                  <img src={brand.logo} alt={brand.name} height={56} loading="lazy"
+                  <Img src={brand.logo} alt={brand.name} width={170} height={56} sizes="170px" loading="lazy"
                     className="h-11 w-auto max-w-[8.5rem] object-contain mix-blend-multiply grayscale transition duration-300 hover:grayscale-0 md:h-12" />
                 ) : (
                   <span className="text-lg font-extrabold text-acero">{brand.name}</span>
@@ -106,7 +107,7 @@ export const ProjectsSection = () => {
               <li key={project.id} className={`${l.col} ${l.gap}`}>
                 <Link to={`/projects/${slugify(project.title)}`} className="group block">
                   <div className="chamfer overflow-hidden bg-chapa">
-                    <img src={project.image} alt="" width={900} height={700} loading="lazy"
+                    <Img src={project.image} alt="" width={900} height={700} loading="lazy"
                       className={`reveal-clip ${l.aspect} w-full object-cover transition duration-700 group-hover:scale-[1.04]`} />
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-4">
@@ -167,7 +168,7 @@ export const TestimonialsSection = () => {
               <figure className="border-t-2 border-ducto pt-6">
                 <blockquote className="text-xl font-semibold leading-snug">“{t.content}”</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
-                  <img src={t.image} alt="" width={48} height={48} loading="lazy" className="h-12 w-12 rounded-full object-cover" />
+                  <Img src={t.image} alt="" width={48} height={48} sizes="48px" loading="lazy" className="h-12 w-12 rounded-full object-cover" />
                   <span>
                     <span className="block font-extrabold">{t.name}</span>
                     <span className="block text-sm text-acero">{t.role}</span>
@@ -242,7 +243,7 @@ export const NewsSection = () => {
                   <p className="mt-2 line-clamp-2 max-w-[62ch] text-acero">{post.excerpt}</p>
                 </div>
                 <div className="chamfer chamfer-sm hidden bg-chapa md:block">
-                  <img src={post.image} alt="" width={440} height={300} loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <Img src={post.image} alt="" width={440} height={300} sizes="(min-width: 768px) 176px, 100vw" loading="lazy" className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105" />
                 </div>
               </Link>
             </li>
@@ -330,7 +331,7 @@ export const JamaicaSection = () => (
 
         <div className="lg:col-span-6">
           <div className="chamfer relative bg-slate-700">
-            <img
+            <Img
               src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=1000&auto=format&fit=crop"
               alt="Resort en la costa de Jamaica"
               width={1000} height={1100} loading="lazy"

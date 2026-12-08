@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 
 import React, { useEffect, useState } from 'react';
 import { Link } from './nav';
@@ -54,7 +55,7 @@ const Hero = () => {
         {/* Fotos a pantalla completa: cada una se funde con la siguiente */}
         {heroSlides.map((slide, i) => (
           <div key={slide.id ?? i} aria-hidden="true" data-active={i === active ? 'true' : 'false'} className="hero-slide absolute inset-0">
-            <img
+            <Img
               src={slide.bg}
               alt=""
               width={1920}
@@ -63,7 +64,7 @@ const Hero = () => {
               {...(i === 0
                 ? ({ fetchpriority: 'high' } as Record<string, string>)
                 : ({ loading: 'lazy', fetchpriority: 'low' } as Record<string, string>))}
-              className="hero-img h-full w-full object-cover"
+              sizes="100vw" quality={60} className="hero-img h-full w-full object-cover"
             />
           </div>
         ))}

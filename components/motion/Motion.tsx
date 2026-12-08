@@ -27,7 +27,9 @@ export function Motion() {
         const main = document.getElementById('contenido');
         if (!main) return;
         const q = (root: ParentNode, sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
-        const sec = (id: string) => main.querySelector<HTMLElement>(`[aria-labelledby="${id}"]`);
+        // Solo se animan las secciones que aún están por debajo de la pantalla: lo que ya se ve no desaparece para reaparecer
+        const ahead = (el: HTMLElement | null) => (el && el.getBoundingClientRect().top > window.innerHeight * 0.9 ? el : null);
+        const sec = (id: string) => ahead(main.querySelector<HTMLElement>(`[aria-labelledby="${id}"]`));
         const enter = (trigger: Element, vars: Partial<ScrollTrigger.Vars> = {}) => ({
           scrollTrigger: { trigger, start: 'top 82%', once: true, ...vars },
         });
@@ -153,7 +155,7 @@ export function Motion() {
         }
 
         // ---- Mapa: se abre como un círculo desde el centro
-        const map = main.querySelector<HTMLElement>('section[aria-label="Ubicación"]');
+        const map = ahead(main.querySelector<HTMLElement>('section[aria-label="Ubicación"]'));
         if (map) {
           const box = map.querySelector<HTMLElement>('.wrap > div');
           if (box) gsap.from(box, { clipPath: 'circle(0% at 50% 50%)', duration: 1.4, ease: 'power3.inOut', ...enter(box, { start: 'top 85%' }) });
@@ -167,17 +169,10 @@ export function Motion() {
           gsap.from(q(bottom, 'p, a'), { y: 40, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out', delay: 0.25, ...enter(bottom) });
         }
 
-        // ---- Páginas interiores: cabecera y bloques con una entrada común
+        // ---- Páginas interiores: los bloques de cada sección entran con una subida escalonada
         if (!main.querySelector('section[aria-roledescription="carrusel"]')) {
-          const first = main.querySelector<HTMLElement>(':scope > div:not(.duct-rail)');
-          if (first) {
-            const h1 = first.querySelector<HTMLElement>('h1');
-            const w = words(h1);
-            if (w.length) gsap.from(w, { yPercent: 110, duration: 1, stagger: 0.08, ease: 'power4.out', delay: 0.1 });
-            q(first, 'p, .chamfer').forEach((el, i) => gsap.from(el, { y: 30, opacity: 0, duration: 0.9, delay: 0.25 + i * 0.1, ease: 'power3.out' }));
-          }
           q(main, ':scope > section.fit').forEach((s) => {
-            if (s.getAttribute('aria-labelledby') === 'urgent-title') return;
+            if (s.getAttribute('aria-labelledby') === 'urgent-title' || !ahead(s)) return;
             gsap.from(q(s, ':scope > .wrap > *'), { y: 44, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', ...enter(s, { start: 'top 85%' }) });
           });
         }
@@ -190,12 +185,24 @@ export function Motion() {
       revert = () => { ctx.revert(); restore.forEach((fn) => fn()); };
     };
 
-    const idle = (window as any).requestIdleCallback as undefined | ((cb: () => void, o?: { timeout: number }) => number);
-    const handle = idle ? idle(() => { start(); }, { timeout: 1800 }) : window.setTimeout(() => { start(); }, 600);
+    // GSAP se descarga en la primera interacción (scroll, toque, tecla) o, como máximo, a los 6 s:
+    // así no compite con la carga inicial ni con el LCP.
+    const events: Array<keyof WindowEventMap> = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'wheel'];
+    let began = false;
+    const begin = () => {
+      if (began) return;
+      began = true;
+      events.forEach((e) => window.removeEventListener(e, begin));
+      window.clearTimeout(timer);
+      start();
+    };
+    events.forEach((e) => window.addEventListener(e, begin, { passive: true, once: true }));
+    const timer = window.setTimeout(begin, 6000);
 
     return () => {
       cancelled = true;
-      if (idle) (window as any).cancelIdleCallback?.(handle); else window.clearTimeout(handle);
+      events.forEach((e) => window.removeEventListener(e, begin));
+      window.clearTimeout(timer);
       revert?.();
     };
   }, [pathname]);

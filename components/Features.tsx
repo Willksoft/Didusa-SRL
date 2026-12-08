@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 
 import React from 'react';
 import { Link } from './nav';
@@ -38,12 +39,13 @@ export const AboutSection = () => (
 
         <div className="lg:col-span-5">
           <div className="chamfer bg-chapa">
-            <img
+            <Img
               src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1000&auto=format&fit=crop"
               alt="Equipo de Didusa SRL en una obra de instalación de ductos"
               width={1000}
               height={700}
               loading="lazy"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               className="aspect-[10/7] w-full object-cover"
             />
           </div>
@@ -81,7 +83,7 @@ export const ServicesSection = () => {
               <li key={service.id} className="border-b border-chapa">
                 <Link to={`/services/${slugify(service.title)}`} className="group grid gap-6 py-8 sm:grid-cols-[11rem_1fr] md:grid-cols-[13rem_1fr] md:gap-9 md:py-10">
                   <div className="chamfer chamfer-sm self-start bg-chapa">
-                    <img src={service.image} alt="" width={400} height={300} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <Img src={service.image} alt="" width={400} height={300} loading="lazy" sizes="(min-width: 768px) 208px, 176px" className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
                   </div>
                   <div>
                     <div className="flex items-start justify-between gap-4">

@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 
 
 import React from 'react';
@@ -25,7 +26,7 @@ export const PageHeader = ({ title, subtitle, bgImage }: { title: string, subtit
         {bgImage && (
           <div className="lg:col-span-5">
             <div className="chamfer bg-chapa">
-              <img src={bgImage} alt="" aria-hidden="true" width={900} height={600} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[3/2] w-full object-cover" />
+              <Img src={bgImage} alt="" aria-hidden="true" sizes="(min-width: 1024px) 40vw, 100vw" width={900} height={600} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[3/2] w-full object-cover" />
             </div>
           </div>
         )}
@@ -65,7 +66,7 @@ export const ServicesPageLogic = () => {
                 <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
                   <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
                     <div className="chamfer bg-chapa">
-                      <img src={s.image} alt="" width={900} height={700} loading="lazy" className="aspect-[9/7] w-full object-cover" />
+                      <Img src={s.image} alt="" width={900} height={700} loading="lazy" className="aspect-[9/7] w-full object-cover" />
                     </div>
                   </div>
                   <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
@@ -112,7 +113,7 @@ export const ProjectsPageLogic = () => {
               <li key={p.id}>
                 <Link to={`/projects/${slugify(p.title)}`} className="group block">
                   <div className="chamfer overflow-hidden bg-chapa">
-                    <img src={p.image} alt="" width={900} height={700} loading="lazy" className="reveal-clip aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                    <Img src={p.image} alt="" width={900} height={700} loading="lazy" className="reveal-clip aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
                   </div>
                   <p className="mt-5 text-sm font-bold text-frio">{p.category}</p>
                   <h3 className="display mt-1 text-2xl" style={{ fontStretch: '112%' }}><span className="u-grow">{p.title}</span></h3>

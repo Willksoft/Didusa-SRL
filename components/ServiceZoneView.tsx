@@ -1,4 +1,5 @@
 'use client';
+import { Img } from './Img';
 import React from 'react';
 import { Link } from './nav';
 import { useData } from '../context/DataContext';
@@ -41,7 +42,7 @@ export const ServiceZoneView = ({ service, zone }: { service: ServiceItem; zone?
             </div>
             <div className="lg:col-span-5">
               <div className="chamfer bg-chapa">
-                <img src={service.image} alt={`${service.title}${zone ? ` en ${zone.name}` : ''}`} width={900} height={600} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[3/2] w-full object-cover" />
+                <Img src={service.image} alt={`${service.title}${zone ? ` en ${zone.name}` : ''}`} sizes="(min-width: 1024px) 40vw, 100vw" width={900} height={600} {...({ fetchpriority: 'high' } as Record<string, string>)} className="aspect-[3/2] w-full object-cover" />
               </div>
             </div>
           </div>

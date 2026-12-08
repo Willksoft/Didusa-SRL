@@ -1,6 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/public-sans/index.css';
 import '../index.css';
 import { DataProvider } from '../context/DataContext';
 import { MaintenanceGate } from '../components/MaintenanceGate';
@@ -33,6 +31,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const data = await getSiteData();
   return (
     <html lang="es-DO">
+      <head>
+        <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <JsonLd data={organizationJsonLd(data)} />
         <DataProvider initial={data}>

@@ -1,54 +1,13 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { BUNDLE, FILL, clamp, measureDucts, type Item, type Kind, type Layout } from './ductLayout';
+import { BUNDLE, FILL, clamp, measureDucts, type Item, type Layout, type Style } from './ductLayout';
 
 /**
- * Red de ductos de toda la página: desde el ducto lateral salen ramales que cruzan cada sección y bajan hasta su título.
- * Se dibujan solos a medida que se hace scroll. Es decoración: sin JavaScript o con "reducir movimiento" queda todo dibujado o no estorba.
+ * Flat version of the duct network, used while the 3D one loads or when WebGL is missing. Pipes cross the empty band
+ * between sections from the side duct to the right edge and draw themselves as you scroll.
+ * It is decoration: without JavaScript or with "reduce motion" it is simply fully drawn or absent.
  */
-/** Pieza que remata un ramal, apuntando hacia abajo desde (x, y) */
-const Terminal = ({ kind, x, y, line, paper }: { kind: Kind | 'port'; x: number; y: number; line: string; paper: string }) => {
-  const f = kind === 'port' ? FILL.duct : FILL[kind];
-  const sw = 1.5;
-  switch (kind) {
-    case 'duct': // difusor de techo
-      return (
-        <g>
-          <rect x={x - 13} y={y} width={26} height={5} fill={f} stroke={line} strokeWidth={sw} />
-          <rect x={x - 8} y={y + 5} width={16} height={4} fill={paper} stroke={line} strokeWidth={sw} />
-        </g>
-      );
-    case 'water': // válvula con volante
-      return (
-        <g>
-          <rect x={x - 7} y={y} width={14} height={14} rx={3} fill={f} stroke={line} strokeWidth={sw} />
-          <line x1={x - 12} y1={y + 7} x2={x + 12} y2={y + 7} stroke={line} strokeWidth={sw + 1} strokeLinecap="round" />
-        </g>
-      );
-    case 'fire': // rociador
-      return (
-        <g>
-          <circle cx={x} cy={y + 5} r={5} fill={f} stroke={line} strokeWidth={sw} />
-          <line x1={x - 10} y1={y + 12} x2={x + 10} y2={y + 12} stroke={line} strokeWidth={sw + 1} strokeLinecap="round" />
-        </g>
-      );
-    case 'power': // caja de paso
-      return (
-        <g>
-          <rect x={x - 9} y={y} width={18} height={14} fill={f} stroke={line} strokeWidth={sw} />
-          <circle cx={x - 5} cy={y + 4} r={1.3} fill={line} />
-          <circle cx={x + 5} cy={y + 10} r={1.3} fill={line} />
-        </g>
-      );
-    default: // punto de conexión con el título
-      return (
-        <g>
-          <circle cx={x} cy={y + 4} r={6} fill={paper} stroke={line} strokeWidth={sw} />
-          <circle cx={x} cy={y + 4} r={2.2} fill={f} />
-        </g>
-      );
-  }
-};
+const BODY: Record<Style, string> = { rect: '#c6d1d9', spiral: '#c6d1d9', insul: '#e8eff4', pair: '#3b82f6', fire: '#e0443e' };
 
 export const DuctNetwork = () => {
   const host = useRef<SVGSVGElement>(null);
@@ -80,7 +39,7 @@ export const DuctNetwork = () => {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); window.removeEventListener('resize', schedule); window.removeEventListener('load', schedule); };
   }, []);
 
-  // Drawing follows the scroll: each branch grows from the side duct as its section rises into view
+  // Drawing follows the scroll: each crossing grows from the side duct as its band rises into view
   useEffect(() => {
     if (!lay) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -93,10 +52,9 @@ export const DuctNetwork = () => {
       items.forEach((it, i) => {
         const el = clips.current[i];
         if (!el) return;
-        const topView = originY + it.top - y;
-        const p = reduced ? 1 : clamp((vh * 0.9 - topView) / (vh * 0.42), 0, 1);
+        const p = reduced ? 1 : clamp((vh * 0.94 - (originY + it.y - y)) / (vh * 0.5), 0, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.setAttribute('width', String(p === 0 ? 0 : lay.railX - 12 + eased * (it.x2 - lay.railX + 40)));
+        el.setAttribute('width', String(p === 0 ? 0 : lay.railX - 14 + eased * (lay.w - lay.railX + 70)));
       });
       if (bundleClip.current) {
         const max = document.documentElement.scrollHeight - vh;
@@ -119,7 +77,7 @@ export const DuctNetwork = () => {
           <defs>
             <clipPath id="duct-net-bundle"><rect ref={bundleClip} x={0} y={0} width={lay.w} height={0} /></clipPath>
             {lay.items.map((it, i) => (
-              <clipPath id={`duct-net-${i}`} key={i}><rect ref={(r) => { clips.current[i] = r; }} x={0} y={it.runY - 40} width={0} height={it.drops[0] ? it.drops[0].len + 100 : 80} /></clipPath>
+              <clipPath id={`duct-net-${i}`} key={i}><rect ref={(r) => { clips.current[i] = r; }} x={0} y={it.y - it.thick - 40} width={0} height={it.thick * 2 + 80} /></clipPath>
             ))}
           </defs>
 
@@ -135,29 +93,24 @@ export const DuctNetwork = () => {
           )}
 
           {lay.items.map((it, i) => {
-            const line = it.tone === 'dark' ? '#cfd9e1' : '#0a3560';
-            const paper = it.tone === 'dark' ? '#0a3560' : '#ffffff';
-            const f = FILL[it.kind];
             const x1 = lay.railX;
+            const w = lay.w - x1;
+            const t = it.thick;
+            const line = '#0a3560';
+            const body = BODY[it.style];
             const ticks: number[] = [];
-            for (let x = x1 + 110; x < it.x2 - 40; x += 150) ticks.push(x);
+            for (let x = x1 + 90; x < lay.w; x += it.style === 'rect' ? 150 : 230) ticks.push(x);
             return (
               <g key={i} clipPath={`url(#duct-net-${i})`}>
-                {/* Drops first, so the run overlaps their top */}
-                {it.drops.map((d, j) => (
-                  <g key={j}>
-                    <rect x={d.x - 4} y={it.runY} width={8} height={d.len} fill={f} stroke={line} strokeWidth={1.5} />
-                    <rect x={d.x - 8} y={it.runY + d.len - 4} width={16} height={4} fill={paper} stroke={line} strokeWidth={1.5} />
-                    <Terminal kind={d.kind} x={d.x} y={it.runY + d.len} line={line} paper={paper} />
-                  </g>
-                ))}
-                {/* Run from the side duct */}
-                <rect x={x1} y={it.runY - 5} width={it.x2 - x1 + 5} height={10} fill={f} stroke={line} strokeWidth={1.5} />
-                <line x1={x1 + 8} y1={it.runY} x2={it.x2} y2={it.runY} stroke="#fff" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="5 19" className="duct-flow" />
-                {ticks.map((x) => <rect key={x} x={x - 2} y={it.runY - 8} width={5} height={16} fill={paper} stroke={line} strokeWidth={1.5} />)}
-                {/* Collar where the branch taps the side duct */}
-                <rect x={x1 - 10} y={it.runY - 10} width={20} height={20} fill={paper} stroke={line} strokeWidth={1.5} />
-                <rect x={x1 - 5} y={it.runY - 5} width={10} height={10} fill={f} />
+                {it.sec.map((s, j) => {
+                  const sy = it.y + (j === 0 ? -1 : 1) * (t / 2 + 14);
+                  return <line key={j} x1={x1} y1={sy} x2={x1 + (lay.w - x1) * s.reach} y2={sy} stroke={FILL[s.kind]} strokeWidth={9} strokeLinecap="round" />;
+                })}
+                <rect x={x1} y={it.y - t / 2} width={w} height={t} rx={it.style === 'rect' ? 2 : t / 2} fill={body} stroke={line} strokeWidth={1.5} />
+                {it.style === 'pair' && <rect x={x1} y={it.y - t / 2 - 0.75} width={w} height={t * 0.34} rx={t * 0.17} fill="#e0443e" stroke={line} strokeWidth={1.5} />}
+                <line x1={x1 + 8} y1={it.y} x2={lay.w} y2={it.y} stroke="#fff" strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="5 19" className="duct-flow" />
+                {ticks.map((x) => <rect key={x} x={x - 3} y={it.y - t / 2 - 4} width={6} height={t + 8} fill="#fff" stroke={line} strokeWidth={1.5} />)}
+                <rect x={x1 - 11} y={it.y - t / 2 - 5} width={22} height={t + 10} rx={2} fill="#fff" stroke={line} strokeWidth={1.5} />
               </g>
             );
           })}
